@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Методичка психолога — онлайн-интенсив Екатерины Акубовой</title>
+  <meta name="description" content="Двухдневный практический онлайн-интенсив «Методичка психолога: система понимания личности клиента». 28–29 ноября, прямой эфир и запись." />
+  
+  <!-- Google Fonts: Cormorant Garamond & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FAF8F5',
+            ivoryDark: '#F2EEE7',
+            graphite: '#1C1B1A',
+            graphiteMuted: '#57534E',
+            sage: '#3D5A4C',
+            sageLight: '#EBF0ED',
+            sageDark: '#2C4237',
+            terracotta: '#B86B4B',
+            terracottaLight: '#F8EFEA',
+            terracottaDark: '#9A5538',
+            borderWarm: '#E5DFD5'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            'editorial': '0 20px 50px -15px rgba(28, 27, 26, 0.07)',
+            'card': '0 8px 30px -6px rgba(28, 27, 26, 0.05)',
+            'book': '20px 25px 50px -12px rgba(28, 27, 26, 0.25), -2px 0 8px rgba(28, 27, 26, 0.06)'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #1C1B1A;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .font-serif-editorial {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    /* Subtle paper grain overlay */
+    .paper-texture {
+      background-image: radial-gradient(rgba(28, 27, 26, 0.03) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+
+    /* Custom accordion transition */
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.32s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+    .accordion-item.active .accordion-content {
+      grid-template-rows: 1fr;
+    }
+    .accordion-inner {
+      overflow: hidden;
+    }
+    .accordion-icon {
+      transition: transform 0.3s ease;
+    }
+    .accordion-item.active .accordion-icon {
+      transform: rotate(45deg);
+    }
+
+    /* Reveal animation on scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Workbook spine effect */
+    .book-spine {
+      background: linear-gradient(90deg, 
+        rgba(0,0,0,0.22) 0%, 
+        rgba(255,255,255,0.12) 4%, 
+        rgba(0,0,0,0.12) 8%, 
+        rgba(255,255,255,0.05) 14%, 
+        transparent 25%
+      );
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-sage selection:text-ivory">
+
+  <!-- Top Sticky Glassmorphism Navigation -->
+  <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-ivory/85 border-b border-borderWarm/80 transition-all">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+      <!-- Brand -->
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-9 h-9 rounded-full bg-sage text-ivory flex items-center justify-center font-serif-editorial text-lg font-semibold tracking-wide group-hover:bg-terracotta transition-colors">
+          ЕА
+        </div>
+        <div class="leading-tight">
+          <span class="block font-serif-editorial text-lg sm:text-xl font-semibold text-graphite tracking-tight">Екатерина Акубова</span>
+          <span class="block text-[11px] uppercase tracking-widest text-graphiteMuted">Практикум для психологов</span>
+        </div>
+      </a>
+
+      <!-- Desktop Links -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-graphiteMuted">
+        <a href="#diagnostics" class="hover:text-sage transition-colors">Диагностика</a>
+        <a href="#program" class="hover:text-sage transition-colors">Программа</a>
+        <a href="#author" class="hover:text-sage transition-colors">Спикер и отзывы</a>
+        <a href="#pricing" class="hover:text-sage transition-colors">Тарифы</a>
+        <button onclick="openModal('lead')" class="text-terracotta hover:text-terracottaDark font-medium flex items-center gap-1.5 transition-colors">
+          <span class="w-1.5 h-1.5 rounded-full bg-terracotta animate-pulse"></span>
+          Бесплатный фрагмент
+        </button>
+      </nav>
+
+      <!-- Header CTA -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button onclick="openModal('standard')" class="px-4 py-2.5 sm:px-5 sm:py-2.5 rounded-full bg-sage hover:bg-sageDark text-ivory text-xs sm:text-sm font-medium transition-all shadow-sm hover:shadow">
+          Занять место
+        </button>
+        <!-- Mobile menu toggle -->
+        <button id="mobileMenuBtn" aria-label="Меню" class="md:hidden p-2 rounded-xl border border-borderWarm text-graphite hover:bg-ivoryDark">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Dropdown -->
+    <div id="mobileMenu" class="hidden md:hidden bg-ivory border-b border-borderWarm px-4 pt-3 pb-5 space-y-3">
+      <a href="#diagnostics" class="mobile-nav-link block py-2 text-sm font-medium text-graphite hover:text-sage">Знакомые ситуации в практике</a>
+      <a href="#outcomes" class="mobile-nav-link block py-2 text-sm font-medium text-graphite hover:text-sage">Результаты интенсива</a>
+      <a href="#program" class="mobile-nav-link block py-2 text-sm font-medium text-graphite hover:text-sage">Программа 2 дней</a>
+      <a href="#author" class="mobile-nav-link block py-2 text-sm font-medium text-graphite hover:text-sage">Спикер и отзывы</a>
+      <a href="#pricing" class="mobile-nav-link block py-2 text-sm font-medium text-graphite hover:text-sage">Тарифы участия</a>
+      <button onclick="openModal('lead')" class="w-full mt-2 py-2.5 px-4 rounded-xl bg-terracottaLight text-terracotta font-medium text-sm text-left flex items-center justify-between">
+        <span>Скачать 1 главу методички бесплатно</span>
+        <span>→</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 1. HERO SECTION -->
+  <section class="relative pt-10 pb-16 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-28 paper-texture overflow-hidden">
+    <!-- Decorative soft blur circles -->
+    <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-sage/10 blur-3xl"></div>
+    <div class="pointer-events-none absolute top-1/2 -left-24 w-80 h-80 rounded-full bg-terracotta/10 blur-3xl"></div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        
+        <!-- Left Content Column -->
+        <div class="lg:col-span-7 space-y-6 sm:space-y-8">
+          <!-- Event Pill Badge -->
+          <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-ivoryDark border border-borderWarm text-xs sm:text-sm font-medium text-graphite">
+            <span class="px-2 py-0.5 rounded-full bg-sage text-ivory text-[11px] uppercase tracking-wider font-semibold">Онлайн-интенсив</span>
+            <span>28–29 ноября</span>
+            <span class="text-graphiteMuted">•</span>
+            <span class="text-graphiteMuted">Прямой эфир + запись</span>
+          </div>
+
+          <!-- Editorial Headline -->
+          <h1 class="font-serif-editorial text-4xl sm:text-5xl lg:text-[62px] font-semibold text-graphite leading-[1.06] tracking-tight">
+            Методичка психолога: <span class="italic font-normal text-sage">система понимания</span> личности клиента
+          </h1>
+
+          <!-- Subheadline -->
+          <p class="text-base sm:text-lg text-graphiteMuted leading-relaxed max-w-2xl font-normal">
+            Два дня о ключевых процессах психики, которые помогут вам видеть целостную картину внутреннего мира клиента, распознавать защиты и безошибочно выбирать тактику терапии.
+          </p>
+
+          <!-- Two Primary/Secondary CTAs -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 sm:gap-4 pt-2">
+            <a href="#pricing" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl bg-sage hover:bg-sageDark text-ivory font-medium text-sm sm:text-base transition-all shadow-editorial hover:-translate-y-0.5">
+              <span>Занять место на интенсиве</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+              </svg>
+            </a>
+            <button onclick="openModal('lead')" class="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-transparent hover:bg-ivoryDark border border-graphite/25 text-graphite font-medium text-sm sm:text-base transition-all">
+              <svg class="w-4 h-4 text-terracotta" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+              </svg>
+              <span>Скачать 1 главу бесплатно</span>
+            </button>
+          </div>
+
+          <!-- Key Metrics Strip -->
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-borderWarm max-w-xl">
+            <div>
+              <p class="font-serif-editorial text-2xl sm:text-3xl font-semibold text-graphite">2 дня</p>
+              <p class="text-xs sm:text-sm text-graphiteMuted mt-0.5">глубокой практики</p>
+            </div>
+            <div>
+              <p class="font-serif-editorial text-2xl sm:text-3xl font-semibold text-graphite">8 модулей</p>
+              <p class="text-xs sm:text-sm text-graphiteMuted mt-0.5">клинической базы</p>
+            </div>
+            <div>
+              <p class="font-serif-editorial text-2xl sm:text-3xl font-semibold text-terracotta">Алгоритм</p>
+              <p class="text-xs sm:text-sm text-graphiteMuted mt-0.5">разбора случая</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Visual Focal Card: Minimalist Workbook Mockup -->
+        <div class="lg:col-span-5 flex justify-center lg:justify-end">
+          <div class="relative w-full max-w-[380px]">
+            <!-- Background decorative card -->
+            <div class="absolute inset-0 translate-x-3 translate-y-3 rounded-r-3xl rounded-l-lg bg-terracotta/15 border border-terracotta/25"></div>
+            
+            <!-- Book Cover Mockup -->
+            <div class="relative rounded-r-3xl rounded-l-lg bg-sage text-ivory p-7 sm:p-9 shadow-book book-spine border border-sageDark flex flex-col justify-between min-h-[450px] sm:min-h-[490px]">
+              <!-- Top Book Header -->
+              <div class="space-y-4">
+                <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.2em] text-ivory/75 border-b border-ivory/15 pb-4">
+                  <span>Практическое пособие</span>
+                  <span>2026</span>
+                </div>
+                
+                <div class="pt-2">
+                  <span class="inline-block px-2.5 py-1 rounded bg-ivory/10 text-ivory/90 text-[11px] tracking-wider uppercase mb-3">
+                    Рабочая тетрадь и схемы диагностики
+                  </span>
+                  <h2 class="font-serif-editorial text-3xl sm:text-4xl font-semibold leading-tight tracking-wide uppercase">
+                    Методичка<br/>психолога
+                  </h2>
+                </div>
+              </div>
+
+              <!-- Center Editorial Diagram Graphic -->
+              <div class="my-6 py-5 px-4 rounded-2xl bg-sageDark/60 border border-ivory/15 backdrop-blur-xs">
+                <div class="flex items-center justify-between text-xs text-ivory/80 mb-3">
+                  <span>Карта концептуализации</span>
+                  <span class="text-terracottaLight font-medium">Схема №1</span>
+                </div>
+                <div class="space-y-2 text-xs">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-2 h-2 rounded-full bg-terracotta"></span>
+                    <span class="text-ivory/90">Структура психики и функции Эго</span>
+                  </div>
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-2 h-2 rounded-full bg-ivory/60"></span>
+                    <span class="text-ivory/90">Защитные механизмы и тревога</span>
+                  </div>
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-2 h-2 rounded-full bg-ivory/60"></span>
+                    <span class="text-ivory/90">Перенос, контрперенос, интервенции</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Bottom Author Footer on Book -->
+              <div class="pt-4 border-t border-ivory/15 flex items-end justify-between">
+                <div>
+                  <p class="text-[11px] uppercase tracking-widest text-ivory/60">Автор-составитель</p>
+                  <p class="font-serif-editorial text-xl font-medium text-ivory mt-0.5">Екатерина Акубова</p>
+                </div>
+                <div class="w-10 h-10 rounded-full border border-ivory/25 flex items-center justify-center text-xs font-serif-editorial italic text-ivory/80">
+                  PDF
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. INTERACTIVE DIAGNOSTIC / PAIN POINTS -->
+  <section id="diagnostics" class="py-16 sm:py-24 bg-ivoryDark/60 border-y border-borderWarm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-10 sm:mb-14 reveal">
+        <span class="text-xs font-semibold uppercase tracking-widest text-terracotta">Клинический фокус</span>
+        <h2 class="font-serif-editorial text-3xl sm:text-4xl lg:text-5xl font-semibold text-graphite mt-2">
+          Знакомые ситуации в практике?
+        </h2>
+        <p class="text-graphiteMuted text-sm sm:text-base mt-3">
+          Нажмите на любую карточку, чтобы увидеть, какой глубинный процесс психики стоит за сложностью в работе с клиентом.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+        <!-- Card 1 -->
+        <div onclick="toggleDiagnosticCard(this)" class="diag-card group cursor-pointer rounded-3xl bg-ivory border border-borderWarm hover:border-sage/50 p-6 sm:p-8 shadow-card transition-all duration-300 reveal">
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-full bg-terracottaLight text-terracotta font-serif-editorial font-bold text-lg flex items-center justify-center">01</span>
+              <span class="text-xs uppercase tracking-wider font-medium text-graphiteMuted">Повторение паттерна</span>
+            </div>
+            <span class="diag-badge px-3 py-1 rounded-full bg-ivoryDark text-graphiteMuted text-xs font-medium group-hover:bg-sage group-hover:text-ivory transition-colors">
+              Раскрыть суть ↓
+            </span>
+          </div>
+          
+          <h3 class="font-serif-editorial text-2xl sm:text-[26px] font-semibold text-graphite mt-4 leading-snug">
+            «Клиент ходит по кругу в одних и тех же сценариях»
+          </h3>
+
+          <div class="diag-insight hidden mt-5 pt-5 border-t border-borderWarm/80 animate-fadeIn">
+            <p class="text-xs uppercase tracking-wider font-semibold text-sage mb-1.5">Что происходит на самом деле:</p>
+            <p class="text-sm sm:text-base text-graphite leading-relaxed">
+              За повторяющимся сюжетом стоит неосознаваемый внутренний конфликт и фиксация на раннем объекте. Без работы со структурой психики рациональные советы не меняют сценарий.
+            </p>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div onclick="toggleDiagnosticCard(this)" class="diag-card group cursor-pointer rounded-3xl bg-ivory border border-borderWarm hover:border-sage/50 p-6 sm:p-8 shadow-card transition-all duration-300 reveal">
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-full bg-terracottaLight text-terracotta font-serif-editorial font-bold text-lg flex items-center justify-center">02</span>
+              <span class="text-xs uppercase tracking-wider font-medium text-graphiteMuted">Потеря фокуса</span>
+            </div>
+            <span class="diag-badge px-3 py-1 rounded-full bg-ivoryDark text-graphiteMuted text-xs font-medium group-hover:bg-sage group-hover:text-ivory transition-colors">
+              Раскрыть суть ↓
+            </span>
+          </div>
+          
+          <h3 class="font-serif-editorial text-2xl sm:text-[26px] font-semibold text-graphite mt-4 leading-snug">
+            «За потоком жалоб теряется общая картина»
+          </h3>
+
+          <div class="diag-insight hidden mt-5 pt-5 border-t border-borderWarm/80">
+            <p class="text-xs uppercase tracking-wider font-semibold text-sage mb-1.5">Что происходит на самом деле:</p>
+            <p class="text-sm sm:text-base text-graphite leading-relaxed">
+              Симптомы и актуальные жалобы — лишь фасад. Чтобы не тонуть в деталях сессии, нужна структурная карта: оценка Эго-функций, уровень организации личности и ведущие тревоги.
+            </p>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div onclick="toggleDiagnosticCard(this)" class="diag-card group cursor-pointer rounded-3xl bg-ivory border border-borderWarm hover:border-sage/50 p-6 sm:p-8 shadow-card transition-all duration-300 reveal">
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-full bg-terracottaLight text-terracotta font-serif-editorial font-bold text-lg flex items-center justify-center">03</span>
+              <span class="text-xs uppercase tracking-wider font-medium text-graphiteMuted">Сопротивление</span>
+            </div>
+            <span class="diag-badge px-3 py-1 rounded-full bg-ivoryDark text-graphiteMuted text-xs font-medium group-hover:bg-sage group-hover:text-ivory transition-colors">
+              Раскрыть суть ↓
+            </span>
+          </div>
+          
+          <h3 class="font-serif-editorial text-2xl sm:text-[26px] font-semibold text-graphite mt-4 leading-snug">
+            «Клиент обесценивает, интеллектуализирует или „забывает“»
+          </h3>
+
+          <div class="diag-insight hidden mt-5 pt-5 border-t border-borderWarm/80">
+            <p class="text-xs uppercase tracking-wider font-semibold text-sage mb-1.5">Что происходит на самом деле:</p>
+            <p class="text-sm sm:text-base text-graphite leading-relaxed">
+              Это не саботаж терапии, а защитный механизм, оберегающий психику от невыносимых чувств. Важно определить функцию защиты, прежде чем мягко конфронтировать с ней.
+            </p>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div onclick="toggleDiagnosticCard(this)" class="diag-card group cursor-pointer rounded-3xl bg-ivory border border-borderWarm hover:border-sage/50 p-6 sm:p-8 shadow-card transition-all duration-300 reveal">
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-full bg-terracottaLight text-terracotta font-serif-editorial font-bold text-lg flex items-center justify-center">04</span>
+              <span class="text-xs uppercase tracking-wider font-medium text-graphiteMuted">Выбор тактики</span>
+            </div>
+            <span class="diag-badge px-3 py-1 rounded-full bg-ivoryDark text-graphiteMuted text-xs font-medium group-hover:bg-sage group-hover:text-ivory transition-colors">
+              Раскрыть суть ↓
+            </span>
+          </div>
+          
+          <h3 class="font-serif-editorial text-2xl sm:text-[26px] font-semibold text-graphite mt-4 leading-snug">
+            «Сложно выбрать точную интервенцию в моменте»
+          </h3>
+
+          <div class="diag-insight hidden mt-5 pt-5 border-t border-borderWarm/80">
+            <p class="text-xs uppercase tracking-wider font-semibold text-sage mb-1.5">Что происходит на самом деле:</p>
+            <p class="text-sm sm:text-base text-graphite leading-relaxed">
+              Понимание переноса и собственных реакций в контрпереносе превращает хаотичные импульсы терапевта в точный диагностический и лечебный инструмент.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. KEY OUTCOMES (8 BENTO CARDS) -->
+  <section id="outcomes" class="py-16 sm:py-24">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4 reveal">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-widest text-sage">Практический результат</span>
+          <h2 class="font-serif-editorial text-3xl sm:text-4xl lg:text-5xl font-semibold text-graphite mt-2">
+            Что изменится в вашей работе<br class="hidden sm:inline" /> после интенсива
+          </h2>
+        </div>
+        <p class="text-sm text-graphiteMuted max-w-sm">
+          8 опорных навыков, которые выстраивают клиническое мышление и дают устойчивость в сложных случаях.
+        </p>
+      </div>
+
+      <!-- 2-Column Bento Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+        <!-- Outcome 1 -->
+        <div class="p-6 rounded-2xl bg-ivory border border-borderWarm hover:border-sage/40 transition-colors flex items-start gap-4 reveal">
+          <div class="w-10 h-10 rounded-xl bg-sageLight text-sage shrink-0 flex items-center justify-center font-serif-editorial font-bold text-lg">1</div>
+          <div>
+            <h3 class="font-semibold text-graphite text-base sm:text-lg">Распознавание примитивных и зрелых защит</h3>
+            <p class="text-sm text-graphiteMuted mt-1 leading-relaxed">Научитесь видеть отрицание, расщепление, проекцию и интеллектуализацию в речи клиента и понимать, от чего именно они защищают.</p>
+          </div>
+        </div>
+
+        <!-- Outcome 2 -->
+        <div class="p-6 rounded-2xl bg-ivory border border-borderWarm hover:border-sage/40 transition-colors flex items-start gap-4 reveal">
+          <div class="w-10 h-10 rounded-xl bg-sageLight text-sage shrink-0 flex items-center justify-center font-serif-editorial font-bold text-lg">2</div>
+          <div>
+            <h3 class="font-semibold text-graphite text-base sm:text-lg">Понимание структуры психики и уровней организации</h3>
+            <p class="text-sm text-graphiteMuted mt-1 leading-relaxed">Сможете дифференцировать невротический, пограничный и психотический уровни функционирования и выбирать безопасную глубину работы.</p>
+          </div>
+        </div>
+
+        <!-- Outcome 3 -->
+        <div class="p-6 rounded-2xl bg-ivory border border-borderWarm hover:border-sage/40 transition-colors flex items-start gap-4 reveal">
+          <div class="w-10 h-10 rounded-xl bg-sageLight text-sage shrink-0 flex items-center justify-center font-serif-editorial font-bold text-lg">3</div>
+          <div>
+            <h3 class="font-semibold text-graphite text-base sm:text-lg">Анализ привязанности и раннего опыта</h3>
+            <p class="text-sm text-graphiteMuted mt-1 leading-relaxed">Увидите, как родительские послания, травматический опыт и тип привязанности воспроизводятся в текущих отношениях клиента.</p>
+          </div>
+        </div>
+
+        <!-- Outcome 4 -->
+        <div class="p-6 rounded-2xl bg-ivory border border-borderWarm hover:border-sage/40 transition-colors flex items-start gap-4 reveal">
+          <div class="w-10 h-10 rounded-xl bg-sageLight text-sage shrink-0 flex items-center justify-center font-serif-editorial font-bold text-lg">4</div>
+          <div>
+            <h3 class="font-semibold text-graphite text-base sm:text-lg">Диагностика глубинных конфликтов</h3>
+            <p class="text-sm text-graphiteMuted mt-1 leading-relaxed">Научитесь различать токсический стыд, вину, страх поглощения и отвержения в базовом конфликте близости и дистанции.</p>
+          </div>
+        </div>
+
+        <!-- Outcome 5 -->
+        <div class="p-6 rounded-2xl bg-ivory border border-borderWarm hover:border-sage/40 transition-colors flex items-start gap-4 reveal">
+          <div class="w-10 h-10 rounded-xl bg-terracottaLight text-terracotta shrink-0 flex items-center justify-center font-serif-editorial font-bold text-lg">5</div>
+          <div>
+            <h3 class="font-semibold text-graphite text-base sm:text-lg">Сборка жалоб в единую формулировку случая</h3>
+            <p class="text-sm text-graphiteMuted mt-1 leading-relaxed">Освоите пошаговый алгоритм перехода от поверхностной жалобы клиента к структурной концептуализации личности.</p>
+          </div>
+        </div>
+
+        <!-- Outcome 6 -->
+        <div class="p-6 rounded-2xl bg-ivory border border-borderWarm hover:border-sage/40 transition-colors flex items-start gap-4 reveal">
+          <div class="w-10 h-10 rounded-xl bg-terracottaLight text-terracotta shrink-0 flex items-center justify-center font-serif-editorial font-bold text-lg">6</div>
+          <div>
+            <h3 class="font-semibold text-graphite text-base sm:text-lg">Построение и проверка рабочих гипотез</h3>
+            <p class="text-sm text-graphiteMuted mt-1 leading-relaxed">Перестанете действовать наугад: у каждой сессии появится понятная логика проверки диагностических предположений.</p>
+          </div>
+        </div>
+
+        <!-- Outcome 7 -->
+        <div class="p-6 rounded-2xl bg-ivory border border-borderWarm hover:border-sage/40 transition-colors flex items-start gap-4 reveal">
+          <div class="w-10 h-10 rounded-xl bg-terracottaLight text-terracotta shrink-0 flex items-center justify-center font-serif-editorial font-bold text-lg">7</div>
+          <div>
+            <h3 class="font-semibold text-graphite text-base sm:text-lg">Работа с переносом и контрпереносом</h3>
+            <p class="text-sm text-graphiteMuted mt-1 leading-relaxed">Научитесь распознавать проективную идентификацию, идеализацию и обесценивание, опираясь на собственные чувства как на компас.</p>
+          </div>
+        </div>
+
+        <!-- Outcome 8 -->
+        <div class="p-6 rounded-2xl bg-ivory border border-borderWarm hover:border-sage/40 transition-colors flex items-start gap-4 reveal">
+          <div class="w-10 h-10 rounded-xl bg-terracottaLight text-terracotta shrink-0 flex items-center justify-center font-serif-editorial font-bold text-lg">8</div>
+          <div>
+            <h3 class="font-semibold text-graphite text-base sm:text-lg">Выбор точных интервенций и оценка рисков</h3>
+            <p class="text-sm text-graphiteMuted mt-1 leading-relaxed">Поймёте, когда нужна поддержка и контейнирование, а когда уместны прояснение, конфронтация, интерпретация или направление к психиатру.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. INTERACTIVE PROGRAM TABS -->
+  <section id="program" class="py-16 sm:py-24 bg-ivoryDark/70 border-y border-borderWarm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10 reveal">
+        <span class="text-xs font-semibold uppercase tracking-widest text-terracotta">28 и 29 ноября • Онлайн</span>
+        <h2 class="font-serif-editorial text-3xl sm:text-4xl lg:text-5xl font-semibold text-graphite mt-2">
+          Программа интенсива
+        </h2>
+        <p class="text-sm sm:text-base text-graphiteMuted mt-3">
+          От фундаментального устройства психики в первый день — к конкретным алгоритмам работы в кабинете во второй.
+        </p>
+      </div>
+
+      <!-- Day Switcher Controls -->
+      <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-8 reveal">
+        <button onclick="switchProgramTab('day1')" id="tab-day1" class="program-tab active px-5 py-3 rounded-2xl text-xs sm:text-sm font-medium transition-all bg-sage text-ivory shadow-sm">
+          День 1 • Психология личности
+        </button>
+        <button onclick="switchProgramTab('day2')" id="tab-day2" class="program-tab px-5 py-3 rounded-2xl text-xs sm:text-sm font-medium transition-all bg-ivory text-graphite border border-borderWarm hover:border-sage/50">
+          День 2 • Терапевтическая работа
+        </button>
+        <button onclick="switchProgramTab('all')" id="tab-all" class="program-tab px-4 py-3 rounded-2xl text-xs sm:text-sm font-medium transition-all bg-ivory text-graphiteMuted border border-borderWarm hover:text-graphite">
+          Показать оба дня
+        </button>
+      </div>
+
+      <!-- DAY 1 CONTENT -->
+      <div id="content-day1" class="space-y-4">
+        <div class="flex items-center justify-between px-2 pb-2 border-b border-borderWarm">
+          <h3 class="font-serif-editorial text-2xl font-semibold text-sage">День 1 (28 ноября): Психология личности</h3>
+          <span class="text-xs text-graphiteMuted">4 модуля • Теория и диагностические схемы</span>
+        </div>
+
+        <!-- Module 1.1 -->
+        <div class="accordion-item active rounded-2xl bg-ivory border border-borderWarm overflow-hidden">
+          <button onclick="toggleAccordion(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-ivoryDark/30 transition-colors">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-terracotta">Модуль 1</span>
+              <h4 class="font-serif-editorial text-xl sm:text-2xl font-semibold text-graphite mt-0.5">Структура психики и организация личности</h4>
+            </div>
+            <span class="accordion-icon w-8 h-8 rounded-full bg-ivoryDark text-graphite flex items-center justify-center shrink-0 text-lg font-light">+</span>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              <div class="px-6 pb-6 pt-1 text-sm sm:text-base text-graphiteMuted space-y-2 border-t border-borderWarm/50">
+                <ul class="space-y-2 pt-3">
+                  <li class="flex items-start gap-2.5"><span class="text-sage font-bold">•</span><span>Топографическая и структурная модели: сознательное, предсознательное, бессознательное; Ид, Эго и Супер-Эго.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-sage font-bold">•</span><span>Объектные отношения: как внутренние репрезентации себя и других управляют восприятием реальности.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-sage font-bold">•</span><span>Ключевые функции Эго (тестирование реальности, регуляция аффектов, идентичность) и уровни организации личности.</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Module 1.2 -->
+        <div class="accordion-item rounded-2xl bg-ivory border border-borderWarm overflow-hidden">
+          <button onclick="toggleAccordion(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-ivoryDark/30 transition-colors">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-terracotta">Модуль 2</span>
+              <h4 class="font-serif-editorial text-xl sm:text-2xl font-semibold text-graphite mt-0.5">Защитные механизмы психики</h4>
+            </div>
+            <span class="accordion-icon w-8 h-8 rounded-full bg-ivoryDark text-graphite flex items-center justify-center shrink-0 text-lg font-light">+</span>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              <div class="px-6 pb-6 pt-1 text-sm sm:text-base text-graphiteMuted space-y-2 border-t border-borderWarm/50">
+                <ul class="space-y-2 pt-3">
+                  <li class="flex items-start gap-2.5"><span class="text-sage font-bold">•</span><span>Первичные (примитивные) защиты: отрицание, всемогущий контроль, расщепление, проекция, интроекция, проективная идентификация.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-sage font-bold">•</span><span>Вторичные (зрелые) защиты: вытеснение, интеллектуализация, рационализация, смещение, сублимация.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-sage font-bold">•</span><span>Диагностические маркеры защит в речи и поведении клиента на первой консультации.</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Module 1.3 -->
+        <div class="accordion-item rounded-2xl bg-ivory border border-borderWarm overflow-hidden">
+          <button onclick="toggleAccordion(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-ivoryDark/30 transition-colors">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-terracotta">Модуль 3</span>
+              <h4 class="font-serif-editorial text-xl sm:text-2xl font-semibold text-graphite mt-0.5">Чувства и внутренние конфликты</h4>
+            </div>
+            <span class="accordion-icon w-8 h-8 rounded-full bg-ivoryDark text-graphite flex items-center justify-center shrink-0 text-lg font-light">+</span>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              <div class="px-6 pb-6 pt-1 text-sm sm:text-base text-graphiteMuted space-y-2 border-t border-borderWarm/50">
+                <ul class="space-y-2 pt-3">
+                  <li class="flex items-start gap-2.5"><span class="text-sage font-bold">•</span><span>Анатомия базовых аффектов: тревога, страх, стыд, вина, злость, зависть и беспомощность.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-sage font-bold">•</span><span>Разница между здоровым переживанием и невротическим симптомом, блокирующим чувство.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-sage font-bold">•</span><span>Ядерные конфликты: близость и дистанция, зависимость и автономия, желание и запрет.</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Module 1.4 -->
+        <div class="accordion-item rounded-2xl bg-ivory border border-borderWarm overflow-hidden">
+          <button onclick="toggleAccordion(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-ivoryDark/30 transition-colors">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-terracotta">Модуль 4</span>
+              <h4 class="font-serif-editorial text-xl sm:text-2xl font-semibold text-graphite mt-0.5">Личная история и сценарии отношений</h4>
+            </div>
+            <span class="accordion-icon w-8 h-8 rounded-full bg-ivoryDark text-graphite flex items-center justify-center shrink-0 text-lg font-light">+</span>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              <div class="px-6 pb-6 pt-1 text-sm sm:text-base text-graphiteMuted space-y-2 border-t border-borderWarm/50">
+                <ul class="space-y-2 pt-3">
+                  <li class="flex items-start gap-2.5"><span class="text-sage font-bold">•</span><span>Типы привязанности, ранний детский опыт и интроецированные родительские послания.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-sage font-bold">•</span><span>Влияние травматического опыта на способность выдерживать фрустрацию и строить доверие.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-sage font-bold">•</span><span>Нарциссическая уязвимость и созависимые паттерны: как распознавать и разделять в работе.</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DAY 2 CONTENT -->
+      <div id="content-day2" class="hidden space-y-4 mt-8">
+        <div class="flex items-center justify-between px-2 pb-2 border-b border-borderWarm">
+          <h3 class="font-serif-editorial text-2xl font-semibold text-terracotta">День 2 (29 ноября): Терапевтическая работа</h3>
+          <span class="text-xs text-graphiteMuted">4 модуля • Разбор случаев и тактика сессий</span>
+        </div>
+
+        <!-- Module 2.1 -->
+        <div class="accordion-item active rounded-2xl bg-ivory border border-borderWarm overflow-hidden">
+          <button onclick="toggleAccordion(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-ivoryDark/30 transition-colors">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-sage">Модуль 1</span>
+              <h4 class="font-serif-editorial text-xl sm:text-2xl font-semibold text-graphite mt-0.5">Формулировка случая: от жалобы к пониманию клиента</h4>
+            </div>
+            <span class="accordion-icon w-8 h-8 rounded-full bg-ivoryDark text-graphite flex items-center justify-center shrink-0 text-lg font-light">+</span>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              <div class="px-6 pb-6 pt-1 text-sm sm:text-base text-graphiteMuted space-y-2 border-t border-borderWarm/50">
+                <ul class="space-y-2 pt-3">
+                  <li class="flex items-start gap-2.5"><span class="text-terracotta font-bold">•</span><span>Чёткое разграничение: жалоба, заявленный запрос, истинная проблема, внутренний конфликт и фрустрированная потребность.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-terracotta font-bold">•</span><span>Алгоритм связывания чувств, защитных механизмов и личной истории в единую концептуализацию.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-terracotta font-bold">•</span><span>Как формулировать рабочие гипотезы и мягко проверять их в диалоге с клиентом.</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Module 2.2 -->
+        <div class="accordion-item rounded-2xl bg-ivory border border-borderWarm overflow-hidden">
+          <button onclick="toggleAccordion(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-ivoryDark/30 transition-colors">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-sage">Модуль 2</span>
+              <h4 class="font-serif-editorial text-xl sm:text-2xl font-semibold text-graphite mt-0.5">Перенос и контрперенос в кабинете</h4>
+            </div>
+            <span class="accordion-icon w-8 h-8 rounded-full bg-ivoryDark text-graphite flex items-center justify-center shrink-0 text-lg font-light">+</span>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              <div class="px-6 pb-6 pt-1 text-sm sm:text-base text-graphiteMuted space-y-2 border-t border-borderWarm/50">
+                <ul class="space-y-2 pt-3">
+                  <li class="flex items-start gap-2.5"><span class="text-terracotta font-bold">•</span><span>Динамика переноса: идеализация, обесценивание, эротизированный перенос, зависимость и скрытое сопротивление.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-terracotta font-bold">•</span><span>Проективная идентификация: как клиент «заражает» терапевта своими невыносимыми чувствами.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-terracotta font-bold">•</span><span>Контрперенос как диагностический инструмент: как отличать индуцированные чувства от собственных слепых зон.</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Module 2.3 -->
+        <div class="accordion-item rounded-2xl bg-ivory border border-borderWarm overflow-hidden">
+          <button onclick="toggleAccordion(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-ivoryDark/30 transition-colors">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-sage">Модуль 3</span>
+              <h4 class="font-serif-editorial text-xl sm:text-2xl font-semibold text-graphite mt-0.5">Терапевтические интервенции: как выбирать способ работы</h4>
+            </div>
+            <span class="accordion-icon w-8 h-8 rounded-full bg-ivoryDark text-graphite flex items-center justify-center shrink-0 text-lg font-light">+</span>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              <div class="px-6 pb-6 pt-1 text-sm sm:text-base text-graphiteMuted space-y-2 border-t border-borderWarm/50">
+                <ul class="space-y-2 pt-3">
+                  <li class="flex items-start gap-2.5"><span class="text-terracotta font-bold">•</span><span>Спектр вмешательств: поддержка, валидация, контейнирование, прояснение, конфронтация и интерпретация.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-terracotta font-bold">•</span><span>Критерии выбора интервенции с учётом актуального состояния Эго и уровня тревоги клиента.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-terracotta font-bold">•</span><span>Почему преждевременная интерпретация разрушает альянс и чем её заменить.</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Module 2.4 -->
+        <div class="accordion-item rounded-2xl bg-ivory border border-borderWarm overflow-hidden">
+          <button onclick="toggleAccordion(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-ivoryDark/30 transition-colors">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-sage">Модуль 4</span>
+              <h4 class="font-serif-editorial text-xl sm:text-2xl font-semibold text-graphite mt-0.5">Сложные состояния и границы работы психолога</h4>
+            </div>
+            <span class="accordion-icon w-8 h-8 rounded-full bg-ivoryDark text-graphite flex items-center justify-center shrink-0 text-lg font-light">+</span>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              <div class="px-6 pb-6 pt-1 text-sm sm:text-base text-graphiteMuted space-y-2 border-t border-borderWarm/50">
+                <ul class="space-y-2 pt-3">
+                  <li class="flex items-start gap-2.5"><span class="text-terracotta font-bold">•</span><span>Оценка клинических рисков, острых кризисных состояний и признаков ухудшения динамики клиента.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-terracotta font-bold">•</span><span>Границы компетенции психолога: как этично и бережно рекомендовать консультацию психиатра.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-terracotta font-bold">•</span><span>Роль регулярной супервизии и терапевтического сеттинга в профилактике выгорания специалиста.</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. AUTHOR & CREDIBILITY + REVIEWS -->
+  <section id="author" class="py-16 sm:py-24">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Author Card -->
+      <div class="rounded-3xl bg-ivoryDark/80 border border-borderWarm p-7 sm:p-10 lg:p-12 shadow-card reveal">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          
+          <!-- Editorial Portrait Card -->
+          <div class="lg:col-span-4">
+            <div class="relative rounded-2xl bg-sage text-ivory p-6 sm:p-8 aspect-[4/5] flex flex-col justify-between overflow-hidden shadow-editorial">
+              <!-- Subtle architectural lines -->
+              <div class="absolute -right-12 -top-12 w-48 h-48 rounded-full border border-ivory/15"></div>
+              <div class="absolute -right-6 -top-6 w-36 h-36 rounded-full border border-ivory/10"></div>
+
+              <div class="flex items-center justify-between">
+                <span class="text-xs uppercase tracking-widest text-ivory/75">Автор интенсива</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-ivory/15 text-[11px] font-medium">Психолог</span>
+              </div>
+
+              <!-- Stylistic Editorial Monogram Centerpiece -->
+              <div class="my-auto text-center py-6">
+                <div class="w-24 h-24 sm:w-28 sm:h-28 mx-auto rounded-full bg-ivory/10 border border-ivory/25 flex items-center justify-center mb-4">
+                  <span class="font-serif-editorial text-4xl sm:text-5xl italic text-ivory">ЕА</span>
+                </div>
+                <p class="font-serif-editorial text-2xl sm:text-3xl font-semibold tracking-wide">Екатерина Акубова</p>
+                <p class="text-xs text-ivory/75 mt-1">akubova.ru</p>
+              </div>
+
+              <div class="pt-4 border-t border-ivory/15 text-xs text-ivory/80 flex items-center justify-between">
+                <span>Системный клинический подход</span>
+                <span>→</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Author Bio & Philosophy -->
+          <div class="lg:col-span-8 space-y-6">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-widest text-terracotta">О спикере</span>
+              <h2 class="font-serif-editorial text-3xl sm:text-4xl lg:text-5xl font-semibold text-graphite mt-2">
+                Екатерина Акубова
+              </h2>
+            </div>
+
+            <!-- Credibility Badges -->
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3.5 py-1.5 rounded-full bg-ivory border border-borderWarm text-xs sm:text-sm font-medium text-graphite">
+                Практикующий психолог
+              </span>
+              <span class="px-3.5 py-1.5 rounded-full bg-ivory border border-borderWarm text-xs sm:text-sm font-medium text-graphite">
+                Ведущая обучающих программ для специалистов
+              </span>
+              <span class="px-3.5 py-1.5 rounded-full bg-ivory border border-borderWarm text-xs sm:text-sm font-medium text-graphite">
+                Автор методических пособий по диагностике личности
+              </span>
+            </div>
+
+            <!-- Editorial Quote -->
+            <blockquote class="p-6 rounded-2xl bg-ivory border-l-4 border-terracotta shadow-xs">
+              <p class="font-serif-editorial italic text-xl sm:text-2xl text-graphite leading-relaxed">
+                «Психика человека — это не хаотичный набор симптомов и реакций. Это целостный фундамент, понимание которого даёт психологу спокойствие, ясность и опору в любой сессии».
+              </p>
+            </blockquote>
+
+            <p class="text-sm sm:text-base text-graphiteMuted leading-relaxed">
+              Этот интенсив создан как настольный рабочий инструмент для практикующих психологов и студентов старших курсов. Вместо разрозненных техник вы получите единую систему координат: как устроена психика клиента, зачем ему нужны его защиты и какой шаг терапевта будет действительно целительным.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reviews from Colleagues -->
+      <div class="mt-14 sm:mt-16 reveal">
+        <div class="flex items-center justify-between mb-7">
+          <h3 class="font-serif-editorial text-2xl sm:text-3xl font-semibold text-graphite">
+            Отзывы коллег об обучающих программах Екатерины
+          </h3>
+          <span class="hidden sm:inline-block text-xs uppercase tracking-wider text-graphiteMuted">Обратная связь специалистов</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- Review 1 -->
+          <div class="p-6 rounded-2xl bg-ivory border border-borderWarm shadow-card flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-1 text-terracotta text-sm mb-3">★★★★★</div>
+              <p class="text-sm text-graphite leading-relaxed">
+                «Наконец-то в голове сложился пазл! До этого знала про защиты и перенос по отдельности, но на сессии всё равно терялась, когда клиент уходил в обесценивание. Схема формулировки случая теперь лежит прямо передо мной во время приёма».
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-borderWarm/70 flex items-center gap-3">
+              <div class="w-9 h-9 rounded-full bg-sageLight text-sage font-serif-editorial font-bold flex items-center justify-center">АМ</div>
+              <div>
+                <p class="text-sm font-semibold text-graphite">Анна М.</p>
+                <p class="text-xs text-graphiteMuted">Психолог-консультант, 3 года практики</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Review 2 -->
+          <div class="p-6 rounded-2xl bg-ivory border border-borderWarm shadow-card flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-1 text-terracotta text-sm mb-3">★★★★★</div>
+              <p class="text-sm text-graphite leading-relaxed">
+                «Очень ценно, что без воды и академического снобизма. Екатерина объясняет сложнейшие вещи — проективную идентификацию, уровни организации, выбор интервенций — настолько структурно, что сразу применяешь это с клиентами».
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-borderWarm/70 flex items-center gap-3">
+              <div class="w-9 h-9 rounded-full bg-terracottaLight text-terracotta font-serif-editorial font-bold flex items-center justify-center">ЕК</div>
+              <div>
+                <p class="text-sm font-semibold text-graphite">Елена К.</p>
+                <p class="text-xs text-graphiteMuted">Практикующий психолог</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Review 3 -->
+          <div class="p-6 rounded-2xl bg-ivory border border-borderWarm shadow-card flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-1 text-terracotta text-sm mb-3">★★★★★</div>
+              <p class="text-sm text-graphite leading-relaxed">
+                «Стало намного меньше тревоги перед сложными клиентами. Появилось чёткое понимание границ: где моя работа как психолога, когда нужно контейнировать, а когда пора подключать психиатра. Спасибо за невероятную глубину!»
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-borderWarm/70 flex items-center gap-3">
+              <div class="w-9 h-9 rounded-full bg-sageLight text-sage font-serif-editorial font-bold flex items-center justify-center">ДС</div>
+              <div>
+                <p class="text-sm font-semibold text-graphite">Дарья С.</p>
+                <p class="text-xs text-graphiteMuted">Начинающий специалист</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. LEAD MAGNET BANNER (TELEGRAM FUNNEL) -->
+  <section class="py-10 sm:py-14">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-3xl bg-sage text-ivory p-7 sm:p-10 lg:p-12 shadow-editorial relative overflow-hidden reveal">
+        <div class="pointer-events-none absolute -right-16 -bottom-16 w-72 h-72 rounded-full bg-ivory/10 blur-2xl"></div>
+        
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-8 space-y-3">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-ivory/15 text-xs font-medium tracking-wide">
+              <span class="w-2 h-2 rounded-full bg-terracottaLight"></span>
+              Бесплатный материал для знакомства с подходом
+            </span>
+            <h2 class="font-serif-editorial text-2xl sm:text-3xl lg:text-4xl font-semibold leading-tight">
+              Не готовы идти на весь интенсив сразу? Скачайте 1-ю главу «Методички психолога»
+            </h2>
+            <p class="text-sm sm:text-base text-ivory/85 max-w-2xl">
+              Получите PDF-фрагмент с чек-листом первичной диагностики защитных механизмов и маркерами уровня организации личности клиента прямо в Telegram.
+            </p>
+          </div>
+          <div class="lg:col-span-4 flex lg:justify-end">
+            <button onclick="openModal('lead')" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-ivory hover:bg-ivoryDark text-sage font-semibold text-sm sm:text-base transition-all shadow-lg flex items-center justify-center gap-2.5">
+              <svg class="w-5 h-5 text-terracotta" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+              </svg>
+              <span>Получить в Telegram</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. PRICING SECTION -->
+  <section id="pricing" class="py-16 sm:py-24">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+        <span class="text-xs font-semibold uppercase tracking-widest text-terracotta">Участие в интенсиве</span>
+        <h2 class="font-serif-editorial text-3xl sm:text-4xl lg:text-5xl font-semibold text-graphite mt-2">
+          Стоимость участия
+        </h2>
+        <p class="text-sm sm:text-base text-graphiteMuted mt-3">
+          Выберите подходящий вариант регистрации. Доступ к материалам и рабочая PDF-методичка включены в оба тарифа.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 items-stretch">
+        
+        <!-- Tariff 1: Standard (15 000 ₽) -->
+        <div class="rounded-3xl bg-ivory border border-borderWarm p-7 sm:p-9 shadow-card flex flex-col justify-between reveal">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full bg-ivoryDark text-graphiteMuted text-xs font-medium">Базовый формат</span>
+              <span class="text-xs text-graphiteMuted">28–29 ноября</span>
+            </div>
+            
+            <h3 class="font-serif-editorial text-2xl sm:text-3xl font-semibold text-graphite">
+              Участие в онлайн-интенсиве
+            </h3>
+            <p class="text-sm text-graphiteMuted mt-2">
+              Полный доступ ко всем модулям, рабочей тетради и записям эфиров.
+            </p>
+
+            <div class="my-6 pb-6 border-b border-borderWarm">
+              <span class="font-serif-editorial text-4xl sm:text-5xl font-bold text-graphite">15 000 ₽</span>
+            </div>
+
+            <ul class="space-y-3 text-sm text-graphite">
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-sage shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                <span>Участие в 2 днях онлайн-интенсива (8 клинических модулей)</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-sage shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                <span>Авторская PDF-методичка со схемами диагностики и формулировки случая</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-sage shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                <span>Записи всех эфиров для пересмотра в удобном темпе</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-sage shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                <span>Ответы на вопросы по вашим клиентским случаям</span>
+              </li>
+            </ul>
+          </div>
+
+          <button onclick="openModal('standard')" class="mt-8 w-full py-4 px-6 rounded-2xl bg-ivoryDark hover:bg-sage text-graphite hover:text-ivory border border-borderWarm hover:border-sage font-semibold text-sm sm:text-base transition-all">
+            Зарегистрироваться за 15 000 ₽
+          </button>
+        </div>
+
+        <!-- Tariff 2: Special Price (12 000 ₽) -->
+        <div class="relative rounded-3xl bg-ivory border-2 border-terracotta p-7 sm:p-9 shadow-editorial flex flex-col justify-between reveal">
+          <!-- Highlight Badge -->
+          <div class="absolute -top-3.5 right-6 px-3.5 py-1 rounded-full bg-terracotta text-ivory text-xs font-semibold uppercase tracking-wider shadow-sm">
+            Спеццена • Выгода 3 000 ₽
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full bg-terracottaLight text-terracotta text-xs font-semibold">Для участников эфира 20 ноября</span>
+            </div>
+            
+            <h3 class="font-serif-editorial text-2xl sm:text-3xl font-semibold text-graphite">
+              Участникам эфира «Психолог, которым вы хотите стать»
+            </h3>
+            <p class="text-sm text-graphiteMuted mt-2">
+              Специальные условия бронирования места для зрителей открытого эфира 20 ноября.
+            </p>
+
+            <div class="my-6 pb-6 border-b border-borderWarm flex items-baseline gap-3">
+              <span class="font-serif-editorial text-4xl sm:text-5xl font-bold text-terracotta">12 000 ₽</span>
+              <span class="text-lg text-graphiteMuted line-through">15 000 ₽</span>
+            </div>
+
+            <ul class="space-y-3 text-sm text-graphite">
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-terracotta shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                <span><strong>Все материалы и модули</strong> основного тарифа без ограничений</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-terracotta shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                <span>Авторская PDF-методичка психолога и рабочие чек-листы</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-terracotta shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                <span>Записи прямых эфиров 28 и 29 ноября</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-terracotta shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                <span>Возможность задать вопрос в службу заботы в Telegram перед оплатой</span>
+              </li>
+            </ul>
+          </div>
+
+          <button onclick="openModal('special')" class="mt-8 w-full py-4 px-6 rounded-2xl bg-terracotta hover:bg-terracottaDark text-ivory font-semibold text-sm sm:text-base transition-all shadow-md hover:shadow-lg">
+            Занять место по спеццене 12 000 ₽
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. FOOTER -->
+  <footer class="bg-graphite text-ivory/80 pt-14 pb-10 border-t border-graphite">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-ivory/10">
+        
+        <!-- Column 1: Brand & Care Service -->
+        <div class="md:col-span-5 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-sage text-ivory flex items-center justify-center font-serif-editorial text-lg font-semibold">
+              ЕА
+            </div>
+            <span class="font-serif-editorial text-2xl font-semibold text-ivory">Екатерина Акубова</span>
+          </div>
+          <p class="text-sm text-ivory/65 leading-relaxed max-w-sm">
+            Образовательные проекты и методические пособия для практикующих психологов. Остались вопросы по программе или оплате? Напишите нам напрямую.
+          </p>
+          <div class="pt-1">
+            <a href="https://t.me/akubova_care" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-ivory/10 hover:bg-ivory/15 text-ivory text-sm font-medium transition-colors">
+              <svg class="w-4 h-4 text-terracottaLight" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+              </svg>
+              <span>Служба заботы в Telegram</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Column 2: Social Channels -->
+        <div class="md:col-span-3 space-y-3">
+          <h4 class="text-xs font-semibold uppercase tracking-widest text-ivory/50">Площадки проекта</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="https://t.me/" target="_blank" rel="noopener" class="hover:text-ivory transition-colors">Telegram-канал</a></li>
+            <li><a href="https://vk.com/" target="_blank" rel="noopener" class="hover:text-ivory transition-colors">ВКонтакте</a></li>
+            <li><a href="https://dzen.ru/" target="_blank" rel="noopener" class="hover:text-ivory transition-colors">Яндекс Дзен</a></li>
+            <li><a href="https://rutube.ru/" target="_blank" rel="noopener" class="hover:text-ivory transition-colors">RuTube</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Legal Requisites -->
+        <div class="md:col-span-4 space-y-3 text-xs text-ivory/60">
+          <h4 class="text-xs font-semibold uppercase tracking-widest text-ivory/50">Реквизиты и документы</h4>
+          <p class="text-ivory/80 font-medium">ИП Акубова Екатерина Эдуардовна</p>
+          <p>ИНН: 592010039234</p>
+          <p>Почта: <a href="mailto:info@akubova.ru" class="underline hover:text-ivory">info@akubova.ru</a></p>
+          <ul class="space-y-1.5 pt-2">
+            <li><a href="#offer" onclick="showToast('Открытие документа: Договор-оферта')" class="hover:text-ivory underline decoration-ivory/30">Договор-оферта</a></li>
+            <li><a href="#consent" onclick="showToast('Открытие документа: Согласие на обработку ПДн')" class="hover:text-ivory underline decoration-ivory/30">Согласие на обработку персональных данных</a></li>
+            <li><a href="#privacy" onclick="showToast('Открытие документа: Политика конфиденциальности')" class="hover:text-ivory underline decoration-ivory/30">Политика конфиденциальности</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Bottom Copyright & Telegram Integration Status -->
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ivory/45">
+        <p>© 2026 Екатерина Акубова. Все права защищены.</p>
+        <button onclick="openModal('standard', true)" class="inline-flex items-center gap-1.5 text-ivory/55 hover:text-ivory transition-colors">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+          <span>Настройка Telegram-бота для заявок</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 8. REGISTRATION & REAL TELEGRAM INTEGRATION MODAL -->
+  <div id="regModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-graphite/65 backdrop-blur-xs overflow-y-auto">
+    <div class="relative w-full max-w-lg rounded-3xl bg-ivory border border-borderWarm shadow-2xl p-6 sm:p-8 my-8 animate-fadeIn">
+      
+      <!-- Close Button -->
+      <button onclick="closeModal()" aria-label="Закрыть" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-ivoryDark hover:bg-borderWarm text-graphite flex items-center justify-center transition-colors">
+        ✕
+      </button>
+
+      <!-- Form State -->
+      <div id="modalFormState">
+        <span id="modalBadge" class="inline-block px-3 py-1 rounded-full bg-sageLight text-sage text-xs font-semibold mb-3">
+          Регистрация на интенсив
+        </span>
+        <h3 id="modalTitle" class="font-serif-editorial text-2xl sm:text-3xl font-semibold text-graphite">
+          Занять место на интенсиве
+        </h3>
+        <p id="modalSubtitle" class="text-xs sm:text-sm text-graphiteMuted mt-1">
+          Оставьте контакты — заявка мгновенно уйдёт в Telegram менеджеру службы заботы для подтверждения и выдачи доступа.
+        </p>
+
+        <form id="leadForm" onsubmit="handleLeadSubmit(event)" class="mt-6 space-y-4">
+          <!-- Tariff Selector -->
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-graphiteMuted mb-1.5">Формат участия</label>
+            <select id="tariffSelect" class="w-full px-4 py-3 rounded-xl bg-ivoryDark/70 border border-borderWarm text-sm font-medium text-graphite focus:outline-none focus:border-sage">
+              <option value="Спеццена для участников эфира 20 ноября — 12 000 ₽">Спеццена (эфир 20 ноября) — 12 000 ₽</option>
+              <option value="Стандартный тариф — 15 000 ₽">Стандартный тариф — 15 000 ₽</option>
+              <option value="Бесплатный фрагмент: 1 глава методички (PDF)">Бесплатно: 1-я глава «Методички психолога»</option>
+            </select>
+          </div>
+
+          <!-- Name -->
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-graphiteMuted mb-1.5">Ваше имя *</label>
+            <input type="text" id="leadName" required placeholder="Например, Ольга Смирнова" class="w-full px-4 py-3 rounded-xl bg-ivory border border-borderWarm text-sm text-graphite placeholder:text-graphiteMuted/50 focus:outline-none focus:border-sage" />
+          </div>
+
+          <!-- Telegram or Phone -->
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-graphiteMuted mb-1.5">Ник в Telegram или телефон *</label>
+            <input type="text" id="leadContact" required placeholder="@username или +7 (999) 000-00-00" class="w-full px-4 py-3 rounded-xl bg-ivory border border-borderWarm text-sm text-graphite placeholder:text-graphiteMuted/50 focus:outline-none focus:border-sage" />
+          </div>
+
+          <!-- Email -->
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-graphiteMuted mb-1.5">Email (для отправки PDF и записей)</label>
+            <input type="email" id="leadEmail" placeholder="name@example.ru" class="w-full px-4 py-3 rounded-xl bg-ivory border border-borderWarm text-sm text-graphite placeholder:text-graphiteMuted/50 focus:outline-none focus:border-sage" />
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" id="submitBtn" class="w-full py-4 px-6 rounded-2xl bg-sage hover:bg-sageDark text-ivory font-semibold text-sm sm:text-base transition-all shadow-md flex items-center justify-center gap-2">
+            <span>Отправить заявку в Telegram</span>
+            <span>→</span>
+          </button>
+
+          <p class="text-[11px] text-graphiteMuted text-center leading-normal">
+            Нажимая кнопку, вы соглашаетесь с Политикой конфиденциальности и обработкой персональных данных.
+          </p>
+        </form>
+
+        <!-- Collapsible Team Telegram Bot Integration Drawer -->
+        <div class="mt-5 pt-4 border-t border-borderWarm">
+          <button type="button" onclick="toggleBotSettings()" class="w-full flex items-center justify-between text-xs text-graphiteMuted hover:text-graphite transition-colors">
+            <span class="flex items-center gap-1.5 font-medium">
+              <span id="tgStatusDot" class="w-2 h-2 rounded-full bg-amber-500"></span>
+              Настройка интеграции с Telegram-ботом (для команды)
+            </span>
+            <span id="tgSettingsArrow">▼</span>
+          </button>
+
+          <div id="botSettingsPanel" class="hidden mt-3 p-4 rounded-2xl bg-ivoryDark border border-borderWarm space-y-3 text-xs">
+            <p class="text-graphiteMuted leading-relaxed">
+              Укажите <strong>Bot Token</strong> (из @BotFather) и <strong>Chat ID</strong> менеджера или группы. После сохранения заявки с сайта будут приходить прямо в ваш Telegram.
+            </p>
+            <div>
+              <label class="block font-medium text-graphite mb-1">Telegram Bot Token</label>
+              <input type="text" id="tgBotToken" placeholder="123456789:AAF..." class="w-full px-3 py-2 rounded-lg bg-ivory border border-borderWarm text-xs text-graphite font-mono" />
+            </div>
+            <div>
+              <label class="block font-medium text-graphite mb-1">Chat ID получателя</label>
+              <input type="text" id="tgChatId" placeholder="-100123456789 или 987654321" class="w-full px-3 py-2 rounded-lg bg-ivory border border-borderWarm text-xs text-graphite font-mono" />
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-1">
+              <button type="button" onclick="saveBotSettings()" class="px-3.5 py-2 rounded-lg bg-sage text-ivory font-medium hover:bg-sageDark transition-colors">
+                Сохранить ключи
+              </button>
+              <button type="button" onclick="clearBotSettings()" class="px-3 py-2 rounded-lg text-graphiteMuted hover:text-terracotta">
+                Сбросить
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Success State (Shows Real Sent Confirmation or Live Telegram Preview) -->
+      <div id="modalSuccessState" class="hidden space-y-5 text-center py-2">
+        <div class="w-14 h-14 mx-auto rounded-full bg-sageLight text-sage flex items-center justify-center text-2xl">
+          ✓
+        </div>
+        <div>
+          <h3 class="font-serif-editorial text-3xl font-semibold text-graphite">Заявка сформирована!</h3>
+          <p id="successDeliveryStatus" class="text-sm text-graphiteMuted mt-1.5">
+            Сообщение подготовлено для передачи менеджеру в Telegram.
+          </p>
+        </div>
+
+        <!-- Preview of the Telegram Message Card -->
+        <div class="text-left p-4 rounded-2xl bg-[#EBF3FA] border border-[#C6DDF0] text-graphite text-xs space-y-1.5 font-sans">
+          <div class="flex items-center justify-between text-[11px] font-semibold text-[#2B6CB0] pb-1 border-b border-[#C6DDF0]">
+            <span>Telegram Bot • Новая заявка с сайта</span>
+            <span>Только что</span>
+          </div>
+          <pre id="tgMessagePreview" class="whitespace-pre-wrap font-sans text-xs text-graphite leading-relaxed"></pre>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3 pt-2">
+          <a id="directTgFallbackLink" href="https://t.me/" target="_blank" rel="noopener" class="flex-1 py-3.5 px-5 rounded-xl bg-sage hover:bg-sageDark text-ivory font-semibold text-sm transition-colors flex items-center justify-center gap-2">
+            <span>Открыть Telegram</span>
+            <span>↗</span>
+          </a>
+          <button onclick="resetModalForm()" class="py-3.5 px-5 rounded-xl bg-ivoryDark hover:bg-borderWarm text-graphite font-medium text-sm transition-colors">
+            Вернуться на сайт
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Custom Non-Intrusive Toast Notification -->
+  <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden max-w-sm px-5 py-3.5 rounded-2xl bg-graphite text-ivory text-xs sm:text-sm shadow-xl border border-ivory/10 transition-all">
+    <span id="toastText">Уведомление</span>
+  </div>
+
+  <!-- JavaScript Logic -->
+  <script>
+    // 1. Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // 2. Interactive Diagnostic Cards
+    function toggleDiagnosticCard(card) {
+      const insight = card.querySelector('.diag-insight');
+      const badge = card.querySelector('.diag-badge');
+      const isHidden = insight.classList.contains('hidden');
+
+      if (isHidden) {
+        insight.classList.remove('hidden');
+        card.classList.add('border-sage', 'ring-1', 'ring-sage/20');
+        badge.textContent = 'Свернуть ↑';
+        badge.classList.add('bg-sage', 'text-ivory');
+      } else {
+        insight.classList.add('hidden');
+        card.classList.remove('border-sage', 'ring-1', 'ring-sage/20');
+        badge.textContent = 'Раскрыть суть ↓';
+        badge.classList.remove('bg-sage', 'text-ivory');
+      }
+    }
+
+    // 3. Program Day Tabs & Accordions
+    function switchProgramTab(mode) {
+      const day1 = document.getElementById('content-day1');
+      const day2 = document.getElementById('content-day2');
+      const tabs = document.querySelectorAll('.program-tab');
+
+      tabs.forEach(t => {
+        t.classList.remove('bg-sage', 'text-ivory', 'shadow-sm');
+        t.classList.add('bg-ivory', 'text-graphite', 'border', 'border-borderWarm');
+      });
+
+      const activeTab = document.getElementById('tab-' + mode);
+      activeTab.classList.remove('bg-ivory', 'text-graphite', 'border', 'border-borderWarm');
+      activeTab.classList.add('bg-sage', 'text-ivory', 'shadow-sm');
+
+      if (mode === 'day1') {
+        day1.classList.remove('hidden');
+        day2.classList.add('hidden');
+      } else if (mode === 'day2') {
+        day1.classList.add('hidden');
+        day2.classList.remove('hidden');
+        day2.classList.remove('mt-8');
+      } else {
+        day1.classList.remove('hidden');
+        day2.classList.remove('hidden');
+        day2.classList.add('mt-8');
+      }
+    }
+
+    function toggleAccordion(btn) {
+      const item = btn.closest('.accordion-item');
+      item.classList.toggle('active');
+    }
+
+    // 4. Scroll Reveal Observer
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // 5. Modal & Telegram Integration Logic
+    const regModal = document.getElementById('regModal');
+    const tariffSelect = document.getElementById('tariffSelect');
+    const modalBadge = document.getElementById('modalBadge');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalSubtitle = document.getElementById('modalSubtitle');
+
+    function loadBotSettings() {
+      const token = localStorage.getItem('akubova_tg_token') || '';
+      const chatId = localStorage.getItem('akubova_tg_chat_id') || '';
+      document.getElementById('tgBotToken').value = token;
+      document.getElementById('tgChatId').value = chatId;
+
+      const dot = document.getElementById('tgStatusDot');
+      if (token && chatId) {
+        dot.classList.remove('bg-amber-500');
+        dot.classList.add('bg-emerald-500');
+      } else {
+        dot.classList.remove('bg-emerald-500');
+        dot.classList.add('bg-amber-500');
+      }
+    }
+
+    function saveBotSettings() {
+      const token = document.getElementById('tgBotToken').value.trim();
+      const chatId = document.getElementById('tgChatId').value.trim();
+      localStorage.setItem('akubova_tg_token', token);
+      localStorage.setItem('akubova_tg_chat_id', chatId);
+      loadBotSettings();
+      showToast(token && chatId ? 'Telegram-бот подключён! Заявки будут улетать автоматически.' : 'Настройки сохранены.');
+    }
+
+    function clearBotSettings() {
+      localStorage.removeItem('akubova_tg_token');
+      localStorage.removeItem('akubova_tg_chat_id');
+      loadBotSettings();
+      showToast('Ключи Telegram-бота очищены.');
+    }
+
+    function toggleBotSettings() {
+      const panel = document.getElementById('botSettingsPanel');
+      const arrow = document.getElementById('tgSettingsArrow');
+      panel.classList.toggle('hidden');
+      arrow.textContent = panel.classList.contains('hidden') ? '▼' : '▲';
+    }
+
+    function openModal(preset = 'special', openSettings = false) {
+      resetModalForm();
+      loadBotSettings();
+
+      if (preset === 'lead') {
+        tariffSelect.selectedIndex = 2;
+        modalBadge.textContent = 'Бесплатный PDF-фрагмент';
+        modalBadge.className = 'inline-block px-3 py-1 rounded-full bg-terracottaLight text-terracotta text-xs font-semibold mb-3';
+        modalTitle.textContent = 'Скачать 1-ю главу методички';
+        modalSubtitle.textContent = 'Оставьте ваш ник в Telegram или почту — мы сразу пришлём чек-лист диагностики защит и уровня организации личности.';
+      } else if (preset === 'standard') {
+        tariffSelect.selectedIndex = 1;
+        modalBadge.textContent = 'Онлайн-интенсив • 28–29 ноября';
+        modalBadge.className = 'inline-block px-3 py-1 rounded-full bg-sageLight text-sage text-xs font-semibold mb-3';
+        modalTitle.textContent = 'Регистрация на интенсив (15 000 ₽)';
+        modalSubtitle.textContent = 'Заполните форму — заявка мгновенно передаётся менеджеру в Telegram для подтверждения участия.';
+      } else {
+        tariffSelect.selectedIndex = 0;
+        modalBadge.textContent = 'Спеццена • Выгода 3 000 ₽';
+        modalBadge.className = 'inline-block px-3 py-1 rounded-full bg-terracottaLight text-terracotta text-xs font-semibold mb-3';
+        modalTitle.textContent = 'Бронь места по спеццене (12 000 ₽)';
+        modalSubtitle.textContent = 'Для участников эфира 20 ноября. Заявка сразу поступает в Telegram-бот службы заботы.';
+      }
+
+      if (openSettings) {
+        document.getElementById('botSettingsPanel').classList.remove('hidden');
+        document.getElementById('tgSettingsArrow').textContent = '▲';
+      }
+
+      regModal.classList.remove('hidden');
+      regModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      regModal.classList.add('hidden');
+      regModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function resetModalForm() {
+      document.getElementById('modalFormState').classList.remove('hidden');
+      document.getElementById('modalSuccessState').classList.add('hidden');
+      document.getElementById('leadForm').reset();
+    }
+
+    // Close modal on outside click
+    regModal.addEventListener('click', (e) => {
+      if (e.target === regModal) closeModal();
+    });
+
+    // Handle Form Submission & Real Telegram API Call
+    async function handleLeadSubmit(event) {
+      event.preventDefault();
+
+      const tariff = tariffSelect.value;
+      const name = document.getElementById('leadName').value.trim();
+      const contact = document.getElementById('leadContact').value.trim();
+      const email = document.getElementById('leadEmail').value.trim() || 'Не указан';
+      const submitBtn = document.getElementById('submitBtn');
+
+      const formattedMessage =
+        `🌿 Новая заявка: «Методичка психолога»\n\n` +
+        `📌 Тариф: ${tariff}\n` +
+        `👤 Имя: ${name}\n` +
+        `💬 Telegram / Тел: ${contact}\n` +
+        `✉️ Email: ${email}\n` +
+        `📅 Интенсив: 28–29 ноября`;
+
+      const token = localStorage.getItem('akubova_tg_token');
+      const chatId = localStorage.getItem('akubova_tg_chat_id');
+
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<span>Отправляем в Telegram...</span>';
+
+      let realSent = false;
+
+      if (token && chatId) {
+        try {
+          const response = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              chat_id: chatId,
+              text: formattedMessage
+            })
+          });
+          const data = await response.json();
+          if (data.ok) {
+            realSent = true;
+          } else {
+            showToast('Ошибка Telegram API: ' + (data.description || 'проверьте Token и Chat ID'));
+          }
+        } catch (err) {
+          showToast('Не удалось соединиться с Telegram API. Показан резервный переход.');
+        }
+      }
+
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = '<span>Отправить заявку в Telegram</span><span>→</span>';
+
+      // Show Success State
+      document.getElementById('modalFormState').classList.add('hidden');
+      document.getElementById('modalSuccessState').classList.remove('hidden');
+      document.getElementById('tgMessagePreview').textContent = formattedMessage;
+
+      const statusEl = document.getElementById('successDeliveryStatus');
+      if (realSent) {
+        statusEl.innerHTML = '<span class="text-sage font-semibold">✓ Заявка успешно доставлена в Telegram-бот менеджера!</span> Мы свяжемся с вами в ближайшее время.';
+      } else {
+        statusEl.innerHTML = 'Чтобы заявка улетала автоматически без клика, укажите Bot Token и Chat ID в настройках формы. А пока вы можете отправить её в один клик напрямую:';
+      }
+
+      // Prepare pre-filled t.me share/message link as instant fallback
+      const encodedText = encodeURIComponent(formattedMessage);
+      document.getElementById('directTgFallbackLink').href = `https://t.me/share/url?url=${encodeURIComponent('https://akubova.ru/metodichka-psikhologa')}&text=${encodedText}`;
+    }
+
+    // Toast helper
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      document.getElementById('toastText').textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => box.classList.add('hidden'), 3800);
+    }
+
+    // Initialize saved bot indicator on load
+    loadBotSettings();
+  </script>
+</body>
+</html>
