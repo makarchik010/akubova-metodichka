@@ -6,10 +6,10 @@
   <title>Методичка психолога — онлайн-интенсив Екатерины Акубовой</title>
   <meta name="description" content="Два дня о ключевых процессах психики, которые помогут вам глубже понимать личность клиента и выбирать правильную тактику психологической помощи. 28–29 ноября." />
 
-  <!-- Шрифты в стиле оригинала: Playfair Display (редакционные заголовки) + Montserrat (наборный текст) -->
+  <!-- Шрифты в стиле оригинала: Montserrat (плотный заголовок + набор) и Cormorant Garamond (редакционные акценты) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -25,11 +25,10 @@
             bordeaux: '#793D43',
             bordeauxDark: '#5E2E33',
             sand: '#B7A58B',
-            hairline: '#D6CEC0',
-            verified: '#2AABEE'
+            hairline: '#D6CEC0'
           },
           fontFamily: {
-            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
             sans: ['"Montserrat"', 'system-ui', 'sans-serif'],
           }
         }
@@ -57,7 +56,7 @@
     }
 
     .font-editorial {
-      font-family: 'Playfair Display', Georgia, serif;
+      font-family: 'Cormorant Garamond', Georgia, serif;
     }
 
     /* Аккордеон */
@@ -80,10 +79,10 @@
       color: var(--accent-bordeaux);
     }
 
-    /* Плавные анимации появления и "выезда" текста (Tilda-style smooth reveal) */
+    /* Плавные анимации появления и "выезда" текста */
     .reveal-up {
       opacity: 0;
-      transform: translateY(28px);
+      transform: translateY(26px);
       transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
                   transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
       will-change: opacity, transform;
@@ -102,8 +101,8 @@
       display: block;
       opacity: 0;
       transform: translateY(105%);
-      transition: transform 0.95s cubic-bezier(0.16, 1, 0.3, 1),
-                  opacity 0.7s ease;
+      transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+                  opacity 0.65s ease;
       will-change: transform, opacity;
     }
     .line-slide.is-visible {
@@ -111,15 +110,24 @@
       transform: translateY(0);
     }
 
-    /* Задержки для каскадного появления */
     .delay-100 { transition-delay: 0.1s; }
     .delay-200 { transition-delay: 0.2s; }
     .delay-300 { transition-delay: 0.3s; }
     .delay-400 { transition-delay: 0.4s; }
 
-    /* Портретная рамка автора */
-    .portrait-frame {
-      box-shadow: 14px 18px 36px -18px rgba(41, 39, 36, 0.25);
+    /* Плавное растворение краёв фото в фон страницы, как на akubova.ru */
+    .hero-photo-fade {
+      mask-image: linear-gradient(to top, transparent 0%, black 14%, black 100%);
+      -webkit-mask-image: linear-gradient(to top, transparent 0%, black 14%, black 100%);
+    }
+
+    @keyframes slowSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .gc-stamp-ring {
+      animation: slowSpin 38s linear infinite;
+      transform-origin: center;
     }
   </style>
 </head>
@@ -128,31 +136,21 @@
   <!-- ВЕРХНЯЯ НАВИГАЦИЯ -->
   <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur-xs border-b border-hairline">
     <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 sm:h-20 flex items-center justify-between">
-      <!-- Имя автора + значок верификации -->
-      <a href="#" class="flex items-center gap-3 group">
+      <a href="#" class="flex items-center gap-3">
         <div class="w-9 h-9 overflow-hidden border border-hairline bg-paperAlt shrink-0">
-          <img id="navAuthorThumb" src="" alt="Екатерина Акубова" class="w-full h-full object-cover hidden" />
+          <img id="navAuthorThumb" src="" alt="Екатерина Акубова" class="w-full h-full object-cover object-top hidden" />
           <div id="navAuthorFallback" class="w-full h-full flex items-center justify-center font-editorial text-sm font-semibold text-bordeaux">ЕА</div>
         </div>
         <div>
-          <div class="flex items-center gap-1.5">
-            <span class="font-editorial text-lg sm:text-xl font-medium tracking-tight text-ink leading-none">
-              Екатерина Акубова
-            </span>
-            <!-- Значок "Проверено" (как в оригинале / Telegram) -->
-            <span title="Подтверждённый автор" class="inline-flex items-center justify-center w-4 h-4 shrink-0">
-              <svg viewBox="0 0 24 24" class="w-4 h-4 fill-verified" aria-label="Проверено">
-                <path d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-3.998-3.818-3.998-.47 0-.92.084-1.336.25C14.818 2.415 13.51 1.5 12 1.5s-2.816.917-3.437 2.25c-.415-.165-.866-.25-1.336-.25-2.11 0-3.818 1.79-3.818 4 0 .494.083.964.237 1.4-1.272.65-2.147 2.018-2.147 3.6 0 1.495.782 2.798 1.942 3.486-.02.17-.032.34-.032.514 0 2.21 1.708 4 3.818 4 .47 0 .92-.086 1.335-.25.62 1.334 1.926 2.25 3.437 2.25 1.512 0 2.818-.916 3.437-2.25.415.163.865.248 1.336.248 2.11 0 3.818-1.79 3.818-4 0-.174-.012-.344-.033-.513 1.158-.687 1.943-1.99 1.943-3.484zm-6.616-3.334l-4.334 6.5c-.145.217-.382.334-.625.334-.143 0-.288-.04-.416-.126l-.115-.094-2.415-2.415c-.293-.293-.293-.768 0-1.06s.768-.294 1.06 0l1.77 1.767 3.825-5.74c.23-.345.696-.436 1.04-.207.346.23.44.696.21 1.04z"/>
-              </svg>
-            </span>
-          </div>
+          <span class="block font-editorial text-lg sm:text-xl font-semibold tracking-tight text-ink leading-none">
+            Екатерина Акубова
+          </span>
           <span class="block text-[10px] uppercase tracking-[0.2em] text-inkMuted mt-1">
-            Онлайн-интенсив для психологов
+            Онлайн-интенсив
           </span>
         </div>
       </a>
 
-      <!-- Десктопное меню -->
       <nav class="hidden md:flex items-center gap-8 text-[13px] tracking-wide text-inkMuted">
         <a href="#context" class="hover:text-bordeaux transition-colors">О подходе</a>
         <a href="#outcomes" class="hover:text-bordeaux transition-colors">Результаты</a>
@@ -160,9 +158,8 @@
         <a href="#pricing" class="hover:text-bordeaux transition-colors">Стоимость</a>
       </nav>
 
-      <!-- Кнопка в шапке -->
       <div class="flex items-center gap-3">
-        <button onclick="openModal('standard')" class="px-4 sm:px-5 py-2.5 bg-bordeaux hover:bg-bordeauxDark text-paper text-xs sm:text-[13px] font-medium tracking-wide transition-colors">
+        <button onclick="openModal('standard')" class="px-4 sm:px-5 py-2.5 bg-bordeaux hover:bg-bordeauxDark text-paper text-xs sm:text-[13px] font-medium uppercase tracking-wider transition-colors">
           Зарегистрироваться
         </button>
         <button id="mobileMenuBtn" aria-label="Открыть меню" class="md:hidden p-2 text-ink border border-hairline">
@@ -173,7 +170,6 @@
       </div>
     </div>
 
-    <!-- Мобильное меню -->
     <div id="mobileMenu" class="hidden md:hidden bg-paper border-b border-hairline px-5 py-5 space-y-3">
       <a href="#context" class="mobile-nav-link block py-1.5 text-sm text-ink hover:text-bordeaux">О подходе и задачах</a>
       <a href="#outcomes" class="mobile-nav-link block py-1.5 text-sm text-ink hover:text-bordeaux">Что вы получите в результате</a>
@@ -187,114 +183,117 @@
     </div>
   </header>
 
-  <!-- 1. ПЕРВЫЙ ЭКРАН С РЕАЛЬНЫМ ПОРТРЕТОМ АВТОРА И ПЛАВНЫМ ВЫЕЗДОМ ТЕКСТА -->
-  <section class="pt-10 pb-16 sm:pt-14 sm:pb-24 border-b border-hairline">
+  <!-- 1. ПЕРВЫЙ ЭКРАН: ФОТО СЛЕВА + ТЕКСТ И ПЕЧАТЬ GETCOURSE СПРАВА (КАК В ОРИГИНАЛЕ) -->
+  <section class="relative pt-8 pb-12 sm:pt-12 sm:pb-16 lg:pt-14 lg:pb-20 border-b border-hairline overflow-hidden">
     <div class="max-w-6xl mx-auto px-5 sm:px-8">
-      
-      <!-- Верхний издательский колонтитул -->
-      <div class="reveal-up flex flex-wrap items-center justify-between gap-4 pb-5 mb-10 sm:mb-14 border-b border-hairline text-xs uppercase tracking-[0.18em] text-inkMuted">
-        <span>Онлайн • 28–29 ноября</span>
-        <span class="hidden sm:inline">Интенсив «Методичка психолога»</span>
-        <span>Прямой эфир</span>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
         
-        <!-- Левая колонка: Главный типографический центр (7 колонок) -->
-        <div class="lg:col-span-7">
-          <div class="reveal-up flex items-center gap-2 mb-4">
-            <span class="text-xs uppercase tracking-[0.22em] text-bordeaux font-medium">Интенсив</span>
-            <span class="text-inkMuted">•</span>
-            <span class="text-xs uppercase tracking-[0.18em] text-inkMuted">28–29 ноября</span>
-          </div>
+        <!-- ЛЕВАЯ КОЛОНКА (5 колонок): Крупное фото Екатерины Акубовой -->
+        <div class="lg:col-span-5 order-2 lg:order-1 flex justify-center">
+          <div class="reveal-up relative w-full max-w-[440px]">
+            <div class="relative aspect-[4/5] w-full overflow-hidden bg-paperAlt/40">
+              <img
+                id="heroAuthorPhoto"
+                src=""
+                alt="Екатерина Акубова — автор интенсива Методичка психолога"
+                class="w-full h-full object-cover object-top hero-photo-fade hidden"
+              />
 
-          <!-- Маскированный выезд заголовка построчно -->
-          <h1 class="font-editorial text-5xl sm:text-6xl lg:text-[72px] font-normal text-ink leading-[1.02] tracking-tight">
-            <span class="line-mask">
-              <span class="line-slide">Методичка</span>
-            </span>
-            <span class="line-mask">
-              <span class="line-slide delay-100 italic text-bordeaux">психолога</span>
-            </span>
-          </h1>
-
-          <div class="reveal-up delay-200 w-16 h-px bg-bordeaux my-7 sm:my-8"></div>
-
-          <p class="reveal-up delay-200 text-base sm:text-lg text-ink/90 leading-[1.7] max-w-xl font-normal">
-            Два дня о ключевых процессах психики, которые помогут вам глубже понимать личность клиента и выбирать правильную тактику психологической помощи.
-          </p>
-
-          <!-- Действия (CTA) -->
-          <div class="reveal-up delay-300 mt-9 sm:mt-10 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
-            <a href="#pricing" class="px-8 py-4 bg-bordeaux hover:bg-bordeauxDark text-paper text-sm font-medium tracking-wide text-center transition-colors">
-              Зарегистрироваться
-            </a>
-            <button onclick="openModal('lead')" class="px-6 py-4 bg-transparent hover:bg-paperAlt/60 border border-ink/25 text-ink text-sm font-medium tracking-wide transition-colors">
-              Задать вопрос в Telegram
-            </button>
-          </div>
-
-          <!-- Плашка спикера с синей галочкой "Проверено" -->
-          <div class="reveal-up delay-400 mt-10 pt-6 border-t border-hairline flex items-center gap-4">
-            <div>
-              <div class="flex items-center gap-1.5">
-                <span class="font-editorial text-xl sm:text-2xl font-medium text-ink">Екатерина Акубова</span>
-                <!-- Иконка верификации -->
-                <svg viewBox="0 0 24 24" class="w-5 h-5 fill-verified shrink-0" aria-label="Проверено">
-                  <path d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-3.998-3.818-3.998-.47 0-.92.084-1.336.25C14.818 2.415 13.51 1.5 12 1.5s-2.816.917-3.437 2.25c-.415-.165-.866-.25-1.336-.25-2.11 0-3.818 1.79-3.818 4 0 .494.083.964.237 1.4-1.272.65-2.147 2.018-2.147 3.6 0 1.495.782 2.798 1.942 3.486-.02.17-.032.34-.032.514 0 2.21 1.708 4 3.818 4 .47 0 .92-.086 1.335-.25.62 1.334 1.926 2.25 3.437 2.25 1.512 0 2.818-.916 3.437-2.25.415.163.865.248 1.336.248 2.11 0 3.818-1.79 3.818-4 0-.174-.012-.344-.033-.513 1.158-.687 1.943-1.99 1.943-3.484zm-6.616-3.334l-4.334 6.5c-.145.217-.382.334-.625.334-.143 0-.288-.04-.416-.126l-.115-.094-2.415-2.415c-.293-.293-.293-.768 0-1.06s.768-.294 1.06 0l1.77 1.767 3.825-5.74c.23-.345.696-.436 1.04-.207.346.23.44.696.21 1.04z"/>
-                </svg>
+              <!-- Заглушка, если ссылка на фото не указана -->
+              <div id="heroAuthorPlaceholder" class="w-full h-full bg-paperAlt border border-hairline p-8 flex flex-col justify-between">
+                <span class="text-[10px] uppercase tracking-[0.2em] text-inkMuted">Екатерина Акубова</span>
+                <div class="my-auto text-center">
+                  <span class="font-editorial italic text-5xl text-bordeaux">ЕА</span>
+                  <p class="text-xs text-inkMuted mt-3 max-w-[220px] mx-auto leading-relaxed">
+                    Вставьте прямую ссылку на фото в переменную <code>AUTHOR_PHOTO_URL</code> в коде сайта
+                  </p>
+                </div>
+                <span class="text-[10px] uppercase tracking-[0.2em] text-inkMuted">28–29 ноября</span>
               </div>
-              <p class="text-xs sm:text-sm text-inkMuted mt-0.5">
-                Автор интенсива «Методичка психолога» • <a href="https://akubova.ru" target="_blank" rel="noopener" class="underline decoration-hairline hover:text-bordeaux">akubova.ru</a>
-              </p>
             </div>
           </div>
         </div>
 
-        <!-- Правая колонка: Реальное фото Екатерины Акубовой в редакционной рамке (5 колонок) -->
-        <div class="lg:col-span-5 flex justify-center lg:justify-end">
-          <div class="reveal-up delay-200 w-full max-w-[400px]">
-            <div class="relative bg-paperAlt border border-hairline p-3 sm:p-4 portrait-frame">
-              <div class="relative aspect-[4/5] w-full overflow-hidden bg-paperAlt">
-                <!-- Реальное фото подгружается из константы AUTHOR_PHOTO_URL -->
-                <img
-                  id="heroAuthorPhoto"
-                  src=""
-                  alt="Екатерина Акубова — автор интенсива Методичка психолога"
-                  class="w-full h-full object-cover object-top hidden"
-                />
+        <!-- ПРАВАЯ КОЛОНКА (7 колонок): Дата, плотный заголовок, печать GC, оффер и кнопка -->
+        <div class="lg:col-span-7 order-1 lg:order-2 flex flex-col items-center lg:items-start text-center lg:text-left">
+          
+          <!-- Верхняя дата с иконкой календаря как на оригинале -->
+          <div class="reveal-up flex flex-col items-center lg:items-start mb-6">
+            <div class="w-7 h-7 border border-sand/80 flex items-center justify-center text-bordeaux mb-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+              </svg>
+            </div>
+            <span class="text-xs sm:text-[13px] font-semibold uppercase tracking-[0.2em] text-bordeaux">
+              Онлайн
+            </span>
+            <span class="text-sm sm:text-base font-semibold uppercase tracking-[0.14em] text-ink mt-0.5">
+              28–29 ноября
+            </span>
+          </div>
 
-                <!-- Аккуратная издательская заглушка, если ссылка на фото ещё не подставлена -->
-                <div id="heroAuthorPlaceholder" class="w-full h-full bg-bordeaux text-paper p-7 flex flex-col justify-between">
-                  <div class="flex items-center justify-between text-[10px] uppercase tracking-[0.2em] text-paper/70 pb-3 border-b border-paper/20">
-                    <span>Автор проекта</span>
-                    <span>28–29 ноября</span>
-                  </div>
-                  <div class="my-auto text-center">
-                    <span class="font-editorial italic text-5xl text-sand">ЕА</span>
-                    <p class="font-editorial text-2xl mt-3">Екатерина Акубова</p>
-                    <p class="text-[11px] text-paper/70 mt-2 max-w-[220px] mx-auto leading-relaxed">
-                      Вставьте прямую ссылку на фото автора в переменную <code class="text-sand">AUTHOR_PHOTO_URL</code> в коде сайта
-                    </p>
-                  </div>
-                  <div class="pt-3 border-t border-paper/20 text-[10px] uppercase tracking-[0.2em] text-sand text-center">
-                    Методичка психолога
-                  </div>
-                </div>
-              </div>
+          <!-- Надзаголовок + Заголовок + Круглая печать "ПРОВЕРЕНО GETCOURSE" -->
+          <div class="relative w-full">
+            <p class="reveal-up delay-100 text-xs sm:text-sm uppercase tracking-[0.25em] text-inkMuted font-medium mb-2">
+              Интенсив
+            </p>
 
-              <!-- Подпись под фотографией как в журнале -->
-              <div class="pt-3.5 px-1 flex items-center justify-between text-xs text-inkMuted">
-                <div class="flex items-center gap-1.5">
-                  <span class="font-medium text-ink">Екатерина Акубова</span>
-                  <svg viewBox="0 0 24 24" class="w-4 h-4 fill-verified shrink-0" aria-label="Проверено">
-                    <path d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-3.998-3.818-3.998-.47 0-.92.084-1.336.25C14.818 2.415 13.51 1.5 12 1.5s-2.816.917-3.437 2.25c-.415-.165-.866-.25-1.336-.25-2.11 0-3.818 1.79-3.818 4 0 .494.083.964.237 1.4-1.272.65-2.147 2.018-2.147 3.6 0 1.495.782 2.798 1.942 3.486-.02.17-.032.34-.032.514 0 2.21 1.708 4 3.818 4 .47 0 .92-.086 1.335-.25.62 1.334 1.926 2.25 3.437 2.25 1.512 0 2.818-.916 3.437-2.25.415.163.865.248 1.336.248 2.11 0 3.818-1.79 3.818-4 0-.174-.012-.344-.033-.513 1.158-.687 1.943-1.99 1.943-3.484zm-6.616-3.334l-4.334 6.5c-.145.217-.382.334-.625.334-.143 0-.288-.04-.416-.126l-.115-.094-2.415-2.415c-.293-.293-.293-.768 0-1.06s.768-.294 1.06 0l1.77 1.767 3.825-5.74c.23-.345.696-.436 1.04-.207.346.23.44.696.21 1.04z"/>
-                  </svg>
-                </div>
-                <span class="text-[11px] uppercase tracking-wider">Онлайн-интенсив</span>
+            <div class="relative inline-block">
+              <h1 class="text-4xl sm:text-5xl lg:text-[58px] font-semibold uppercase text-bordeaux leading-[1.06] tracking-[0.02em]">
+                <span class="line-mask">
+                  <span class="line-slide">Методичка</span>
+                </span>
+                <span class="line-mask">
+                  <span class="line-slide delay-100">психолога</span>
+                </span>
+              </h1>
+
+              <!-- Круглый штамп "ПРОВЕРЕНО GETCOURSE" справа от заголовка как в оригинале -->
+              <div class="reveal-up delay-200 hidden sm:flex items-center justify-center w-20 h-20 lg:w-22 lg:h-22 -top-7 -right-16 lg:-right-20 absolute pointer-events-none select-none" title="Проверено GetCourse">
+                <svg viewBox="0 0 120 120" class="w-full h-full">
+                  <defs>
+                    <path id="gcCirclePath" d="M 60, 60 m -42, 0 a 42,42 0 1,1 84,0 a 42,42 0 1,1 -84,0" />
+                  </defs>
+                  <!-- Внешний и внутренний контуры печати -->
+                  <circle cx="60" cy="60" r="54" fill="#F5F1E9" fill-opacity="0.88" stroke="#5C5750" stroke-width="1.2" />
+                  <circle cx="60" cy="60" r="32" fill="none" stroke="#5C5750" stroke-width="1" />
+                  <!-- Круговой текст ПРОВЕРЕНО • GETCOURSE -->
+                  <text fill="#5C5750" font-size="9.5" font-weight="600" letter-spacing="2.6">
+                    <textPath href="#gcCirclePath" startOffset="4%">
+                      ПРОВЕРЕНО • GETCOURSE •
+                    </textPath>
+                  </text>
+                  <!-- Буквы GC в центре -->
+                  <text x="60" y="66" text-anchor="middle" fill="#292724" font-size="20" font-weight="700" letter-spacing="0.5">
+                    GC
+                  </text>
+                </svg>
               </div>
             </div>
           </div>
+
+          <!-- Описание интенсива (текст 1-в-1 из оригинала) -->
+          <p class="reveal-up delay-200 mt-6 sm:mt-7 text-sm sm:text-base lg:text-[17px] uppercase tracking-[0.03em] text-ink/90 leading-[1.65] max-w-xl font-normal">
+            Два дня о ключевых процессах психики, которые помогут вам глубже понимать личность клиента и выбирать правильную тактику психологической помощи
+          </p>
+
+          <!-- Кнопка регистрации -->
+          <div class="reveal-up delay-300 mt-8 sm:mt-9 flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full sm:w-auto">
+            <a href="#pricing" class="px-10 py-4 bg-bordeaux hover:bg-bordeauxDark text-paper text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] text-center transition-colors">
+              Зарегистрироваться
+            </a>
+            <button onclick="openModal('lead')" class="px-6 py-4 bg-transparent hover:bg-paperAlt/60 border border-ink/25 text-ink text-xs sm:text-sm font-medium uppercase tracking-[0.1em] transition-colors">
+              Служба заботы
+            </button>
+          </div>
+
+          <!-- Мобильная версия штампа GC (чтобы на телефоне не обрезалось справа) -->
+          <div class="reveal-up delay-300 sm:hidden mt-6 inline-flex items-center gap-2.5 px-3.5 py-1.5 border border-hairline text-[11px] uppercase tracking-[0.18em] text-inkMuted">
+            <span class="font-bold text-ink">GC</span>
+            <span>•</span>
+            <span>Проверено GetCourse</span>
+          </div>
+
         </div>
 
       </div>
@@ -306,10 +305,9 @@
     <div class="max-w-6xl mx-auto px-5 sm:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
         
-        <!-- Левая колонка -->
         <div class="lg:col-span-5 reveal-up">
-          <span class="text-xs uppercase tracking-[0.2em] text-bordeaux font-medium">Система для работы</span>
-          <h2 class="font-editorial text-3xl sm:text-4xl lg:text-[42px] font-normal text-ink leading-[1.15] mt-3">
+          <span class="text-xs uppercase tracking-[0.2em] text-bordeaux font-semibold">Система для работы</span>
+          <h2 class="font-editorial text-3xl sm:text-4xl lg:text-[42px] font-medium text-ink leading-[1.15] mt-3">
             Психика человека — это не набор симптомов и реакций!
           </h2>
           <p class="text-sm sm:text-base text-inkMuted leading-[1.75] mt-5">
@@ -341,7 +339,6 @@
           </div>
         </div>
 
-        <!-- Правая колонка: 4 клинические ситуации с каскадным выездом -->
         <div class="lg:col-span-7">
           <div class="reveal-up pb-4 border-b border-hairline flex items-center justify-between">
             <span class="text-xs uppercase tracking-[0.18em] text-inkMuted">Сложности в работе</span>
@@ -378,10 +375,9 @@
             </article>
           </div>
 
-          <div class="reveal-up pt-5">
-            <button onclick="openModal('standard')" class="inline-flex items-center gap-3 text-sm font-medium text-bordeaux hover:text-bordeauxDark border-b border-bordeaux pb-1 transition-colors">
-              <span>Зарегистрироваться</span>
-              <span>→</span>
+          <div class="reveal-up pt-6">
+            <button onclick="openModal('standard')" class="px-8 py-3.5 bg-bordeaux hover:bg-bordeauxDark text-paper text-xs uppercase tracking-[0.14em] font-semibold transition-colors">
+              Зарегистрироваться
             </button>
           </div>
         </div>
@@ -394,8 +390,8 @@
   <section id="outcomes" class="py-16 sm:py-24 bg-paperAlt/45 border-b border-hairline">
     <div class="max-w-6xl mx-auto px-5 sm:px-8">
       <div class="max-w-2xl mb-12 sm:mb-14 reveal-up">
-        <span class="text-xs uppercase tracking-[0.2em] text-bordeaux font-medium">Итоги интенсива</span>
-        <h2 class="font-editorial text-3xl sm:text-4xl lg:text-[44px] font-normal text-ink leading-[1.12] mt-2">
+        <span class="text-xs uppercase tracking-[0.2em] text-bordeaux font-semibold">Итоги интенсива</span>
+        <h2 class="font-editorial text-3xl sm:text-4xl lg:text-[44px] font-medium text-ink leading-[1.12] mt-2">
           Что вы получите в результате интенсива?
         </h2>
       </div>
@@ -465,8 +461,8 @@
     <div class="max-w-5xl mx-auto px-5 sm:px-8">
       <div class="reveal-up flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-8 border-b border-hairline">
         <div>
-          <span class="text-xs uppercase tracking-[0.2em] text-bordeaux font-medium">28–29 ноября</span>
-          <h2 class="font-editorial text-3xl sm:text-4xl lg:text-[46px] font-normal text-ink leading-[1.1] mt-2">
+          <span class="text-xs uppercase tracking-[0.2em] text-bordeaux font-semibold">28–29 ноября</span>
+          <h2 class="font-editorial text-3xl sm:text-4xl lg:text-[46px] font-medium text-ink leading-[1.1] mt-2">
             Программа интенсива
           </h2>
         </div>
@@ -488,7 +484,7 @@
       <div id="content-day1" class="pt-8 reveal-up">
         <div class="mb-6">
           <span class="text-xs uppercase tracking-[0.2em] text-bordeaux font-semibold">День 1</span>
-          <h3 class="font-editorial text-2xl sm:text-3xl font-normal text-ink mt-1">
+          <h3 class="text-xl sm:text-2xl font-semibold uppercase tracking-wide text-ink mt-1">
             Психология личности
           </h3>
         </div>
@@ -498,7 +494,7 @@
             <button onclick="toggleAccordion(this)" class="w-full py-5 sm:py-6 text-left flex items-center justify-between gap-4 group">
               <div class="flex items-baseline gap-4 sm:gap-6">
                 <span class="font-editorial italic text-xl text-bordeaux">1.</span>
-                <h4 class="font-editorial text-xl sm:text-2xl font-normal text-ink group-hover:text-bordeaux transition-colors">
+                <h4 class="font-editorial text-xl sm:text-2xl font-medium text-ink group-hover:text-bordeaux transition-colors">
                   Структура психики и организация личности
                 </h4>
               </div>
@@ -517,7 +513,7 @@
             <button onclick="toggleAccordion(this)" class="w-full py-5 sm:py-6 text-left flex items-center justify-between gap-4 group">
               <div class="flex items-baseline gap-4 sm:gap-6">
                 <span class="font-editorial italic text-xl text-bordeaux">2.</span>
-                <h4 class="font-editorial text-xl sm:text-2xl font-normal text-ink group-hover:text-bordeaux transition-colors">
+                <h4 class="font-editorial text-xl sm:text-2xl font-medium text-ink group-hover:text-bordeaux transition-colors">
                   Защитные механизмы
                 </h4>
               </div>
@@ -536,7 +532,7 @@
             <button onclick="toggleAccordion(this)" class="w-full py-5 sm:py-6 text-left flex items-center justify-between gap-4 group">
               <div class="flex items-baseline gap-4 sm:gap-6">
                 <span class="font-editorial italic text-xl text-bordeaux">3.</span>
-                <h4 class="font-editorial text-xl sm:text-2xl font-normal text-ink group-hover:text-bordeaux transition-colors">
+                <h4 class="font-editorial text-xl sm:text-2xl font-medium text-ink group-hover:text-bordeaux transition-colors">
                   Чувства и внутренние конфликты
                 </h4>
               </div>
@@ -555,7 +551,7 @@
             <button onclick="toggleAccordion(this)" class="w-full py-5 sm:py-6 text-left flex items-center justify-between gap-4 group">
               <div class="flex items-baseline gap-4 sm:gap-6">
                 <span class="font-editorial italic text-xl text-bordeaux">4.</span>
-                <h4 class="font-editorial text-xl sm:text-2xl font-normal text-ink group-hover:text-bordeaux transition-colors">
+                <h4 class="font-editorial text-xl sm:text-2xl font-medium text-ink group-hover:text-bordeaux transition-colors">
                   Личная история и сценарии отношений
                 </h4>
               </div>
@@ -576,7 +572,7 @@
       <div id="content-day2" class="hidden pt-10 reveal-up">
         <div class="mb-6">
           <span class="text-xs uppercase tracking-[0.2em] text-bordeaux font-semibold">День 2</span>
-          <h3 class="font-editorial text-2xl sm:text-3xl font-normal text-ink mt-1">
+          <h3 class="text-xl sm:text-2xl font-semibold uppercase tracking-wide text-ink mt-1">
             Терапевтическая работа
           </h3>
         </div>
@@ -586,7 +582,7 @@
             <button onclick="toggleAccordion(this)" class="w-full py-5 sm:py-6 text-left flex items-center justify-between gap-4 group">
               <div class="flex items-baseline gap-4 sm:gap-6">
                 <span class="font-editorial italic text-xl text-bordeaux">1.</span>
-                <h4 class="font-editorial text-xl sm:text-2xl font-normal text-ink group-hover:text-bordeaux transition-colors">
+                <h4 class="font-editorial text-xl sm:text-2xl font-medium text-ink group-hover:text-bordeaux transition-colors">
                   Формулировка случая: от жалобы к пониманию клиента
                 </h4>
               </div>
@@ -605,7 +601,7 @@
             <button onclick="toggleAccordion(this)" class="w-full py-5 sm:py-6 text-left flex items-center justify-between gap-4 group">
               <div class="flex items-baseline gap-4 sm:gap-6">
                 <span class="font-editorial italic text-xl text-bordeaux">2.</span>
-                <h4 class="font-editorial text-xl sm:text-2xl font-normal text-ink group-hover:text-bordeaux transition-colors">
+                <h4 class="font-editorial text-xl sm:text-2xl font-medium text-ink group-hover:text-bordeaux transition-colors">
                   Перенос и контрперенос
                 </h4>
               </div>
@@ -624,7 +620,7 @@
             <button onclick="toggleAccordion(this)" class="w-full py-5 sm:py-6 text-left flex items-center justify-between gap-4 group">
               <div class="flex items-baseline gap-4 sm:gap-6">
                 <span class="font-editorial italic text-xl text-bordeaux">3.</span>
-                <h4 class="font-editorial text-xl sm:text-2xl font-normal text-ink group-hover:text-bordeaux transition-colors">
+                <h4 class="font-editorial text-xl sm:text-2xl font-medium text-ink group-hover:text-bordeaux transition-colors">
                   Терапевтические интервенции: как выбирать способ работы
                 </h4>
               </div>
@@ -643,7 +639,7 @@
             <button onclick="toggleAccordion(this)" class="w-full py-5 sm:py-6 text-left flex items-center justify-between gap-4 group">
               <div class="flex items-baseline gap-4 sm:gap-6">
                 <span class="font-editorial italic text-xl text-bordeaux">4.</span>
-                <h4 class="font-editorial text-xl sm:text-2xl font-normal text-ink group-hover:text-bordeaux transition-colors">
+                <h4 class="font-editorial text-xl sm:text-2xl font-medium text-ink group-hover:text-bordeaux transition-colors">
                   Сложные состояния и границы работы
                 </h4>
               </div>
@@ -666,24 +662,23 @@
   <section id="pricing" class="py-16 sm:py-24 border-b border-hairline">
     <div class="max-w-5xl mx-auto px-5 sm:px-8">
       <div class="mb-12 reveal-up">
-        <span class="text-xs uppercase tracking-[0.2em] text-bordeaux font-medium">Регистрация</span>
-        <h2 class="font-editorial text-3xl sm:text-4xl lg:text-[46px] font-normal text-ink leading-[1.1] mt-2">
+        <span class="text-xs uppercase tracking-[0.2em] text-bordeaux font-semibold">Регистрация</span>
+        <h2 class="font-editorial text-3xl sm:text-4xl lg:text-[46px] font-medium text-ink leading-[1.1] mt-2">
           Стоимость
         </h2>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
         
-        <!-- Основная стоимость -->
         <div class="reveal-up p-8 sm:p-10 bg-paper border border-hairline flex flex-col justify-between">
           <div>
             <span class="text-xs uppercase tracking-[0.18em] text-inkMuted">Онлайн-интенсив • 28–29 ноября</span>
-            <h3 class="font-editorial text-2xl sm:text-3xl font-normal text-ink mt-2">
+            <h3 class="font-editorial text-2xl sm:text-3xl font-medium text-ink mt-2">
               Участие в интенсиве «Методичка психолога»
             </h3>
 
             <div class="my-8 py-6 border-y border-hairline">
-              <span class="font-editorial text-4xl sm:text-5xl font-medium text-ink">15 000 ₽</span>
+              <span class="text-4xl sm:text-5xl font-semibold text-ink">15 000 ₽</span>
             </div>
 
             <p class="text-sm text-inkMuted leading-relaxed">
@@ -691,21 +686,20 @@
             </p>
           </div>
 
-          <button onclick="openModal('standard')" class="mt-8 w-full py-4 px-6 bg-transparent hover:bg-ink text-ink hover:text-paper border border-ink text-sm font-medium tracking-wide transition-colors">
+          <button onclick="openModal('standard')" class="mt-8 w-full py-4 px-6 bg-transparent hover:bg-ink text-ink hover:text-paper border border-ink text-xs uppercase tracking-[0.14em] font-semibold transition-colors">
             Зарегистрироваться
           </button>
         </div>
 
-        <!-- Спеццена для участников эфира -->
         <div class="reveal-up delay-100 p-8 sm:p-10 bg-paperAlt/75 border border-bordeaux flex flex-col justify-between">
           <div>
             <span class="text-xs uppercase tracking-[0.18em] text-bordeaux font-semibold">Для участников прямого эфира 20 ноября</span>
-            <h3 class="font-editorial text-2xl sm:text-3xl font-normal text-ink mt-2">
+            <h3 class="font-editorial text-2xl sm:text-3xl font-medium text-ink mt-2">
               Для участников прямого эфира «Психолог, которым вы хотите стать»
             </h3>
 
             <div class="my-8 py-6 border-y border-hairline flex items-baseline gap-4">
-              <span class="font-editorial text-4xl sm:text-5xl font-medium text-bordeaux">12 000 ₽</span>
+              <span class="text-4xl sm:text-5xl font-semibold text-bordeaux">12 000 ₽</span>
               <span class="text-base text-inkMuted line-through">15 000 ₽</span>
             </div>
 
@@ -714,14 +708,13 @@
             </p>
           </div>
 
-          <button onclick="openModal('special')" class="mt-8 w-full py-4 px-6 bg-bordeaux hover:bg-bordeauxDark text-paper text-sm font-medium tracking-wide transition-colors">
+          <button onclick="openModal('special')" class="mt-8 w-full py-4 px-6 bg-bordeaux hover:bg-bordeauxDark text-paper text-xs uppercase tracking-[0.14em] font-semibold transition-colors">
             Зарегистрироваться на эфир
           </button>
         </div>
 
       </div>
 
-      <!-- Цитата из оригинала -->
       <div class="reveal-up mt-14 pt-10 border-t border-hairline text-center max-w-2xl mx-auto">
         <p class="font-editorial italic text-2xl sm:text-3xl text-ink leading-snug">
           «Это тот фундамент, без которого невозможно глубокое и безопасное психологическое консультирование»
@@ -736,12 +729,7 @@
       <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-paper/15">
         
         <div class="md:col-span-5 space-y-2.5 text-xs text-paper/70">
-          <div class="flex items-center gap-2 mb-3">
-            <p class="font-editorial text-2xl text-paper font-normal">Екатерина Акубова</p>
-            <svg viewBox="0 0 24 24" class="w-4 h-4 fill-verified shrink-0" aria-label="Проверено">
-              <path d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-3.998-3.818-3.998-.47 0-.92.084-1.336.25C14.818 2.415 13.51 1.5 12 1.5s-2.816.917-3.437 2.25c-.415-.165-.866-.25-1.336-.25-2.11 0-3.818 1.79-3.818 4 0 .494.083.964.237 1.4-1.272.65-2.147 2.018-2.147 3.6 0 1.495.782 2.798 1.942 3.486-.02.17-.032.34-.032.514 0 2.21 1.708 4 3.818 4 .47 0 .92-.086 1.335-.25.62 1.334 1.926 2.25 3.437 2.25 1.512 0 2.818-.916 3.437-2.25.415.163.865.248 1.336.248 2.11 0 3.818-1.79 3.818-4 0-.174-.012-.344-.033-.513 1.158-.687 1.943-1.99 1.943-3.484zm-6.616-3.334l-4.334 6.5c-.145.217-.382.334-.625.334-.143 0-.288-.04-.416-.126l-.115-.094-2.415-2.415c-.293-.293-.293-.768 0-1.06s.768-.294 1.06 0l1.77 1.767 3.825-5.74c.23-.345.696-.436 1.04-.207.346.23.44.696.21 1.04z"/>
-            </svg>
-          </div>
+          <p class="font-editorial text-2xl text-paper font-medium mb-3">Екатерина Акубова</p>
           <p class="text-paper/90">ИП Акубова Екатерина Эдуардовна</p>
           <p>ИНН 592010039234</p>
           <p>Почта: <a href="mailto:info@akubova.ru" class="underline hover:text-paper">info@akubova.ru</a></p>
@@ -795,7 +783,7 @@
         <span id="modalBadge" class="block text-[11px] uppercase tracking-[0.2em] text-bordeaux font-medium mb-2">
           Регистрация на интенсив
         </span>
-        <h3 id="modalTitle" class="font-editorial text-3xl font-normal text-ink">
+        <h3 id="modalTitle" class="font-editorial text-3xl font-medium text-ink">
           Зарегистрироваться
         </h3>
         <p id="modalSubtitle" class="text-xs sm:text-sm text-inkMuted mt-1.5 leading-relaxed">
@@ -827,7 +815,7 @@
             <input type="text" id="leadComment" placeholder="Необязательно" class="w-full px-3.5 py-3 bg-paper border border-hairline text-sm text-ink placeholder:text-inkMuted/40 focus:outline-none focus:border-bordeaux" />
           </div>
 
-          <button type="submit" id="submitBtn" class="w-full py-4 px-6 bg-bordeaux hover:bg-bordeauxDark text-paper text-sm font-medium tracking-wide transition-colors">
+          <button type="submit" id="submitBtn" class="w-full py-4 px-6 bg-bordeaux hover:bg-bordeauxDark text-paper text-xs uppercase tracking-[0.14em] font-semibold transition-colors">
             Отправить заявку
           </button>
 
@@ -839,7 +827,7 @@
 
       <div id="modalSuccessState" class="hidden space-y-5 py-4">
         <span class="block text-xs uppercase tracking-[0.2em] text-bordeaux font-medium">Заявка отправлена</span>
-        <h3 class="font-editorial text-3xl font-normal text-ink">Спасибо за обращение</h3>
+        <h3 class="font-editorial text-3xl font-medium text-ink">Спасибо за обращение</h3>
         <p class="text-sm text-inkMuted leading-relaxed">
           Ваши контакты переданы в службу заботы в Telegram. Мы свяжемся с вами в ближайшее время.
         </p>
@@ -862,15 +850,13 @@
     // =========================================================================
     // 1. ВСТАВЬ СЮДА СВОЮ ССЫЛКУ ИЗ GOOGLE APPS SCRIPT (заканчивается на /exec)
     // =========================================================================
-    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby1aZqY4oiWMFvKdLqBzD4JxVxbHv55KB83j_Kfec4SrF5skzbCBnCQTUhx_Tgjlu9q/exec';
+    const APPS_SCRIPT_URL = 'ВСТАВЬ_СЮДА_URL_ВЕБ_ПРИЛОЖЕНИЯ_ИЗ_APPS_SCRIPT';
 
     // =========================================================================
     // 2. ВСТАВЬ СЮДА ПРЯМУЮ ССЫЛКУ НА ФОТО ЕКАТЕРИНЫ АКУБОВОЙ (с akubova.ru)
-    //    (Правый клик по её фото на akubova.ru -> "Копировать адрес изображения")
     // =========================================================================
-    const AUTHOR_PHOTO_URL = 'https://avatars.mds.yandex.net/i?id=b3c98efdf4cd97bf21d55118f2d81a59d0f8c43d-8567894-images-thumbs&n=13';
+    const AUTHOR_PHOTO_URL = '';
 
-    // Автоматическая подстановка фото автора, если ссылка указана
     (function initAuthorPhoto() {
       if (!AUTHOR_PHOTO_URL) return;
       const heroImg = document.getElementById('heroAuthorPhoto');
@@ -891,7 +877,6 @@
       };
     })();
 
-    // Мобильное меню
     const mobileMenuBtn = document.getElementById('mobileMenuBtn');
     const mobileMenu = document.getElementById('mobileMenu');
     mobileMenuBtn.addEventListener('click', () => {
@@ -901,7 +886,6 @@
       link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
     });
 
-    // Переключение вкладок программы
     function switchProgramTab(mode) {
       const day1 = document.getElementById('content-day1');
       const day2 = document.getElementById('content-day2');
@@ -934,13 +918,11 @@
       }
     }
 
-    // Аккордеон модулей
     function toggleAccordion(btn) {
       const item = btn.closest('.accordion-item');
       item.classList.toggle('active');
     }
 
-    // Плавный выезд текста и блоков при появлении в кадре
     const animationObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -954,7 +936,6 @@
       animationObserver.observe(el);
     });
 
-    // Модальное окно
     const regModal = document.getElementById('regModal');
     const tariffSelect = document.getElementById('tariffSelect');
     const modalBadge = document.getElementById('modalBadge');
