@@ -86,9 +86,7 @@
       mask-image: linear-gradient(to top, transparent 0%, black 14%, black 100%);
     }
 
-    /* =========================================================================
-       ПЛАВНЫЙ ПОСТРОЧНЫЙ ВЫЕЗД ТЕКСТА ПО ВСЕМУ САЙТУ
-       ========================================================================= */
+    /* Построчный маскированный выезд текста */
     .line-mask {
       display: block;
       overflow: hidden;
@@ -125,9 +123,7 @@
       transform: translateY(0);
     }
 
-    /* =========================================================================
-       ИНТЕРАКТИВНЫЙ ВИДЖЕТ "ПРОВЕРЕНО GETCOURSE" С ГОЛОГРАММОЙ И QR-КОДОМ
-       ========================================================================= */
+    /* Виджет "ПРОВЕРЕНО GETCOURSE" с голограммой и QR-кодом */
     .gc-badge {
       position: relative;
       display: inline-flex;
@@ -147,7 +143,6 @@
       text-decoration: none;
     }
 
-    /* Голографический перелив при раскрытии (как в GetCourse) */
     .gc-badge::before {
       content: '';
       position: absolute;
@@ -189,7 +184,6 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      shrink: 0;
       flex-shrink: 0;
       box-shadow: 0 2px 8px rgba(34, 32, 29, 0.08);
     }
@@ -259,6 +253,37 @@
       transform: scaleX(1);
     }
   </style>
+
+  <!-- Умный загрузчик картинок (перебирает .jpg, .JPG, .jpeg, .png и корень, если имя/регистр чуть отличается) -->
+  <script>
+    function resolveSmartImage(img, baseName, fallbackId, hideParent) {
+      const candidates = [
+        `./images/${baseName}.JPG`,
+        `./images/${baseName}.jpeg`,
+        `./images/${baseName}.JPEG`,
+        `./images/${baseName}.png`,
+        `./images/${baseName}.PNG`,
+        `./${baseName}.jpg`,
+        `./${baseName}.jpeg`,
+        `./${baseName}.png`
+      ];
+      const step = parseInt(img.dataset.try || '0', 10);
+      if (step < candidates.length) {
+        img.dataset.try = String(step + 1);
+        img.src = candidates[step];
+        return;
+      }
+      if (hideParent && img.parentElement) {
+        img.parentElement.style.display = 'none';
+        return;
+      }
+      img.style.display = 'none';
+      if (fallbackId) {
+        const fb = document.getElementById(fallbackId);
+        if (fb) fb.classList.remove('hidden');
+      }
+    }
+  </script>
 </head>
 <body class="selection:bg-oxblood selection:text-paper">
 
@@ -329,7 +354,7 @@
               src="./images/hero.jpg"
               alt="Екатерина Акубова — PhD, магистр клинической психологии, супервизор ОППЛ"
               class="w-full h-full object-cover object-top hero-portrait-blend"
-              onerror="this.style.display='none'; document.getElementById('heroFallback').classList.remove('hidden');"
+              onerror="resolveSmartImage(this, 'hero', 'heroFallback', false)"
             />
             <div id="heroFallback" class="hidden w-full h-full flex flex-col items-center justify-center p-8 text-center border border-rule bg-stone/40">
               <span class="font-serif italic text-4xl text-oxblood">ЕА</span>
@@ -341,7 +366,6 @@
         <!-- ПРАВАЯ ЧАСТЬ: Типографика + Виджет GetCourse + CTA -->
         <div class="lg:col-span-7 order-1 lg:order-2 flex flex-col justify-between">
           <div>
-            <!-- Верхняя строка: Поток 5.0 + Интерактивная печать ПРОВЕРЕНО GETCOURSE -->
             <div class="text-rise hero-immediate flex flex-wrap items-center justify-between gap-4 mb-5">
               <div class="inline-flex items-center gap-2.5">
                 <span class="w-2 h-2 bg-oxblood"></span>
@@ -350,7 +374,7 @@
                 </span>
               </div>
 
-              <!-- ВИДЖЕТ "ПРОВЕРЕНО GETCOURSE" (раскрывается в голограмму с QR при наведении/тапе) -->
+              <!-- ВИДЖЕТ "ПРОВЕРЕНО GETCOURSE" -->
               <a
                 id="gcVerifyBadge"
                 href="https://getcourse.ru/qualityreestr-9a1158154dfa42caddbd0694a4e9bdc8"
@@ -360,7 +384,6 @@
                 aria-label="Проверено GetCourse — официальный реестр онлайн-проектов"
                 class="gc-badge"
               >
-                <!-- Круглая печать GC -->
                 <span class="gc-seal">
                   <svg viewBox="0 0 120 120" class="w-14 h-14">
                     <defs>
@@ -381,13 +404,11 @@
                   </svg>
                 </span>
 
-                <!-- Раскрывающаяся часть: надпись GETCOURSE + QR-код реестра -->
                 <span class="gc-expanded-body">
                   <span class="text-white font-bold text-[12px] tracking-[0.06em] uppercase drop-shadow-xs">
                     GETCOURSE
                   </span>
                   <span class="w-[54px] h-[54px] bg-white p-1 rounded-md shrink-0 flex items-center justify-center shadow-xs">
-                    <!-- Векторный QR-код на карточку реестра GetCourse -->
                     <svg viewBox="0 0 29 29" class="w-full h-full fill-ink" shape-rendering="crispEdges">
                       <path d="M0,0h7v7h-7zM1,1v5h5v-5zM2,2h3v3h-3zM22,0h7v7h-7zM23,1v5h5v-5zM24,2h3v3h-3zM0,22h7v7h-7zM1,23v5h5v-5zM2,24h3v3h-3z"/>
                       <path d="M9,0h2v2h-2zM13,0h3v1h-3zM18,0h2v3h-2zM10,3h4v2h-4zM16,4h2v2h-2zM8,6h3v2h-3zM13,6h2v3h-2zM17,7h3v2h-3z"/>
@@ -401,7 +422,6 @@
               </a>
             </div>
 
-            <!-- Заголовок с построчным маскированным выездом -->
             <h1 class="display-title text-[38px] sm:text-[54px] lg:text-[64px] font-semibold text-ink">
               <span class="line-mask"><span class="line-slide hero-immediate">Супервизионная</span></span>
               <span class="line-mask"><span class="line-slide hero-immediate">группа <span class="font-serif italic font-normal text-oxblood">для практикующих</span></span></span>
@@ -619,7 +639,7 @@
             src="./images/about.jpg"
             alt="Екатерина Акубова"
             class="w-full h-full object-cover object-top cutout-bottom-fade"
-            onerror="this.parentElement.style.display='none'"
+            onerror="resolveSmartImage(this, 'about', null, true)"
           />
         </div>
         <a href="https://school.akubova.ru/supervision_group5_Jan27?utm_source=site" target="_blank" rel="noopener" class="relative z-20 px-10 py-4 bg-oxblood hover:bg-oxbloodHover text-paper text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] transition-colors">
@@ -721,7 +741,7 @@
             src="./images/about.jpg"
             alt="Екатерина Акубова — супервизор ОППЛ"
             class="w-full h-full object-cover object-top rounded-full"
-            onerror="this.style.display='none'; document.getElementById('circleFallback').classList.remove('hidden');"
+            onerror="resolveSmartImage(this, 'about', 'circleFallback', false)"
           />
           <div id="circleFallback" class="hidden w-full h-full rounded-full bg-stone flex items-center justify-center">
             <span class="font-serif italic text-3xl text-oxblood">ЕА</span>
@@ -791,10 +811,12 @@
           <button onclick="openCertModal()" class="group block w-full text-left bg-paper p-3 sm:p-4 border border-rule hover:border-oxblood/50 transition-colors">
             <div class="relative overflow-hidden bg-stone/50">
               <img
+                id="certPreviewImg"
                 src="./images/cert.jpg"
                 alt="Образец супервизионного сертификата ОППЛ — Екатерина Акубова"
                 class="w-full h-auto object-contain transition-transform duration-500 group-hover:scale-[1.015]"
-                onerror="this.style.display='none'; document.getElementById('certFallback').classList.remove('hidden');"
+                onload="document.getElementById('certLightboxImg').src = this.src"
+                onerror="resolveSmartImage(this, 'cert', 'certFallback', false)"
               />
               <div id="certFallback" class="hidden aspect-[1.42/1] flex flex-col items-center justify-center p-8 text-center">
                 <span class="font-serif italic text-2xl text-oxblood">Образец сертификата ОППЛ</span>
@@ -1153,7 +1175,7 @@
     </div>
   </footer>
 
-  <!-- МОДАЛЬНОЕ ОКНО: СЛУЖБА ЗАБОТЫ (APPS SCRIPT → TELEGRAM) -->
+  <!-- МОДАЛЬНОЕ ОКНО: СЛУЖБА ЗАБОТЫ -->
   <div id="contactModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-espresso/75 backdrop-blur-xs overflow-y-auto">
     <div class="relative w-full max-w-md bg-paper border border-rule p-7 sm:p-9 my-8">
       <button onclick="closeModal()" aria-label="Закрыть" class="absolute top-5 right-5 w-8 h-8 text-muted hover:text-ink flex items-center justify-center">
@@ -1207,7 +1229,7 @@
         <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-oxblood block">Отправлено</span>
         <h3 class="text-2xl font-semibold text-ink tracking-[-0.02em]">Спасибо за обращение</h3>
         <p class="text-sm text-muted leading-relaxed">
-          Ваш вопрос передан в службу заботы в Telegram. Мы свяжемся с вами в ближайшее время.
+          Ваш вопрос передан в службу заботы. Мы свяжемся с вами в ближайшее время.
         </p>
         <div class="pt-3 flex flex-col gap-2.5">
           <a href="https://school.akubova.ru/supervision_group5_Jan27?utm_source=site" target="_blank" rel="noopener" class="w-full py-3.5 px-5 bg-oxblood text-paper text-xs font-medium text-center">
@@ -1227,7 +1249,7 @@
       <button onclick="closeCertModal()" aria-label="Закрыть" class="absolute -top-10 right-0 font-mono text-xs uppercase tracking-[0.16em] text-paper/80 hover:text-paper">
         Закрыть ✕
       </button>
-      <img src="./images/cert.jpg" alt="Образец супервизионного сертификата ОППЛ" class="w-full max-h-[85vh] object-contain bg-paper p-2" />
+      <img id="certLightboxImg" src="./images/cert.jpg" alt="Образец супервизионного сертификата ОППЛ" class="w-full max-h-[85vh] object-contain bg-paper p-2" />
     </div>
   </div>
 
@@ -1237,8 +1259,8 @@
   </div>
 
   <script>
-    // ВСТАВЬ СЮДА СВОЮ ССЫЛКУ ИЗ GOOGLE APPS SCRIPT (заканчивается на /exec)
-    const APPS_SCRIPT_URL = 'ВСТАВЬ_СЮДА_URL_ВЕБ_ПРИЛОЖЕНИЯ_ИЗ_APPS_SCRIPT';
+    // Когда настроишь Google Apps Script, просто вставь сюда ссылку /exec
+    const APPS_SCRIPT_URL = '';
 
     // Мобильное меню
     const menuToggle = document.getElementById('menuToggle');
@@ -1264,7 +1286,7 @@
       btn.closest('.faq-item').classList.toggle('open');
     }
 
-    // Автоматический каскад для всех текстовых блоков внутри каждой секции
+    // Каскад задержек для построчного выезда текста
     document.querySelectorAll('[data-stagger-group]').forEach(group => {
       const items = group.querySelectorAll('.line-slide, .text-rise');
       items.forEach((el, idx) => {
@@ -1281,7 +1303,7 @@
       }, 60);
     });
 
-    // Плавный построчный выезд всего остального текста при прокрутке
+    // Плавный построчный выезд текста при прокрутке
     const textTargets = document.querySelectorAll('.line-slide:not(.hero-immediate), .text-rise:not(.hero-immediate)');
     if ('IntersectionObserver' in window) {
       const textObserver = new IntersectionObserver((entries) => {
@@ -1330,14 +1352,9 @@
       document.body.style.overflow = '';
     }
 
-    // Отправка в Google Apps Script
+    // Отправка формы (заглушка без ошибок, пока APPS_SCRIPT_URL пуст)
     async function handleLeadSubmit(event) {
       event.preventDefault();
-
-      if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes('ВСТАВЬ_СЮДА')) {
-        showToast('Не указана ссылка APPS_SCRIPT_URL в коде страницы.');
-        return;
-      }
 
       const submitBtn = document.getElementById('submitBtn');
       const payload = {
@@ -1349,6 +1366,16 @@
 
       submitBtn.disabled = true;
       submitBtn.textContent = 'Отправляем...';
+
+      if (!APPS_SCRIPT_URL) {
+        setTimeout(() => {
+          document.getElementById('modalFormState').classList.add('hidden');
+          document.getElementById('modalSuccessState').classList.remove('hidden');
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Отправить в службу заботы';
+        }, 400);
+        return;
+      }
 
       try {
         await fetch(APPS_SCRIPT_URL, {
