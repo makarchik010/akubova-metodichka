@@ -69,8 +69,15 @@
       font-variant-numeric: tabular-nums;
     }
 
+    /* Бесшовная интеграция студийного фото в фон страницы (без рамок и мыльных квадратов) */
+    .seamless-portrait {
+      mix-blend-mode: multiply;
+      -webkit-mask-image: linear-gradient(to top, transparent 0%, black 7%, black 100%);
+      mask-image: linear-gradient(to top, transparent 0%, black 7%, black 100%);
+    }
+
     /* =========================================================================
-       ПОСТРОЧНЫЙ ВЫЕЗД ТЕКСТА (ТРИГГЕР ОТ РОДИТЕЛЬСКОГО БЛОКА — БЕЗ ПРОПАДАНИЙ)
+       ПОСТРОЧНЫЙ ВЫЕЗД ТЕКСТА ПРИ СКРОЛЛЕ
        ========================================================================= */
     .line-mask {
       display: block;
@@ -82,19 +89,19 @@
     .line-slide {
       display: block;
       opacity: 0;
-      transform: translateY(105%);
-      transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+      transform: translateY(106%);
+      transition: transform 0.95s cubic-bezier(0.16, 1, 0.3, 1),
                   opacity 0.65s ease;
-      transition-delay: calc(var(--stagger, 0) * 90ms);
+      transition-delay: calc(var(--stagger, 0) * 95ms);
       will-change: transform, opacity;
     }
 
     .text-rise {
       opacity: 0;
-      transform: translateY(20px);
+      transform: translateY(24px);
       transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1),
                   opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1);
-      transition-delay: calc(var(--stagger, 0) * 80ms);
+      transition-delay: calc(var(--stagger, 0) * 85ms);
       will-change: transform, opacity;
     }
 
@@ -105,24 +112,24 @@
     }
 
     /* =========================================================================
-       ВИДЖЕТ "ПРОВЕРЕНО GETCOURSE" С ГОЛОГРАММОЙ И QR-КОДОМ
+       ВИДЖЕТ "ПРОВЕРЕНО GETCOURSE" (РАСКРЫВАЕТСЯ ВЛЕВО, НЕ ОБРЕЗАЕТСЯ КРАЕМ)
        ========================================================================= */
     .gc-badge {
       position: relative;
       display: inline-flex;
       align-items: center;
-      height: 70px;
-      width: 70px;
+      height: 68px;
+      width: 68px;
       border-radius: 999px;
       padding: 4px;
       overflow: hidden;
-      background: linear-gradient(135deg, rgba(244, 241, 234, 0.96) 0%, rgba(232, 226, 214, 0.96) 100%);
-      border: 1px solid rgba(34, 32, 29, 0.22);
-      box-shadow: 0 10px 26px -10px rgba(34, 32, 29, 0.22);
-      transition: width 0.48s cubic-bezier(0.16, 1, 0.3, 1),
-                  border-radius 0.48s cubic-bezier(0.16, 1, 0.3, 1),
-                  box-shadow 0.4s ease,
-                  border-color 0.4s ease;
+      background: rgba(244, 241, 234, 0.96);
+      border: 1px solid rgba(34, 32, 29, 0.2);
+      box-shadow: 0 8px 22px -10px rgba(34, 32, 29, 0.25);
+      transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+                  border-radius 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+                  box-shadow 0.35s ease,
+                  border-color 0.35s ease;
       text-decoration: none;
     }
 
@@ -131,24 +138,23 @@
       position: absolute;
       inset: 0;
       opacity: 0;
-      background: linear-gradient(115deg,
-        #C7D2FE 0%,
-        #93C5FD 28%,
-        #5EEAD4 58%,
-        #6EE7B7 82%,
-        #A5B4FC 100%
+      background: linear-gradient(120deg,
+        #818CF8 0%,
+        #38BDF8 45%,
+        #2DD4BF 80%,
+        #34D399 100%
       );
-      transition: opacity 0.42s ease;
+      transition: opacity 0.38s ease;
       z-index: 0;
     }
 
     .gc-badge:hover,
     .gc-badge:focus-visible,
     .gc-badge.is-expanded {
-      width: 234px;
+      width: 228px;
       border-radius: 14px;
-      border-color: rgba(94, 234, 212, 0.75);
-      box-shadow: 0 16px 34px -10px rgba(30, 29, 27, 0.26);
+      border-color: rgba(56, 189, 248, 0.7);
+      box-shadow: 0 14px 30px -10px rgba(30, 29, 27, 0.28);
     }
 
     .gc-badge:hover::before,
@@ -160,15 +166,15 @@
     .gc-seal {
       position: relative;
       z-index: 1;
-      width: 60px;
-      height: 60px;
+      width: 58px;
+      height: 58px;
       border-radius: 999px;
       background: #F7F5F0;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      box-shadow: 0 2px 8px rgba(34, 32, 29, 0.08);
+      box-shadow: 0 2px 6px rgba(34, 32, 29, 0.08);
     }
 
     .gc-expanded-body {
@@ -177,12 +183,12 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding-left: 10px;
-      padding-right: 6px;
+      gap: 9px;
+      padding-left: 9px;
+      padding-right: 5px;
       opacity: 0;
-      transform: translateX(-8px);
-      transition: opacity 0.3s ease 0.12s, transform 0.38s cubic-bezier(0.16, 1, 0.3, 1) 0.1s;
+      transform: translateX(-6px);
+      transition: opacity 0.28s ease 0.1s, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1) 0.08s;
       white-space: nowrap;
       pointer-events: none;
     }
@@ -315,7 +321,7 @@
     </div>
   </header>
 
-  <!-- 1. ПЕРВЫЙ ЭКРАН: ЧЁТКАЯ АРХИТЕКТУРНАЯ ПОСАДКА БЕЗ РАЗМЫТИЙ -->
+  <!-- 1. ПЕРВЫЙ ЭКРАН: ПОРТРЕТ БЕЗ РАМКИ СЛЕВА + ТИПОГРАФИКА И ПЕЧАТЬ GETCOURSE СПРАВА -->
   <section class="border-b border-rule overflow-hidden reveal-block hero-block">
     <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12">
 
@@ -324,87 +330,83 @@
         <span>Онлайн · Старт 09 января · Суббота 11:00 МСК</span>
       </div>
 
-      <div class="py-8 sm:py-12 lg:py-14 grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 items-stretch">
+      <div class="pt-8 sm:pt-12 lg:pt-12 grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-10 items-end">
         
-        <!-- ЛЕВАЯ ЧАСТЬ (5 колонок): Чёткий студийный портрет в редакционной паспарту-раме -->
-        <div class="md:col-span-5 order-2 md:order-1 flex flex-col justify-between">
-          <div class="text-rise bg-stone p-2.5 sm:p-3 border border-rule">
-            <div class="relative w-full aspect-[4/5] overflow-hidden bg-stone">
-              <img
-                src="./images/hero.jpg"
-                alt="Екатерина Акубова — PhD, магистр клинической психологии, супервизор ОППЛ"
-                class="w-full h-full object-cover object-top"
-                onerror="resolveSmartImage(this, 'hero', 'heroFallback')"
-              />
-              <div id="heroFallback" class="hidden w-full h-full flex flex-col items-center justify-center p-8 text-center">
-                <span class="font-serif italic text-4xl text-oxblood">ЕА</span>
-                <p class="font-mono text-[11px] uppercase tracking-wider text-muted mt-3">Файл images/hero.jpg</p>
-              </div>
-            </div>
-            <div class="pt-2.5 px-0.5 flex items-center justify-between text-[11px] text-muted">
-              <span class="font-medium text-ink">Екатерина Акубова</span>
-              <span class="font-mono">PhD · Супервизор ОППЛ</span>
+        <!-- ЛЕВАЯ ЧАСТЬ (5 колонок): Бесшовное фото вплотную к нижней линии, как на akubova.ru -->
+        <div class="md:col-span-5 order-2 md:order-1 flex justify-center md:justify-start">
+          <div class="text-rise relative w-full max-w-[460px] aspect-[4/5]">
+            <img
+              src="./images/hero.jpg"
+              alt="Екатерина Акубова — PhD, магистр клинической психологии, супервизор ОППЛ"
+              class="w-full h-full object-cover object-top seamless-portrait"
+              onerror="resolveSmartImage(this, 'hero', 'heroFallback')"
+            />
+            <div id="heroFallback" class="hidden w-full h-full flex flex-col items-center justify-center p-8 text-center border border-rule">
+              <span class="font-serif italic text-4xl text-oxblood">ЕА</span>
+              <p class="font-mono text-[11px] uppercase tracking-wider text-muted mt-3">Загрузите images/hero.jpg</p>
             </div>
           </div>
         </div>
 
-        <!-- ПРАВАЯ ЧАСТЬ (7 колонок): Типографика + Виджет GetCourse + CTA -->
-        <div class="md:col-span-7 order-1 md:order-2 flex flex-col justify-between">
+        <!-- ПРАВАЯ ЧАСТЬ (7 колонок): Заголовок + Виджет GetCourse + CTA + Мета -->
+        <div class="md:col-span-7 order-1 md:order-2 pb-8 sm:pb-12 lg:pb-14 flex flex-col justify-between">
           <div>
-            <div class="text-rise flex flex-wrap items-center justify-between gap-4 mb-5">
+            <!-- Верхняя строка: Поток 5.0 + Виджет GetCourse (раскрывается влево, не уходит за экран) -->
+            <div class="text-rise flex items-center justify-between gap-4 mb-5">
               <div class="inline-flex items-center gap-2.5">
                 <span class="w-2 h-2 bg-oxblood"></span>
                 <span class="font-mono text-xs uppercase tracking-[0.16em] text-oxblood font-medium">
-                  Поток 5.0 · 8 еженедельных встреч
+                  Поток 5.0 · 8 встреч
                 </span>
               </div>
 
-              <!-- ВИДЖЕТ "ПРОВЕРЕНО GETCOURSE" -->
-              <a
-                id="gcVerifyBadge"
-                href="https://getcourse.ru/qualityreestr-9a1158154dfa42caddbd0694a4e9bdc8"
-                target="_blank"
-                rel="noopener"
-                title="Проверено GetCourse — открыть карточку школы в официальном реестре"
-                aria-label="Проверено GetCourse — официальный реестр онлайн-проектов"
-                class="gc-badge"
-              >
-                <span class="gc-seal">
-                  <svg viewBox="0 0 120 120" class="w-13 h-13">
-                    <defs>
-                      <path id="gcTopArc" d="M 18,60 A 42,42 0 1,1 102,60" />
-                      <path id="gcBotArc" d="M 102,60 A 42,42 0 1,1 18,60" />
-                    </defs>
-                    <circle cx="60" cy="60" r="54" fill="none" stroke="#475569" stroke-width="1.3" />
-                    <circle cx="60" cy="60" r="31" fill="none" stroke="#475569" stroke-width="1.1" />
-                    <text fill="#334155" font-size="10.2" font-weight="700" letter-spacing="2.4">
-                      <textPath href="#gcTopArc" startOffset="50%" text-anchor="middle">ПРОВЕРЕНО</textPath>
-                    </text>
-                    <text fill="#334155" font-size="9.5" font-weight="700" letter-spacing="2.1">
-                      <textPath href="#gcBotArc" startOffset="50%" text-anchor="middle">GETCOURSE</textPath>
-                    </text>
-                    <text x="60" y="67" text-anchor="middle" fill="#1E293B" font-size="22" font-weight="800" letter-spacing="-0.5">
-                      GC
-                    </text>
-                  </svg>
-                </span>
-
-                <span class="gc-expanded-body">
-                  <span class="text-white font-bold text-[12px] tracking-[0.06em] uppercase drop-shadow-xs">
-                    GETCOURSE
-                  </span>
-                  <span class="w-[50px] h-[50px] bg-white p-1 rounded-md shrink-0 flex items-center justify-center shadow-xs">
-                    <svg viewBox="0 0 29 29" class="w-full h-full fill-ink" shape-rendering="crispEdges">
-                      <path d="M0,0h7v7h-7zM1,1v5h5v-5zM2,2h3v3h-3zM22,0h7v7h-7zM23,1v5h5v-5zM24,2h3v3h-3zM0,22h7v7h-7zM1,23v5h5v-5zM2,24h3v3h-3z"/>
-                      <path d="M9,0h2v2h-2zM13,0h3v1h-3zM18,0h2v3h-2zM10,3h4v2h-4zM16,4h2v2h-2zM8,6h3v2h-3zM13,6h2v3h-2zM17,7h3v2h-3z"/>
-                      <path d="M0,9h3v2h-3zM5,9h2v3h-2zM9,10h3v2h-3zM14,10h2v4h-2zM18,10h4v2h-4zM24,9h2v3h-2zM27,10h2v2h-2z"/>
-                      <path d="M1,13h3v2h-3zM6,13h2v4h-2zM10,14h2v2h-2zM16,15h3v2h-3zM21,14h2v3h-2zM25,13h4v2h-4z"/>
-                      <path d="M0,17h2v3h-2zM4,18h3v2h-3zM9,18h4v2h-4zM15,18h2v3h-2zM19,18h2v2h-2zM23,18h3v3h-3zM27,17h2v3h-2z"/>
-                      <path d="M9,21h2v3h-2zM13,22h3v2h-3zM18,21h3v2h-3zM22,22h2v2h-2zM26,22h3v2h-3zM10,25h4v2h-4zM16,25h2v4h-2zM20,25h3v2h-3zM25,26h4v3h-4zM9,28h3v1h-3zM21,28h3v1h-3z"/>
+              <div class="flex justify-end shrink-0">
+                <a
+                  id="gcVerifyBadge"
+                  href="https://getcourse.ru/qualityreestr-9a1158154dfa42caddbd0694a4e9bdc8"
+                  target="_blank"
+                  rel="noopener"
+                  title="Проверено GetCourse — открыть карточку школы в официальном реестре"
+                  aria-label="Проверено GetCourse — официальный реестр онлайн-проектов"
+                  class="gc-badge"
+                >
+                  <span class="gc-seal">
+                    <svg viewBox="0 0 120 120" class="w-12 h-12">
+                      <defs>
+                        <path id="gcTopArc" d="M 18,60 A 42,42 0 1,1 102,60" />
+                        <path id="gcBotArc" d="M 102,60 A 42,42 0 1,1 18,60" />
+                      </defs>
+                      <circle cx="60" cy="60" r="54" fill="none" stroke="#475569" stroke-width="1.3" />
+                      <circle cx="60" cy="60" r="31" fill="none" stroke="#475569" stroke-width="1.1" />
+                      <text fill="#334155" font-size="10.2" font-weight="700" letter-spacing="2.4">
+                        <textPath href="#gcTopArc" startOffset="50%" text-anchor="middle">ПРОВЕРЕНО</textPath>
+                      </text>
+                      <text fill="#334155" font-size="9.5" font-weight="700" letter-spacing="2.1">
+                        <textPath href="#gcBotArc" startOffset="50%" text-anchor="middle">GETCOURSE</textPath>
+                      </text>
+                      <text x="60" y="67" text-anchor="middle" fill="#1E293B" font-size="22" font-weight="800" letter-spacing="-0.5">
+                        GC
+                      </text>
                     </svg>
                   </span>
-                </span>
-              </a>
+
+                  <span class="gc-expanded-body">
+                    <span class="text-white font-bold text-[12px] tracking-[0.06em] uppercase drop-shadow-xs">
+                      GETCOURSE
+                    </span>
+                    <span class="w-[48px] h-[48px] bg-white p-1 rounded-md shrink-0 flex items-center justify-center shadow-xs">
+                      <svg viewBox="0 0 29 29" class="w-full h-full fill-ink" shape-rendering="crispEdges">
+                        <path d="M0,0h7v7h-7zM1,1v5h5v-5zM2,2h3v3h-3zM22,0h7v7h-7zM23,1v5h5v-5zM24,2h3v3h-3zM0,22h7v7h-7zM1,23v5h5v-5zM2,24h3v3h-3z"/>
+                        <path d="M9,0h2v2h-2zM13,0h3v1h-3zM18,0h2v3h-2zM10,3h4v2h-4zM16,4h2v2h-2zM8,6h3v2h-3zM13,6h2v3h-2zM17,7h3v2h-3z"/>
+                        <path d="M0,9h3v2h-3zM5,9h2v3h-2zM9,10h3v2h-3zM14,10h2v4h-2zM18,10h4v2h-4zM24,9h2v3h-2zM27,10h2v2h-2z"/>
+                        <path d="M1,13h3v2h-3zM6,13h2v4h-2zM10,14h2v2h-2zM16,15h3v2h-3zM21,14h2v3h-2zM25,13h4v2h-4z"/>
+                        <path d="M0,17h2v3h-2zM4,18h3v2h-3zM9,18h4v2h-4zM15,18h2v3h-2zM19,18h2v2h-2zM23,18h3v3h-3zM27,17h2v3h-2z"/>
+                        <path d="M9,21h2v3h-2zM13,22h3v2h-3zM18,21h3v2h-3zM22,22h2v2h-2zM26,22h3v2h-3zM10,25h4v2h-4zM16,25h2v4h-2zM20,25h3v2h-3zM25,26h4v3h-4zM9,28h3v1h-3zM21,28h3v1h-3z"/>
+                      </svg>
+                    </span>
+                  </span>
+                </a>
+              </div>
             </div>
 
             <h1 class="display-title text-[36px] sm:text-[46px] lg:text-[62px] font-semibold text-ink">
@@ -547,7 +549,7 @@
     </div>
   </section>
 
-  <!-- 3. РЕГЛАМЕНТ (ЧИСТЫЙ ТЁМНЫЙ КОНТРАСТ БЕЗ БЕЛЫХ ПРЯМОУГОЛЬНИКОВ) -->
+  <!-- 3. РЕГЛАМЕНТ (ЧИСТЫЙ ТЁМНЫЙ КОНТРАСТ) -->
   <section id="setting" class="bg-espresso text-paper py-16 sm:py-24 lg:py-28 reveal-block">
     <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12">
       
@@ -710,26 +712,23 @@
     </div>
   </section>
 
-  <!-- 5. ВЕДУЩАЯ (ЖУРНАЛЬНЫЙ РАЗВОРОТ С ПОЛНОЦЕННЫМ ПОРТРЕТОМ) + СЕРТИФИКАТ -->
+  <!-- 5. ВЕДУЩАЯ (БЕСШОВНЫЙ ПОРТРЕТ БЕЗ РАМОК) + СЕРТИФИКАТ -->
   <section id="leader" class="py-16 sm:py-24 lg:py-28 bg-stone/45 border-b border-rule">
     <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12">
       
-      <!-- Часть А: Ведущая (крупный портрет слева + биография справа) -->
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-16 items-center pb-16 sm:pb-24 border-b border-rule reveal-block">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-16 items-end pb-16 sm:pb-24 border-b border-rule reveal-block">
         
-        <div class="md:col-span-5">
-          <div class="text-rise bg-paper p-2.5 sm:p-3 border border-rule max-w-[460px] mx-auto md:mx-0">
-            <div class="aspect-[4/5] w-full overflow-hidden bg-stone">
-              <img
-                src="./images/about.jpg"
-                alt="Екатерина Акубова — клинический психолог, онкопсихолог, супервизор ОППЛ"
-                class="w-full h-full object-cover object-top"
-                onerror="resolveSmartImage(this, 'about', 'aboutFallback')"
-              />
-              <div id="aboutFallback" class="hidden w-full h-full flex flex-col items-center justify-center p-8 text-center">
-                <span class="font-serif italic text-4xl text-olive">ЕА</span>
-                <span class="font-mono text-[11px] uppercase tracking-wider text-muted mt-3">Файл images/about.jpg</span>
-              </div>
+        <div class="md:col-span-5 flex justify-center md:justify-start">
+          <div class="text-rise w-full max-w-[440px] aspect-[4/5]">
+            <img
+              src="./images/about.jpg"
+              alt="Екатерина Акубова — клинический психолог, онкопсихолог, супервизор ОППЛ"
+              class="w-full h-full object-cover object-top seamless-portrait"
+              onerror="resolveSmartImage(this, 'about', 'aboutFallback')"
+            />
+            <div id="aboutFallback" class="hidden w-full h-full flex flex-col items-center justify-center p-8 text-center border border-rule">
+              <span class="font-serif italic text-4xl text-olive">ЕА</span>
+              <span class="font-mono text-[11px] uppercase tracking-wider text-muted mt-3">Загрузите images/about.jpg</span>
             </div>
           </div>
         </div>
@@ -775,7 +774,7 @@
 
       </div>
 
-      <!-- Часть Б: Супервизионный сертификат ОППЛ -->
+      <!-- Супервизионный сертификат ОППЛ -->
       <div class="pt-14 sm:pt-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center reveal-block">
         <div class="lg:col-span-5">
           <span class="text-rise font-mono text-[11px] uppercase tracking-[0.18em] text-muted block mb-3">
@@ -810,7 +809,7 @@
               />
               <div id="certFallback" class="hidden aspect-[1.42/1] flex flex-col items-center justify-center p-8 text-center">
                 <span class="font-serif italic text-2xl text-oxblood">Образец сертификата ОППЛ</span>
-                <span class="font-mono text-[11px] uppercase tracking-wider text-muted mt-2">Файл images/cert.jpg</span>
+                <span class="font-mono text-[11px] uppercase tracking-wider text-muted mt-2">Загрузите images/cert.jpg</span>
               </div>
               <span class="absolute bottom-3 right-3 px-3 py-1.5 bg-espresso/85 text-paper font-mono text-[10px] uppercase tracking-[0.14em]">
                 Увеличить образец ↗
@@ -1276,7 +1275,7 @@
       btn.closest('.faq-item').classList.toggle('open');
     }
 
-    // Назначаем автоматический каскад строк внутри каждого смыслового блока
+    // Автоматический каскад строк внутри каждого смыслового блока
     document.querySelectorAll('.reveal-block').forEach(block => {
       const items = block.querySelectorAll('.line-slide, .text-rise');
       items.forEach((el, idx) => {
@@ -1284,14 +1283,14 @@
       });
     });
 
-    // Первый экран запускаем мгновенно при загрузке
+    // Первый экран раскрываем сразу при загрузке
     requestAnimationFrame(() => {
       setTimeout(() => {
         document.querySelectorAll('.hero-block').forEach(el => el.classList.add('is-in'));
-      }, 50);
+      }, 60);
     });
 
-    // Все остальные блоки запускаем при попадании самого блока в кадр
+    // Остальные блоки плавно выезжают по мере скролла к каждому из них
     const revealBlocks = document.querySelectorAll('.reveal-block:not(.hero-block)');
     if ('IntersectionObserver' in window) {
       const blockObserver = new IntersectionObserver((entries) => {
@@ -1301,17 +1300,12 @@
             blockObserver.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.05 });
+      }, { threshold: 0.12 });
 
       revealBlocks.forEach(block => blockObserver.observe(block));
     } else {
       revealBlocks.forEach(block => block.classList.add('is-in'));
     }
-
-    // Страховка: через 1.8 сек раскрываем всё, если браузер заблокировал observer
-    setTimeout(() => {
-      document.querySelectorAll('.reveal-block').forEach(b => b.classList.add('is-in'));
-    }, 1800);
 
     // Модалка вопросов
     const contactModal = document.getElementById('contactModal');
