@@ -70,15 +70,18 @@
       filter: url(#knockout-wall);
     }
 
-    .hero-photo-mask {
-      -webkit-mask-image:
-        linear-gradient(to left, transparent 0%, #000 14%, #000 100%),
-        linear-gradient(to bottom, transparent 0%, #000 6%, #000 100%);
-      -webkit-mask-composite: destination-in;
-      mask-image:
-        linear-gradient(to left, transparent 0%, #000 14%, #000 100%),
-        linear-gradient(to bottom, transparent 0%, #000 6%, #000 100%);
-      mask-composite: intersect;
+    .hero-seamless {
+      mix-blend-mode: multiply;
+      filter: url(#knockout-wall);
+      -webkit-mask-image: linear-gradient(to left, transparent 0%, #000 18%, #000 100%);
+      mask-image: linear-gradient(to left, transparent 0%, #000 18%, #000 100%);
+    }
+
+    @media (max-width: 767px) {
+      .hero-seamless {
+        -webkit-mask-image: linear-gradient(to left, transparent 0%, #000 14%, #000 86%, transparent 100%);
+        mask-image: linear-gradient(to left, transparent 0%, #000 14%, #000 86%, transparent 100%);
+      }
     }
 
     .btn-photo-mask {
@@ -125,7 +128,7 @@
       transform: translateY(0);
     }
 
-    /* Виджет "ПРОВЕРЕНО GETCOURSE" в правом верхнем углу заголовка */
+    /* Виджет "ПРОВЕРЕНО GETCOURSE" */
     .gc-badge {
       position: relative;
       display: inline-flex;
@@ -283,7 +286,7 @@
 </head>
 <body class="selection:bg-oxblood selection:text-paper">
 
-  <!-- SVG-фильтр: отсекает светло-бежевую стену в чистый белый (100% прозрачность в multiply) без искажения лица -->
+  <!-- SVG-фильтр: отсекает светло-бежевую стену в чистый белый без искажения лица -->
   <svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
     <defs>
       <filter id="knockout-wall" color-interpolation-filters="sRGB">
@@ -345,32 +348,31 @@
     </div>
   </header>
 
-  <!-- 1. ПЕРВЫЙ ЭКРАН: 1-В-1 КОМПОЗИЦИЯ КАК НА ВТОРОМ ФОТО -->
+  <!-- 1. ПЕРВЫЙ ЭКРАН -->
   <section class="relative border-b border-rule overflow-hidden reveal-block hero-block">
     <div class="w-full max-w-[1440px] mx-auto">
       <div class="grid grid-cols-1 md:grid-cols-12 items-end min-h-[calc(100vh-64px)]">
         
-        <!-- ЛЕВАЯ КОЛОНКА (6 колонок): Крупный портрет в кресле, упирается в левый и нижний край без фона -->
-        <div class="md:col-span-6 order-2 md:order-1 flex justify-start self-end">
-          <div class="text-rise relative w-full max-w-[660px] aspect-[4/4.5]">
+        <!-- ЛЕВАЯ КОЛОНКА: Полный портрет без обрезки макушки -->
+        <div class="md:col-span-6 order-2 md:order-1 flex justify-start self-end pt-6 md:pt-10">
+          <div class="text-rise relative w-full max-w-[620px]">
             <img
               src="./images/hero.jpg"
               alt="Екатерина Акубова — супервизор ОППЛ"
-              class="w-full h-full object-cover object-left-bottom cutout-photo hero-photo-mask block"
+              class="w-full h-auto max-h-[84vh] object-contain object-left-bottom hero-seamless block"
               onerror="resolveSmartImage(this, 'hero', 'heroFallback')"
             />
-            <div id="heroFallback" class="hidden w-full h-full flex flex-col items-center justify-center p-8 text-center">
+            <div id="heroFallback" class="hidden w-full aspect-[4/4.5] flex flex-col items-center justify-center p-8 text-center">
               <span class="font-serif italic text-4xl text-oxblood">ЕА</span>
               <p class="font-mono text-[11px] uppercase tracking-wider text-muted mt-3">Загрузите images/hero.jpg</p>
             </div>
           </div>
         </div>
 
-        <!-- ПРАВАЯ КОЛОНКА (6 колонок): Центрированная композиция с календарём, крупным заголовком, печатью GC и кнопкой -->
-        <div class="md:col-span-6 order-1 md:order-2 self-center px-5 sm:px-8 lg:px-12 py-12 md:py-16 flex flex-col items-center text-center">
+        <!-- ПРАВАЯ КОЛОНКА: Центрированная композиция без вылета за правый край -->
+        <div class="md:col-span-6 order-1 md:order-2 self-center px-5 sm:px-8 md:pl-2 md:pr-8 lg:pr-12 py-12 md:py-16 flex flex-col items-center text-center">
           
-          <!-- Иконка календаря + ОНЛАЙН + ДАТЫ (как наверху второго фото) -->
-          <div class="text-rise flex flex-col items-center mb-7">
+          <div class="text-rise flex flex-col items-center mb-6">
             <div class="w-7 h-7 border border-sand flex items-center justify-center text-oxblood mb-2">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
@@ -384,20 +386,17 @@
             </span>
           </div>
 
-          <!-- Надзаголовок ПОТОК 5.0 -->
-          <p class="text-rise text-xs sm:text-[13px] uppercase tracking-[0.26em] text-muted font-medium mb-2.5">
+          <p class="text-rise text-xs sm:text-[13px] uppercase tracking-[0.24em] text-muted font-medium mb-2.5">
             Поток 5.0 · 8 встреч
           </p>
 
-          <!-- Крупный заголовок + круглая печать "ПРОВЕРЕНО GETCOURSE" в правом верхнем углу -->
-          <div class="relative inline-block max-w-full">
-            <h1 class="text-[34px] sm:text-[46px] lg:text-[54px] font-bold uppercase text-oxblood leading-[1.05] tracking-[0.01em]">
+          <div class="relative inline-block max-w-full px-2">
+            <h1 class="text-[30px] sm:text-[38px] lg:text-[48px] xl:text-[52px] font-bold uppercase text-oxblood leading-[1.06] tracking-[0.01em]">
               <span class="line-mask"><span class="line-slide">Супервизионная</span></span>
               <span class="line-mask"><span class="line-slide">группа</span></span>
             </h1>
 
-            <!-- Печать GC в правом верхнем углу заголовка -->
-            <div class="text-rise hidden sm:block absolute -top-9 -right-14 lg:-right-16 z-20">
+            <div class="text-rise hidden sm:block absolute -top-11 -right-6 lg:-right-10 z-20">
               <a
                 id="gcVerifyBadge"
                 href="https://getcourse.ru/qualityreestr~9a1158154dfa42caddbd0694a4e9bdc8"
@@ -446,12 +445,10 @@
             </div>
           </div>
 
-          <!-- Центрированный текст-оффер (как на втором фото) -->
-          <p class="text-rise mt-6 text-xs sm:text-[14px] lg:text-[15px] uppercase tracking-[0.04em] text-ink/90 leading-[1.7] max-w-[490px] font-medium">
+          <p class="text-rise mt-6 text-xs sm:text-[14px] lg:text-[15px] uppercase tracking-[0.04em] text-ink/90 leading-[1.7] max-w-[480px] font-medium">
             Закрытое профессиональное пространство под руководством супервизора ОППЛ Екатерины Акубовой: разбор клиентских случаев, полимодальный клинический взгляд и регулярная поддержка коллег
           </p>
 
-          <!-- Широкая бордовая кнопка по центру (как на втором фото) -->
           <div class="text-rise mt-8 w-full max-w-[380px] flex flex-col items-center gap-3.5">
             <a href="https://school.akubova.ru/supervision_group5_Jan27?utm_source=site" target="_blank" rel="noopener" class="w-full py-4 sm:py-5 px-8 bg-oxblood hover:bg-oxbloodHover text-paper text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] text-center transition-colors">
               Зарегистрироваться
