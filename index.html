@@ -4,33 +4,35 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Супервизионная группа 5.0 — Екатерина Акубова</title>
-  <meta name="description" content="Онлайн-супервизионная группа Екатерины Акубовой (поток 5.0). 8 еженедельных встреч с 9 января по 27 февраля, супервизионный сертификат ОППЛ." />
+  <meta name="description" content="Онлайн-супервизионная группа Екатерины Акубовой (поток 5.0). 8 субботних встреч с 9 января по 27 февраля, супервизионный сертификат ОППЛ." />
 
-  <!-- Шрифты: Cormorant Garamond (редакционные заголовки) + Manrope (чистый читаемый набор) -->
+  <!-- Нешаблонная кириллическая типографика: Golos Text + Literata + IBM Plex Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;1,7..72,400;1,7..72,500&display=swap" rel="stylesheet">
 
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            paper: '#F5F1E9',
-            paperAlt: '#EBE4D8',
-            ink: '#262421',
-            inkMuted: '#5D5850',
-            bordeaux: '#793D43',
-            bordeauxDark: '#5E2E33',
-            olive: '#4A5546',
-            sand: '#B7A58B',
-            hairline: '#D8D0C2'
+            paper: '#F4F1EA',
+            stone: '#EAE4D8',
+            espresso: '#1E1D1B',
+            ink: '#22201D',
+            muted: '#635E56',
+            oxblood: '#6E353B',
+            oxbloodHover: '#53252A',
+            olive: '#495648',
+            sand: '#B8A890',
+            rule: 'rgba(34, 32, 29, 0.14)',
+            ruleDark: 'rgba(244, 241, 234, 0.16)'
           },
           fontFamily: {
-            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-            sans: ['"Manrope"', 'system-ui', 'sans-serif'],
+            sans: ['"Golos Text"', 'system-ui', 'sans-serif'],
+            serif: ['"Literata"', 'Georgia', 'serif'],
+            mono: ['"IBM Plex Mono"', 'monospace'],
           }
         }
       }
@@ -39,296 +41,346 @@
 
   <style>
     :root {
-      --paper: #F5F1E9;
-      --paper-alt: #EBE4D8;
-      --ink: #262421;
-      --ink-muted: #5D5850;
-      --bordeaux: #793D43;
-      --line: #D8D0C2;
+      --paper: #F4F1EA;
+      --ink: #22201D;
+      --oxblood: #6E353B;
+      --rule: rgba(34, 32, 29, 0.14);
+    }
+
+    html {
+      font-size: 16px;
     }
 
     body {
       background-color: var(--paper);
       color: var(--ink);
-      font-family: 'Manrope', sans-serif;
+      font-family: 'Golos Text', system-ui, sans-serif;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
     }
 
-    .font-editorial {
-      font-family: 'Cormorant Garamond', Georgia, serif;
+    /* Архитектурный трекинг для крупных заголовков */
+    .display-title {
+      letter-spacing: -0.032em;
+      line-height: 1.02;
     }
 
-    /* Гарантированная плавная анимация первого экрана (без зависимости от скролла!) */
-    @keyframes heroFadeUp {
+    .section-title {
+      letter-spacing: -0.025em;
+      line-height: 1.08;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Гарантированный плавный вход первого экрана (сразу при загрузке, без бага на iOS) */
+    @keyframes riseIn {
       from {
         opacity: 0;
-        transform: translateY(18px);
+        transform: translateY(16px);
       }
       to {
         opacity: 1;
         transform: translateY(0);
       }
     }
-    .hero-enter {
+    .enter {
       opacity: 0;
-      animation: heroFadeUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: riseIn 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
     }
-    .hero-d1 { animation-delay: 0.08s; }
-    .hero-d2 { animation-delay: 0.18s; }
-    .hero-d3 { animation-delay: 0.28s; }
-    .hero-d4 { animation-delay: 0.38s; }
+    .e-1 { animation-delay: 0.05s; }
+    .e-2 { animation-delay: 0.14s; }
+    .e-3 { animation-delay: 0.23s; }
+    .e-4 { animation-delay: 0.32s; }
 
-    /* Плавное появление секций при скролле (с безопасным фоллбэком) */
+    /* Мягкое проявление секций при скролле */
     .reveal {
       opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
-                  transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+      transform: translateY(18px);
+      transition: opacity 0.7s cubic-bezier(0.2, 0.8, 0.2, 1),
+                  transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
     }
-    .reveal.visible {
+    .reveal.is-in {
       opacity: 1;
       transform: translateY(0);
     }
 
     /* Аккордеон FAQ */
-    .faq-content {
+    .faq-body {
       display: grid;
       grid-template-rows: 0fr;
       transition: grid-template-rows 0.34s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .faq-item.active .faq-content {
+    .faq-item.open .faq-body {
       grid-template-rows: 1fr;
     }
     .faq-inner {
       overflow: hidden;
     }
-    .faq-plus {
-      transition: transform 0.3s ease, color 0.3s ease;
+    .faq-icon {
+      transition: transform 0.28s ease, color 0.28s ease;
     }
-    .faq-item.active .faq-plus {
+    .faq-item.open .faq-icon {
       transform: rotate(45deg);
-      color: var(--bordeaux);
+      color: var(--oxblood);
+    }
+
+    /* Тонкая линия подчёркивания при наведении */
+    .link-underline {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .link-underline::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -3px;
+      width: 100%;
+      height: 1px;
+      background-color: currentColor;
+      transform: scaleX(0.35);
+      transform-origin: left;
+      transition: transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .link-underline:hover::after {
+      transform: scaleX(1);
     }
   </style>
 </head>
-<body class="selection:bg-bordeaux selection:text-paper">
+<body class="selection:bg-oxblood selection:text-paper">
 
-  <!-- НАВИГАЦИЯ (АККУРАТНАЯ И КОМПАКТНАЯ НА МОБИЛКЕ) -->
-  <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur-xs border-b border-hairline">
-    <div class="max-w-6xl mx-auto px-4 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
-      <a href="#" class="flex items-center gap-3 min-w-0">
-        <div class="w-8 h-8 sm:w-9 sm:h-9 border border-hairline bg-paperAlt flex items-center justify-center shrink-0">
-          <span class="font-editorial text-sm sm:text-base font-semibold text-bordeaux">ЕА</span>
-        </div>
-        <div class="truncate">
-          <span class="block font-editorial text-lg sm:text-xl font-semibold text-ink leading-none truncate">
-            Екатерина Акубова
-          </span>
-          <span class="hidden sm:block text-[10px] uppercase tracking-[0.2em] text-inkMuted mt-1">
-            Супервизионная группа • Поток 5.0
-          </span>
-        </div>
+  <!-- НАВИГАЦИЯ -->
+  <header class="sticky top-0 z-40 bg-paper/92 backdrop-blur-md border-b border-rule">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 h-16 sm:h-[72px] flex items-center justify-between gap-4">
+      <a href="#" class="flex items-baseline gap-2.5 min-w-0">
+        <span class="text-[15px] sm:text-base font-semibold tracking-[-0.02em] text-ink whitespace-nowrap">
+          Екатерина Акубова
+        </span>
+        <span class="hidden sm:inline font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
+          / Супервизия 5.0
+        </span>
       </a>
 
-      <nav class="hidden lg:flex items-center gap-7 text-[13px] text-inkMuted">
-        <a href="#about-group" class="hover:text-bordeaux transition-colors">О группе</a>
-        <a href="#format" class="hover:text-bordeaux transition-colors">Формат и правила</a>
-        <a href="#schedule" class="hover:text-bordeaux transition-colors">Расписание</a>
-        <a href="#leader" class="hover:text-bordeaux transition-colors">О ведущей</a>
-        <a href="#reviews" class="hover:text-bordeaux transition-colors">Отзывы</a>
-        <a href="#pricing" class="hover:text-bordeaux transition-colors">Участие</a>
+      <nav class="hidden lg:flex items-center gap-8 text-[13px] font-medium text-muted">
+        <a href="#focus" class="hover:text-ink transition-colors">О группе</a>
+        <a href="#setting" class="hover:text-ink transition-colors">Регламент</a>
+        <a href="#schedule" class="hover:text-ink transition-colors">Расписание</a>
+        <a href="#leader" class="hover:text-ink transition-colors">Ведущая и сертификат</a>
+        <a href="#reviews" class="hover:text-ink transition-colors">Отзывы</a>
+        <a href="#pricing" class="hover:text-ink transition-colors">Стоимость</a>
       </nav>
 
-      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-        <a href="#pricing" class="px-3.5 sm:px-5 py-2 sm:py-2.5 bg-bordeaux hover:bg-bordeauxDark text-paper text-xs sm:text-[13px] font-medium tracking-wide transition-colors">
-          Принять участие
+      <div class="flex items-center gap-2.5 shrink-0">
+        <a href="#pricing" class="px-4 sm:px-5 py-2.5 bg-espresso hover:bg-oxblood text-paper text-xs sm:text-[13px] font-medium tracking-[-0.01em] transition-colors">
+          Записаться
         </a>
-        <button id="mobileMenuBtn" aria-label="Меню" class="lg:hidden p-2 border border-hairline text-ink">
+        <button id="menuToggle" aria-label="Меню" class="lg:hidden w-9 h-9 border border-rule flex items-center justify-center text-ink">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 7h16M4 12h16M4 17h16"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 8h16M4 16h16"/>
           </svg>
         </button>
       </div>
     </div>
 
     <!-- Мобильное меню -->
-    <div id="mobileMenu" class="hidden lg:hidden bg-paper border-b border-hairline px-5 py-5 space-y-3">
-      <a href="#about-group" class="mobile-nav-link block py-1.5 text-sm text-ink hover:text-bordeaux">О группе и задачах</a>
-      <a href="#format" class="mobile-nav-link block py-1.5 text-sm text-ink hover:text-bordeaux">Формат и регламент</a>
-      <a href="#schedule" class="mobile-nav-link block py-1.5 text-sm text-ink hover:text-bordeaux">Расписание 8 встреч</a>
-      <a href="#leader" class="mobile-nav-link block py-1.5 text-sm text-ink hover:text-bordeaux">О ведущей и сертификате</a>
-      <a href="#reviews" class="mobile-nav-link block py-1.5 text-sm text-ink hover:text-bordeaux">Отзывы коллег</a>
-      <a href="#pricing" class="mobile-nav-link block py-1.5 text-sm text-ink hover:text-bordeaux">Стоимость и оплата</a>
-      <a href="#faq" class="mobile-nav-link block py-1.5 text-sm text-ink hover:text-bordeaux">Частые вопросы</a>
-      <div class="pt-3 border-t border-hairline">
-        <button onclick="openModal()" class="text-xs uppercase tracking-widest text-bordeaux font-semibold">
+    <div id="mobileDrawer" class="hidden lg:hidden bg-paper border-b border-rule px-5 py-6 space-y-3.5">
+      <a href="#focus" class="drawer-link block text-[15px] font-medium text-ink">О группе и задачах</a>
+      <a href="#setting" class="drawer-link block text-[15px] font-medium text-ink">Регламент и безопасность</a>
+      <a href="#schedule" class="drawer-link block text-[15px] font-medium text-ink">Расписание 8 встреч</a>
+      <a href="#leader" class="drawer-link block text-[15px] font-medium text-ink">Ведущая и сертификат ОППЛ</a>
+      <a href="#reviews" class="drawer-link block text-[15px] font-medium text-ink">Отзывы участников</a>
+      <a href="#pricing" class="drawer-link block text-[15px] font-medium text-ink">Стоимость и оплата</a>
+      <a href="#faq" class="drawer-link block text-[15px] font-medium text-ink">Частые вопросы</a>
+      <div class="pt-3 border-t border-rule">
+        <button onclick="openModal()" class="font-mono text-xs uppercase tracking-[0.14em] text-oxblood font-medium">
           Задать вопрос в службу заботы →
         </button>
       </div>
     </div>
   </header>
 
-  <!-- 1. ПЕРВЫЙ ЭКРАН -->
-  <section class="pt-8 pb-14 sm:pt-14 sm:pb-24 border-b border-hairline">
-    <div class="max-w-6xl mx-auto px-4 sm:px-8">
-
-      <!-- Верхняя строка мета-информации -->
-      <div class="hero-enter flex flex-wrap items-center justify-between gap-3 pb-5 mb-8 sm:mb-12 border-b border-hairline text-[11px] sm:text-xs uppercase tracking-[0.18em] text-inkMuted">
-        <span>Профессиональное сообщество психологов</span>
-        <span>Онлайн • Старт 9 января</span>
+  <!-- 1. ПЕРВЫЙ ЭКРАН: АСИММЕТРИЧНАЯ ЖУРНАЛЬНАЯ ОБЛОЖКА -->
+  <section class="border-b border-rule">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12">
+      
+      <!-- Верхняя индексная полоса -->
+      <div class="enter e-1 py-4 border-b border-rule flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
+        <span>Закрытое профессиональное сообщество</span>
+        <span>Онлайн · Старт 09 января · Суббота 11:00 МСК</span>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <div class="py-10 sm:py-14 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
         
-        <!-- Левая колонка: Смысл, структура и действия -->
-        <div class="lg:col-span-7">
-          <p class="hero-enter hero-d1 text-xs uppercase tracking-[0.22em] text-bordeaux font-semibold mb-3">
-            Поток 5.0 • Закрытый формат
-          </p>
-
-          <h1 class="hero-enter hero-d1 font-editorial text-[42px] sm:text-6xl lg:text-[68px] font-medium text-ink leading-[1.03] tracking-tight">
-            Супервизионная<br/>
-            <span class="italic font-normal text-bordeaux">группа</span> Екатерины Акубовой
-          </h1>
-
-          <div class="hero-enter hero-d2 w-14 h-px bg-bordeaux my-6 sm:my-7"></div>
-
-          <p class="hero-enter hero-d2 text-[15px] sm:text-lg text-ink/90 leading-[1.7] max-w-xl">
-            Безопасное профессиональное пространство для практикующих психологов: разбор реальных клиентских случаев, опора на полимодальный клинический взгляд, обмен опытом с коллегами и регулярная супервизионная поддержка.
-          </p>
-
-          <!-- Кнопки -->
-          <div class="hero-enter hero-d3 mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
-            <a href="https://school.akubova.ru/supervision_group5_Jan27?utm_source=site" target="_blank" rel="noopener" class="px-8 py-4 bg-bordeaux hover:bg-bordeauxDark text-paper text-sm font-medium tracking-wide text-center transition-colors">
-              Принять участие в потоке 5.0
-            </a>
-            <a href="#schedule" class="px-6 py-4 bg-transparent hover:bg-paperAlt border border-ink/25 text-ink text-sm font-medium tracking-wide text-center transition-colors">
-              Расписание и условия
-            </a>
-          </div>
-
-          <!-- Ключевые факты (сразу снимают базовые вопросы) -->
-          <div class="hero-enter hero-d4 mt-10 pt-6 border-t border-hairline grid grid-cols-2 sm:grid-cols-4 gap-5">
-            <div>
-              <span class="block text-[11px] uppercase tracking-wider text-inkMuted">Даты</span>
-              <span class="font-editorial text-xl sm:text-2xl font-semibold text-ink mt-0.5 block">9 янв — 27 фев</span>
+        <!-- Левая часть (7 колонок): Типографика + опора + CTA -->
+        <div class="lg:col-span-7 flex flex-col justify-between">
+          <div>
+            <div class="enter e-1 inline-flex items-center gap-2.5 mb-5 sm:mb-7">
+              <span class="w-2 h-2 bg-oxblood"></span>
+              <span class="font-mono text-xs uppercase tracking-[0.16em] text-oxblood font-medium">
+                Поток 5.0 · 8 еженедельных встреч
+              </span>
             </div>
-            <div>
-              <span class="block text-[11px] uppercase tracking-wider text-inkMuted">График</span>
-              <span class="font-editorial text-xl sm:text-2xl font-semibold text-ink mt-0.5 block">Сб, 11:00–13:30</span>
-            </div>
-            <div>
-              <span class="block text-[11px] uppercase tracking-wider text-inkMuted">Объём</span>
-              <span class="font-editorial text-xl sm:text-2xl font-semibold text-ink mt-0.5 block">8 встреч</span>
-            </div>
-            <div>
-              <span class="block text-[11px] uppercase tracking-wider text-inkMuted">Документ</span>
-              <span class="font-editorial text-xl sm:text-2xl font-semibold text-bordeaux mt-0.5 block">Сертификат ОППЛ</span>
-            </div>
-          </div>
-        </div>
 
-        <!-- Правая колонка: Портрет ведущей -->
-        <div class="lg:col-span-5 flex justify-center lg:justify-end">
-          <div class="hero-enter hero-d2 w-full max-w-[420px]">
-            <div class="bg-paperAlt p-3 border border-hairline">
-              <div class="relative aspect-[4/5] w-full overflow-hidden bg-paperAlt">
-                <img
-                  src="./images/hero.jpg"
-                  alt="Екатерина Акубова — супервизор ОППЛ, клинический психолог"
-                  class="w-full h-full object-cover object-top"
-                  onerror="this.style.display='none'; document.getElementById('heroPhotoFallback').classList.remove('hidden');"
-                />
-                <div id="heroPhotoFallback" class="hidden w-full h-full bg-paperAlt flex flex-col items-center justify-center p-8 text-center">
-                  <span class="font-editorial italic text-5xl text-bordeaux">ЕА</span>
-                  <span class="text-xs text-inkMuted mt-3">Загрузите фото как <code>images/hero.jpg</code></span>
-                </div>
-              </div>
-              <div class="pt-3 px-1 flex items-center justify-between text-xs text-inkMuted">
-                <span class="font-medium text-ink">Екатерина Акубова</span>
-                <span>PhD, супервизор ОППЛ</span>
-              </div>
-            </div>
-          </div>
-        </div>
+            <h1 class="enter e-2 display-title text-[40px] sm:text-[56px] lg:text-[68px] font-semibold text-ink">
+              Супервизионная<br/>
+              группа <span class="font-serif italic font-normal text-oxblood">для практикующих психологов</span>
+            </h1>
 
-      </div>
-    </div>
-  </section>
-
-  <!-- 2. О ГРУППЕ: ДЛЯ КОГО И ЗАЧЕМ (АСИММЕТРИЧНАЯ ЖУРНАЛЬНАЯ СЕКЦИЯ) -->
-  <section id="about-group" class="py-16 sm:py-24 border-b border-hairline">
-    <div class="max-w-6xl mx-auto px-4 sm:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
-
-        <!-- Левая колонка -->
-        <div class="lg:col-span-5 reveal">
-          <span class="text-xs uppercase tracking-[0.2em] text-bordeaux font-semibold">Профессиональная опора</span>
-          <h2 class="font-editorial text-3xl sm:text-4xl lg:text-[44px] font-medium text-ink leading-[1.12] mt-3">
-            Выйти из одиночества в кабинете и увидеть клиента глубже
-          </h2>
-          <p class="text-sm sm:text-base text-inkMuted leading-[1.75] mt-5">
-            Работа психолога требует постоянной профессиональной рефлексии. Когда специалист остаётся один на один со сложным случаем и собственной тревогой «достаточно ли я хорош?», фокус смещается с клиента на самокритику.
-          </p>
-          <p class="text-sm sm:text-base text-inkMuted leading-[1.75] mt-4">
-            Групповая супервизия возвращает ясность: вы получаете не только экспертный взгляд супервизора ОППЛ, но и живое отражение коллег, работающих в разных направлениях.
-          </p>
-
-          <div class="mt-8 p-6 bg-paperAlt/70 border-l-2 border-bordeaux">
-            <p class="font-editorial italic text-xl sm:text-2xl text-ink leading-snug">
-              «Супервизия — это не экзамен на профессионализм, а пространство, где можно безопасно сомневаться, исследовать слепые зоны и расти в профессии».
+            <p class="enter e-3 mt-6 sm:mt-8 text-[15px] sm:text-[17px] lg:text-[18px] text-muted leading-[1.65] max-w-[560px]">
+              Безопасное профессиональное пространство под руководством супервизора ОППЛ Екатерины Акубовой: глубокий разбор реальных клиентских случаев, полимодальный клинический взгляд и регулярная поддержка коллег.
             </p>
+
+            <!-- Кнопки действий -->
+            <div class="enter e-3 mt-8 sm:mt-10 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+              <a href="https://school.akubova.ru/supervision_group5_Jan27?utm_source=site" target="_blank" rel="noopener" class="px-8 py-4 bg-oxblood hover:bg-oxbloodHover text-paper text-sm font-medium text-center transition-colors">
+                Принять участие в потоке 5.0
+              </a>
+              <button onclick="openModal()" class="px-7 py-4 bg-transparent hover:bg-stone border border-ink/25 text-ink text-sm font-medium text-center transition-colors">
+                Задать вопрос перед записью
+              </button>
+            </div>
+          </div>
+
+          <!-- Нижняя строка ключевых фактов (табличная чёткость) -->
+          <div class="enter e-4 mt-12 pt-6 border-t border-rule grid grid-cols-2 sm:grid-cols-4 gap-6">
+            <div>
+              <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-muted block">Период</span>
+              <span class="text-[15px] sm:text-base font-semibold text-ink tabular mt-1 block">9 янв — 27 фев</span>
+            </div>
+            <div>
+              <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-muted block">Время</span>
+              <span class="text-[15px] sm:text-base font-semibold text-ink tabular mt-1 block">Сб, 11:00–13:30</span>
+            </div>
+            <div>
+              <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-muted block">Стоимость</span>
+              <span class="text-[15px] sm:text-base font-semibold text-ink tabular mt-1 block">от 6 000 ₽</span>
+            </div>
+            <div>
+              <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-muted block">Итог</span>
+              <span class="text-[15px] sm:text-base font-semibold text-oxblood mt-1 block">Сертификат ОППЛ</span>
+            </div>
           </div>
         </div>
 
-        <!-- Правая колонка: 5 задач, с которыми приходят коллеги -->
+        <!-- Правая часть (5 колонок): Чистый портрет без попсовых рамок -->
+        <div class="lg:col-span-5 flex flex-col justify-between">
+          <div class="enter e-2 relative w-full aspect-[4/5] bg-stone overflow-hidden">
+            <img
+              src="./images/hero.jpg"
+              alt="Екатерина Акубова — PhD, магистр клинической психологии, супервизор ОППЛ"
+              class="w-full h-full object-cover object-top"
+              onerror="this.style.display='none'; document.getElementById('heroFallback').classList.remove('hidden');"
+            />
+            <div id="heroFallback" class="hidden w-full h-full flex flex-col items-center justify-center p-8 text-center border border-rule">
+              <span class="font-serif italic text-4xl text-oxblood">ЕА</span>
+              <p class="font-mono text-[11px] uppercase tracking-wider text-muted mt-3">Файл images/hero.jpg</p>
+            </div>
+          </div>
+          <div class="enter e-3 pt-3 flex items-center justify-between text-xs text-muted border-b border-rule pb-3 lg:border-b-0 lg:pb-0">
+            <span class="font-medium text-ink">Екатерина Акубова</span>
+            <span class="font-mono text-[11px]">PhD · Супервизор ОППЛ</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. ЗАЧЕМ НУЖНА ГРУППА: ЛИПКАЯ ЛЕВАЯ КОЛОНКА + ЧИСТЫЙ РЕЕСТР СПРАВА -->
+  <section id="focus" class="py-16 sm:py-24 lg:py-28 border-b border-rule">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+
+        <!-- Липкая левая колонка -->
+        <div class="lg:col-span-5 lg:sticky lg:top-28 reveal">
+          <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-muted block mb-4">
+            [ 01 / Смысл супервизии ]
+          </span>
+          <h2 class="section-title text-3xl sm:text-4xl lg:text-[42px] font-semibold text-ink">
+            Увидеть клиента, <span class="font-serif italic font-normal text-oxblood">когда внутри слишком много тревоги</span>
+          </h2>
+          <p class="mt-5 text-[15px] sm:text-base text-muted leading-[1.72]">
+            В частной практике психолог часто остаётся наедине со сложным кейсом и внутренним вопросом: «достаточно ли профессионально то, что я делаю?». Пока специалист занят самокритикой, фокус уходит от реального человека напротив.
+          </p>
+          <p class="mt-4 text-[15px] sm:text-base text-muted leading-[1.72]">
+            Супервизионная группа возвращает опору: вы приносите живой случай, слышите клинический разбор супервизора и объёмную обратную связь коллег без оценки и давления.
+          </p>
+
+          <blockquote class="mt-8 pt-6 border-t border-rule">
+            <p class="font-serif italic text-xl sm:text-[22px] text-ink leading-[1.45]">
+              «Это не проверка на идеальность, а рабочее пространство, где сложные реакции терапевта становятся точным инструментом помощи».
+            </p>
+          </blockquote>
+        </div>
+
+        <!-- Правая колонка: 5 профессиональных запросов -->
         <div class="lg:col-span-7 reveal">
-          <div class="pb-4 border-b border-hairline flex items-center justify-between text-xs uppercase tracking-[0.18em] text-inkMuted">
-            <span>С какими запросами работают участники</span>
-            <span>01 — 05</span>
-          </div>
-
-          <div class="divide-y divide-hairline">
-            <article class="py-6 grid grid-cols-12 gap-4 items-baseline">
-              <span class="col-span-2 sm:col-span-1 font-editorial italic text-2xl text-bordeaux">01</span>
-              <div class="col-span-10 sm:col-span-11">
-                <h3 class="text-base sm:text-[17px] font-semibold text-ink">Сложные клиентские случаи и тупики в терапии</h3>
-                <p class="text-sm text-inkMuted leading-relaxed mt-1">Когда клиент «ходит по кругу», терапия застыла или симптомы не поддаются привычным техникам — вместе разбираем структуру случая и намечаем стратегию.</p>
+          <div class="divide-y divide-rule border-y border-rule">
+            
+            <article class="py-7 sm:py-8 grid grid-cols-12 gap-4 items-start">
+              <span class="col-span-2 sm:col-span-2 font-mono text-xs text-oxblood pt-1">01</span>
+              <div class="col-span-10 sm:col-span-10">
+                <h3 class="text-lg sm:text-[19px] font-semibold text-ink tracking-[-0.015em]">
+                  Терапевтические тупики и повторяющиеся сценарии
+                </h3>
+                <p class="mt-2 text-sm sm:text-[15px] text-muted leading-[1.68]">
+                  Когда клиент ходит по кругу, сопротивляется изменениям или за разрозненными жалобами не складывается целостная концептуализация — разбираем структуру случая и строим рабочую гипотезу.
+                </p>
               </div>
             </article>
 
-            <article class="py-6 grid grid-cols-12 gap-4 items-baseline">
-              <span class="col-span-2 sm:col-span-1 font-editorial italic text-2xl text-bordeaux">02</span>
-              <div class="col-span-10 sm:col-span-11">
-                <h3 class="text-base sm:text-[17px] font-semibold text-ink">Перенос, контрперенос и сильные чувства терапевта</h3>
-                <p class="text-sm text-inkMuted leading-relaxed mt-1">Исследуем собственные реакции (тревогу, бессилие, раздражение, желание спасти), чтобы превращать их в точный инструмент понимания клиента.</p>
+            <article class="py-7 sm:py-8 grid grid-cols-12 gap-4 items-start">
+              <span class="col-span-2 sm:col-span-2 font-mono text-xs text-oxblood pt-1">02</span>
+              <div class="col-span-10 sm:col-span-10">
+                <h3 class="text-lg sm:text-[19px] font-semibold text-ink tracking-[-0.015em]">
+                  Перенос, контрперенос и «слепые зоны» специалиста
+                </h3>
+                <p class="mt-2 text-sm sm:text-[15px] text-muted leading-[1.68]">
+                  Исследуем сильные чувства на сессии — бессилие, злость, желание спасти, тревогу за оценку. Учимся отделять индуцированные процессы клиента от собственного опыта.
+                </p>
               </div>
             </article>
 
-            <article class="py-6 grid grid-cols-12 gap-4 items-baseline">
-              <span class="col-span-2 sm:col-span-1 font-editorial italic text-2xl text-bordeaux">03</span>
-              <div class="col-span-10 sm:col-span-11">
-                <h3 class="text-base sm:text-[17px] font-semibold text-ink">Кризисные состояния и границы компетенции</h3>
-                <p class="text-sm text-inkMuted leading-relaxed mt-1">Оценка рисков, работа с тяжёлыми переживаниями, утратой, травмой и понимание момента, когда важно подключать смежных специалистов или психиатра.</p>
+            <article class="py-7 sm:py-8 grid grid-cols-12 gap-4 items-start">
+              <span class="col-span-2 sm:col-span-2 font-mono text-xs text-oxblood pt-1">03</span>
+              <div class="col-span-10 sm:col-span-10">
+                <h3 class="text-lg sm:text-[19px] font-semibold text-ink tracking-[-0.015em]">
+                  Кризисные состояния и границы компетенции
+                </h3>
+                <p class="mt-2 text-sm sm:text-[15px] text-muted leading-[1.68]">
+                  Сложные диагнозы, утрата, психосоматика, травма. Выстраиваем безопасную тактику ведения и чётко определяем критерии для направления к врачу-психиатру.
+                </p>
               </div>
             </article>
 
-            <article class="py-6 grid grid-cols-12 gap-4 items-baseline">
-              <span class="col-span-2 sm:col-span-1 font-editorial italic text-2xl text-bordeaux">04</span>
-              <div class="col-span-10 sm:col-span-11">
-                <h3 class="text-base sm:text-[17px] font-semibold text-ink">Снижение тревоги и укрепление профессиональной идентичности</h3>
-                <p class="text-sm text-inkMuted leading-relaxed mt-1">Поддержка начинающих и опытных психологов в формировании устойчивой профессиональной позиции и профилактике выгорания.</p>
+            <article class="py-7 sm:py-8 grid grid-cols-12 gap-4 items-start">
+              <span class="col-span-2 sm:col-span-2 font-mono text-xs text-oxblood pt-1">04</span>
+              <div class="col-span-10 sm:col-span-10">
+                <h3 class="text-lg sm:text-[19px] font-semibold text-ink tracking-[-0.015em]">
+                  Профессиональная устойчивость и профилактика выгорания
+                </h3>
+                <p class="mt-2 text-sm sm:text-[15px] text-muted leading-[1.68]">
+                  Регулярный контакт с поддерживающим кругом коллег снимает напряжение «одинокой профессии» и укрепляет внутреннюю позицию практикующего психолога.
+                </p>
               </div>
             </article>
 
-            <article class="py-6 grid grid-cols-12 gap-4 items-baseline">
-              <span class="col-span-2 sm:col-span-1 font-editorial italic text-2xl text-bordeaux">05</span>
-              <div class="col-span-10 sm:col-span-11">
-                <h3 class="text-base sm:text-[17px] font-semibold text-ink">Официальные часы групповой супервизии</h3>
-                <p class="text-sm text-inkMuted leading-relaxed mt-1">Системное прохождение супервизии с подтверждением часов официальным сертификатом ОППЛ для профессионального портфолио и аккредитации.</p>
+            <article class="py-7 sm:py-8 grid grid-cols-12 gap-4 items-start">
+              <span class="col-span-2 sm:col-span-2 font-mono text-xs text-oxblood pt-1">05</span>
+              <div class="col-span-10 sm:col-span-10">
+                <h3 class="text-lg sm:text-[19px] font-semibold text-ink tracking-[-0.015em]">
+                  Официальное подтверждение часов групповой супервизии
+                </h3>
+                <p class="mt-2 text-sm sm:text-[15px] text-muted leading-[1.68]">
+                  По завершении 8 встреч вы получаете официальный супервизионный сертификат по стандартам ОППЛ и EAP для аккредитации и профессионального портфолио.
+                </p>
               </div>
             </article>
+
           </div>
         </div>
 
@@ -336,148 +388,159 @@
     </div>
   </section>
 
-  <!-- 3. ФОРМАТ И ПРАВИЛА ГРУППЫ (ПОДРОБНЫЙ РЕГЛАМЕНТ) -->
-  <section id="format" class="py-16 sm:py-24 bg-paperAlt/45 border-b border-hairline">
-    <div class="max-w-6xl mx-auto px-4 sm:px-8">
-      <div class="max-w-2xl mb-12 reveal">
-        <span class="text-xs uppercase tracking-[0.2em] text-bordeaux font-semibold">Условия и регламент</span>
-        <h2 class="font-editorial text-3xl sm:text-4xl lg:text-[44px] font-medium text-ink leading-[1.1] mt-2">
-          Как устроена супервизионная группа
-        </h2>
-        <p class="text-sm sm:text-base text-inkMuted leading-relaxed mt-3">
-          Чёткие границы и предсказуемый сеттинг создают ту самую безопасность, в которой возможна глубокая профессиональная работа.
-        </p>
+  <!-- 3. ТЁМНЫЙ КОНТРАСТНЫЙ БЛОК: РЕГЛАМЕНТ И ЭТИЧЕСКИЙ СЕТТИНГ -->
+  <section id="setting" class="bg-espresso text-paper py-16 sm:py-24 lg:py-28">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-12 border-b border-ruleDark items-end reveal">
+        <div class="lg:col-span-7">
+          <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-sand block mb-4">
+            [ 02 / Формат и правила ]
+          </span>
+          <h2 class="section-title text-3xl sm:text-4xl lg:text-[44px] font-semibold text-paper">
+            Безопасность строится <span class="font-serif italic font-normal text-sand">на чётком сеттинге</span>
+          </h2>
+        </div>
+        <div class="lg:col-span-5">
+          <p class="text-sm sm:text-[15px] text-paper/70 leading-[1.7]">
+            Мы заранее фиксируем правила группы, чтобы каждый участник мог спокойно выносить реальные клиентские кейсы, не опасаясь за конфиденциальность и стабильность пространства.
+          </p>
+        </div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 border-t border-l border-hairline bg-paper reveal">
-        <div class="p-7 sm:p-9 border-r border-b border-hairline">
-          <span class="text-xs uppercase tracking-[0.18em] text-bordeaux font-semibold">01 • Постоянный состав</span>
-          <h3 class="font-editorial text-2xl sm:text-[26px] font-medium text-ink mt-2">
-            Обязательное посещение всех 8 встреч
-          </h3>
-          <p class="text-sm text-inkMuted leading-[1.7] mt-3">
-            Группа работает в закрытом формате с постоянным составом участников. Присутствие на всех встречах обязательно — это сохраняет динамику, взаимное доверие и конфиденциальность пространства.
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border-b border-ruleDark reveal">
+        
+        <div class="py-8 lg:py-10 lg:pr-8 border-b md:border-b lg:border-b-0 md:border-r border-ruleDark flex flex-col justify-between">
+          <div>
+            <span class="font-mono text-xs text-sand block">ПРАВИЛО 01</span>
+            <h3 class="text-lg sm:text-xl font-semibold text-paper mt-3 leading-snug">
+              Обязательное посещение всех встреч
+            </h3>
+          </div>
+          <p class="text-sm text-paper/68 leading-[1.68] mt-4">
+            Группа работает в закрытом постоянном составе на протяжении всего цикла из 8 встреч. Это сохраняет глубину динамики, взаимное доверие и этику работы.
           </p>
         </div>
 
-        <div class="p-7 sm:p-9 border-r border-b border-hairline">
-          <span class="text-xs uppercase tracking-[0.18em] text-bordeaux font-semibold">02 • Живой онлайн-формат</span>
-          <h3 class="font-editorial text-2xl sm:text-[26px] font-medium text-ink mt-2">
-            Каждую субботу, 2,5 часа практики
-          </h3>
-          <p class="text-sm text-inkMuted leading-[1.7] mt-3">
-            Встречи проходят онлайн с 11:00 до 13:30 по московскому времени. За сессию мы успеваем глубоко разобрать клиентские кейсы, обменяться гипотезами и получить структурированную обратную связь.
+        <div class="py-8 lg:py-10 md:pl-8 lg:px-8 border-b md:border-b lg:border-b-0 lg:border-r border-ruleDark flex flex-col justify-between">
+          <div>
+            <span class="font-mono text-xs text-sand block">ПРАВИЛО 02</span>
+            <h3 class="text-lg sm:text-xl font-semibold text-paper mt-3 leading-snug">
+              2,5 часа живого онлайн-разбора
+            </h3>
+          </div>
+          <p class="text-sm text-paper/68 leading-[1.68] mt-4">
+            Встречи проходят онлайн каждую субботу с 11:00 до 13:30 по московскому времени. Камера и живое включение — обязательная часть супервизионного поля.
           </p>
         </div>
 
-        <div class="p-7 sm:p-9 border-r border-b border-hairline">
-          <span class="text-xs uppercase tracking-[0.18em] text-bordeaux font-semibold">03 • Конфиденциальность</span>
-          <h3 class="font-editorial text-2xl sm:text-[26px] font-medium text-ink mt-2">
-            Доступ к записи — ровно 24 часа
-          </h3>
-          <p class="text-sm text-inkMuted leading-[1.7] mt-3">
-            Запись встречи сохраняется только на 24 часа для участников группы. Это строгое этическое правило защищает конфиденциальность разбираемых клиентских случаев и личных реплик коллег.
+        <div class="py-8 lg:py-10 lg:px-8 border-b md:border-b-0 md:border-r border-ruleDark flex flex-col justify-between">
+          <div>
+            <span class="font-mono text-xs text-sand block">ПРАВИЛО 03</span>
+            <h3 class="text-lg sm:text-xl font-semibold text-paper mt-3 leading-snug">
+              Доступ к записи — ровно 24 часа
+            </h3>
+          </div>
+          <p class="text-sm text-paper/68 leading-[1.68] mt-4">
+            После каждой встречи запись открыта для участников группы на 24 часа, затем удаляется. Это защищает конфиденциальность разбираемых случаев.
           </p>
         </div>
 
-        <div class="p-7 sm:p-9 border-r border-b border-hairline">
-          <span class="text-xs uppercase tracking-[0.18em] text-bordeaux font-semibold">04 • Документальное подтверждение</span>
-          <h3 class="font-editorial text-2xl sm:text-[26px] font-medium text-ink mt-2">
-            Супервизионный сертификат ОППЛ
-          </h3>
-          <p class="text-sm text-inkMuted leading-[1.7] mt-3">
-            По завершении программы из 8 встреч участники получают официальный сертификат о прохождении групповой супервизии, соответствующий стандартам ОППЛ и ЕАР.
+        <div class="py-8 lg:py-10 md:pl-8 lg:pl-8 flex flex-col justify-between">
+          <div>
+            <span class="font-mono text-xs text-sand block">ПРАВИЛО 04</span>
+            <h3 class="text-lg sm:text-xl font-semibold text-paper mt-3 leading-snug">
+              Супервизионный сертификат
+            </h3>
+          </div>
+          <p class="text-sm text-paper/68 leading-[1.68] mt-4">
+            По завершении всех 8 встреч программы выдаётся именной официальный сертификат ОППЛ о прохождении групповой супервизии.
           </p>
         </div>
+
       </div>
     </div>
   </section>
 
-  <!-- 4. РАСПИСАНИЕ ПОТОКА 5.0 -->
-  <section id="schedule" class="py-16 sm:py-24 border-b border-hairline">
-    <div class="max-w-6xl mx-auto px-4 sm:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+  <!-- 4. РАСПИСАНИЕ ПОТОКА 5.0 (СЕМИНАРСКАЯ ТАБЛИЦА) -->
+  <section id="schedule" class="py-16 sm:py-24 lg:py-28 border-b border-rule">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
         
         <div class="lg:col-span-4 reveal">
-          <span class="text-xs uppercase tracking-[0.2em] text-bordeaux font-semibold">График встреч</span>
-          <h2 class="font-editorial text-3xl sm:text-4xl font-medium text-ink leading-[1.12] mt-2">
-            Расписание потока 5.0
+          <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-muted block mb-4">
+            [ 03 / Календарь ]
+          </span>
+          <h2 class="section-title text-3xl sm:text-4xl font-semibold text-ink">
+            Расписание <span class="font-serif italic font-normal text-oxblood">потока 5.0</span>
           </h2>
-          <p class="text-sm text-inkMuted leading-[1.7] mt-4">
-            8 еженедельных встреч по субботам. Пожалуйста, сверьтесь со своим календарём заранее — участие во всех встречах является обязательным условием группы.
+          <p class="mt-4 text-sm sm:text-[15px] text-muted leading-[1.7]">
+            Сверьте даты со своим рабочим графиком заранее — встречи проходят еженедельно без пропусков.
           </p>
-          <div class="mt-6 pt-5 border-t border-hairline space-y-2 text-xs text-inkMuted">
-            <p><strong class="text-ink">День недели:</strong> каждую субботу</p>
-            <p><strong class="text-ink">Время:</strong> 11:00 — 13:30 (МСК)</p>
-            <p><strong class="text-ink">Формат:</strong> онлайн, запись доступна 24 часа</p>
+          <div class="mt-7 p-5 bg-stone/70 border-l-2 border-oxblood space-y-1.5 text-xs sm:text-[13px] text-ink">
+            <p><span class="text-muted">День недели:</span> каждая суббота</p>
+            <p><span class="text-muted">Продолжительность:</span> 11:00 — 13:30 (МСК)</p>
+            <p><span class="text-muted">Всего в цикле:</span> 8 онлайн-встреч</p>
           </div>
         </div>
 
         <div class="lg:col-span-8 reveal">
-          <div class="grid grid-cols-1 sm:grid-cols-2 border-t border-l border-hairline bg-paper">
-            <!-- Встречи 1–8 -->
-            <div class="p-5 sm:p-6 border-r border-b border-hairline flex items-baseline justify-between">
-              <div>
-                <span class="text-[11px] uppercase tracking-widest text-bordeaux font-semibold">Встреча 01</span>
-                <p class="font-editorial text-2xl font-medium text-ink mt-1">9 января</p>
-              </div>
-              <span class="text-xs font-medium text-inkMuted">Сб • 11:00–13:30</span>
+          <div class="border-t border-ink">
+            <!-- Строки расписания -->
+            <div class="grid grid-cols-12 items-center py-4 sm:py-5 border-b border-rule hover:bg-stone/40 px-2 sm:px-4 transition-colors">
+              <span class="col-span-2 sm:col-span-2 font-mono text-xs text-muted">01</span>
+              <span class="col-span-5 sm:col-span-4 text-base sm:text-lg font-semibold text-ink">9 января</span>
+              <span class="col-span-5 sm:col-span-3 font-mono text-xs sm:text-[13px] text-ink tabular text-right sm:text-left">11:00 — 13:30</span>
+              <span class="hidden sm:block sm:col-span-3 text-right font-mono text-[11px] uppercase tracking-wider text-oxblood">Старт потока</span>
             </div>
 
-            <div class="p-5 sm:p-6 border-r border-b border-hairline flex items-baseline justify-between">
-              <div>
-                <span class="text-[11px] uppercase tracking-widest text-bordeaux font-semibold">Встреча 02</span>
-                <p class="font-editorial text-2xl font-medium text-ink mt-1">16 января</p>
-              </div>
-              <span class="text-xs font-medium text-inkMuted">Сб • 11:00–13:30</span>
+            <div class="grid grid-cols-12 items-center py-4 sm:py-5 border-b border-rule hover:bg-stone/40 px-2 sm:px-4 transition-colors">
+              <span class="col-span-2 sm:col-span-2 font-mono text-xs text-muted">02</span>
+              <span class="col-span-5 sm:col-span-4 text-base sm:text-lg font-medium text-ink">16 января</span>
+              <span class="col-span-5 sm:col-span-3 font-mono text-xs sm:text-[13px] text-muted tabular text-right sm:text-left">11:00 — 13:30</span>
+              <span class="hidden sm:block sm:col-span-3 text-right text-xs text-muted">Суббота · МСК</span>
             </div>
 
-            <div class="p-5 sm:p-6 border-r border-b border-hairline flex items-baseline justify-between">
-              <div>
-                <span class="text-[11px] uppercase tracking-widest text-bordeaux font-semibold">Встреча 03</span>
-                <p class="font-editorial text-2xl font-medium text-ink mt-1">23 января</p>
-              </div>
-              <span class="text-xs font-medium text-inkMuted">Сб • 11:00–13:30</span>
+            <div class="grid grid-cols-12 items-center py-4 sm:py-5 border-b border-rule hover:bg-stone/40 px-2 sm:px-4 transition-colors">
+              <span class="col-span-2 sm:col-span-2 font-mono text-xs text-muted">03</span>
+              <span class="col-span-5 sm:col-span-4 text-base sm:text-lg font-medium text-ink">23 января</span>
+              <span class="col-span-5 sm:col-span-3 font-mono text-xs sm:text-[13px] text-muted tabular text-right sm:text-left">11:00 — 13:30</span>
+              <span class="hidden sm:block sm:col-span-3 text-right text-xs text-muted">Суббота · МСК</span>
             </div>
 
-            <div class="p-5 sm:p-6 border-r border-b border-hairline flex items-baseline justify-between">
-              <div>
-                <span class="text-[11px] uppercase tracking-widest text-bordeaux font-semibold">Встреча 04</span>
-                <p class="font-editorial text-2xl font-medium text-ink mt-1">30 января</p>
-              </div>
-              <span class="text-xs font-medium text-inkMuted">Сб • 11:00–13:30</span>
+            <div class="grid grid-cols-12 items-center py-4 sm:py-5 border-b border-rule hover:bg-stone/40 px-2 sm:px-4 transition-colors">
+              <span class="col-span-2 sm:col-span-2 font-mono text-xs text-muted">04</span>
+              <span class="col-span-5 sm:col-span-4 text-base sm:text-lg font-medium text-ink">30 января</span>
+              <span class="col-span-5 sm:col-span-3 font-mono text-xs sm:text-[13px] text-muted tabular text-right sm:text-left">11:00 — 13:30</span>
+              <span class="hidden sm:block sm:col-span-3 text-right text-xs text-muted">Суббота · МСК</span>
             </div>
 
-            <div class="p-5 sm:p-6 border-r border-b border-hairline flex items-baseline justify-between">
-              <div>
-                <span class="text-[11px] uppercase tracking-widest text-bordeaux font-semibold">Встреча 05</span>
-                <p class="font-editorial text-2xl font-medium text-ink mt-1">6 февраля</p>
-              </div>
-              <span class="text-xs font-medium text-inkMuted">Сб • 11:00–13:30</span>
+            <div class="grid grid-cols-12 items-center py-4 sm:py-5 border-b border-rule hover:bg-stone/40 px-2 sm:px-4 transition-colors">
+              <span class="col-span-2 sm:col-span-2 font-mono text-xs text-muted">05</span>
+              <span class="col-span-5 sm:col-span-4 text-base sm:text-lg font-medium text-ink">6 февраля</span>
+              <span class="col-span-5 sm:col-span-3 font-mono text-xs sm:text-[13px] text-muted tabular text-right sm:text-left">11:00 — 13:30</span>
+              <span class="hidden sm:block sm:col-span-3 text-right text-xs text-muted">Суббота · МСК</span>
             </div>
 
-            <div class="p-5 sm:p-6 border-r border-b border-hairline flex items-baseline justify-between">
-              <div>
-                <span class="text-[11px] uppercase tracking-widest text-bordeaux font-semibold">Встреча 06</span>
-                <p class="font-editorial text-2xl font-medium text-ink mt-1">13 февраля</p>
-              </div>
-              <span class="text-xs font-medium text-inkMuted">Сб • 11:00–13:30</span>
+            <div class="grid grid-cols-12 items-center py-4 sm:py-5 border-b border-rule hover:bg-stone/40 px-2 sm:px-4 transition-colors">
+              <span class="col-span-2 sm:col-span-2 font-mono text-xs text-muted">06</span>
+              <span class="col-span-5 sm:col-span-4 text-base sm:text-lg font-medium text-ink">13 февраля</span>
+              <span class="col-span-5 sm:col-span-3 font-mono text-xs sm:text-[13px] text-muted tabular text-right sm:text-left">11:00 — 13:30</span>
+              <span class="hidden sm:block sm:col-span-3 text-right text-xs text-muted">Суббота · МСК</span>
             </div>
 
-            <div class="p-5 sm:p-6 border-r border-b border-hairline flex items-baseline justify-between">
-              <div>
-                <span class="text-[11px] uppercase tracking-widest text-bordeaux font-semibold">Встреча 07</span>
-                <p class="font-editorial text-2xl font-medium text-ink mt-1">20 февраля</p>
-              </div>
-              <span class="text-xs font-medium text-inkMuted">Сб • 11:00–13:30</span>
+            <div class="grid grid-cols-12 items-center py-4 sm:py-5 border-b border-rule hover:bg-stone/40 px-2 sm:px-4 transition-colors">
+              <span class="col-span-2 sm:col-span-2 font-mono text-xs text-muted">07</span>
+              <span class="col-span-5 sm:col-span-4 text-base sm:text-lg font-medium text-ink">20 февраля</span>
+              <span class="col-span-5 sm:col-span-3 font-mono text-xs sm:text-[13px] text-muted tabular text-right sm:text-left">11:00 — 13:30</span>
+              <span class="hidden sm:block sm:col-span-3 text-right text-xs text-muted">Суббота · МСК</span>
             </div>
 
-            <div class="p-5 sm:p-6 border-r border-b border-hairline flex items-baseline justify-between bg-paperAlt/45">
-              <div>
-                <span class="text-[11px] uppercase tracking-widest text-bordeaux font-semibold">Встреча 08 • Финал</span>
-                <p class="font-editorial text-2xl font-medium text-ink mt-1">27 февраля</p>
-              </div>
-              <span class="text-xs font-medium text-inkMuted">Сб • 11:00–13:30</span>
+            <div class="grid grid-cols-12 items-center py-4 sm:py-5 border-b border-ink bg-stone/50 px-2 sm:px-4">
+              <span class="col-span-2 sm:col-span-2 font-mono text-xs text-oxblood font-medium">08</span>
+              <span class="col-span-5 sm:col-span-4 text-base sm:text-lg font-semibold text-ink">27 февраля</span>
+              <span class="col-span-5 sm:col-span-3 font-mono text-xs sm:text-[13px] text-ink tabular text-right sm:text-left">11:00 — 13:30</span>
+              <span class="hidden sm:block sm:col-span-3 text-right font-mono text-[11px] uppercase tracking-wider text-oxblood">Завершение · Сертификат</span>
             </div>
           </div>
         </div>
@@ -486,514 +549,543 @@
     </div>
   </section>
 
-  <!-- 5. О ВЕДУЩЕЙ ГРУППЫ -->
-  <section id="leader" class="py-16 sm:py-24 bg-paperAlt/40 border-b border-hairline">
-    <div class="max-w-6xl mx-auto px-4 sm:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+  <!-- 5. ВЕДУЩАЯ И СУПЕРВИЗИОННЫЙ СЕРТИФИКАТ -->
+  <section id="leader" class="py-16 sm:py-24 lg:py-28 bg-stone/45 border-b border-rule">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12">
+      
+      <!-- Часть А: Ведущая -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start pb-16 sm:pb-24 border-b border-rule">
         
-        <!-- Фото ведущей -->
         <div class="lg:col-span-5 reveal">
-          <div class="bg-paper p-3 border border-hairline max-w-[420px] mx-auto lg:mx-0">
-            <div class="aspect-[4/5] w-full overflow-hidden bg-paperAlt">
-              <img
-                src="./images/about.jpg"
-                alt="Екатерина Акубова — PhD, магистр клинической психологии, супервизор ОППЛ"
-                class="w-full h-full object-cover object-top"
-                onerror="this.style.display='none'; document.getElementById('aboutPhotoFallback').classList.remove('hidden');"
-              />
-              <div id="aboutPhotoFallback" class="hidden w-full h-full bg-paperAlt flex flex-col items-center justify-center p-8 text-center">
-                <span class="font-editorial italic text-5xl text-olive">ЕА</span>
-                <span class="text-xs text-inkMuted mt-3">Загрузите фото как <code>images/about.jpg</code></span>
-              </div>
+          <div class="aspect-[4/5] w-full max-w-[460px] bg-stone overflow-hidden">
+            <img
+              src="./images/about.jpg"
+              alt="Екатерина Акубова — клинический психолог, онкопсихолог, супервизор ОППЛ"
+              class="w-full h-full object-cover object-top"
+              onerror="this.style.display='none'; document.getElementById('aboutFallback').classList.remove('hidden');"
+            />
+            <div id="aboutFallback" class="hidden w-full h-full flex flex-col items-center justify-center p-8 text-center border border-rule">
+              <span class="font-serif italic text-4xl text-olive">ЕА</span>
+              <p class="font-mono text-[11px] uppercase tracking-wider text-muted mt-3">Файл images/about.jpg</p>
             </div>
           </div>
         </div>
 
-        <!-- Биография и регалии -->
         <div class="lg:col-span-7 reveal">
-          <span class="text-xs uppercase tracking-[0.2em] text-bordeaux font-semibold">Ведущая супервизионной группы</span>
-          <h2 class="font-editorial text-3xl sm:text-4xl lg:text-[46px] font-medium text-ink leading-[1.08] mt-2">
+          <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-muted block mb-4">
+            [ 04 / Ведущая группы ]
+          </span>
+          <h2 class="section-title text-3xl sm:text-4xl lg:text-[46px] font-semibold text-ink">
             Екатерина Акубова
           </h2>
-          <p class="text-sm sm:text-base font-medium text-bordeaux mt-2">
+          <p class="mt-3 font-serif italic text-lg sm:text-xl text-oxblood">
             PhD, магистр клинической психологии, член и супервизор ОППЛ
           </p>
 
-          <ul class="mt-6 space-y-3 text-sm sm:text-[15px] text-ink leading-relaxed border-y border-hairline py-6">
-            <li class="flex items-start gap-3">
-              <span class="text-bordeaux mt-0.5">—</span>
-              <span><strong>Клинический (медицинский) психолог, онкопсихолог, кризисный психолог</strong> — опыт работы с тяжёлыми кризисными состояниями, травмой, паллиативными и онкопациентами.</span>
-            </li>
-            <li class="flex items-start gap-3">
-              <span class="text-bordeaux mt-0.5">—</span>
-              <span><strong>Действительный член и сертифицированный супервизор ОППЛ</strong> (Общероссийской профессиональной психотерапевтической лиги).</span>
-            </li>
-            <li class="flex items-start gap-3">
-              <span class="text-bordeaux mt-0.5">—</span>
-              <span><strong>Куратор онконаправления в научно-образовательном центре</strong>, преподаватель и автор программ обучения для практикующих психологов.</span>
-            </li>
-            <li class="flex items-start gap-3">
-              <span class="text-bordeaux mt-0.5">—</span>
-              <span><strong>Полимодальный подход:</strong> интегрирует методы КПТ, гештальт-терапии, телесно-ориентированной и системно-образной терапии, арт-терапии и работы с МАК.</span>
-            </li>
-          </ul>
+          <!-- Фактические регалии (без воды) -->
+          <div class="mt-8 space-y-4 text-[15px] sm:text-base text-ink/90 leading-[1.7] border-y border-rule py-7">
+            <p>
+              <strong>Клинический (медицинский) психолог, онкопсихолог, кризисный психолог.</strong> Опыт сопровождения клиентов в острых кризисных состояниях, при травматическом опыте, онкологических и паллиативных диагнозах.
+            </p>
+            <p>
+              <strong>Член и сертифицированный супервизор ОППЛ</strong> (Общероссийской профессиональной психотерапевтической лиги), куратор онконаправления в научно-образовательном центре, преподаватель и автор программ обучения для психологов.
+            </p>
+            <p>
+              <strong>Полимодальный подход:</strong> интегрирует клиническую базу, КПТ, гештальт-терапию, телесно-ориентированную и системно-образную терапию, арт-терапию и работу с МАК.
+            </p>
+          </div>
 
-          <!-- Цифры практики с akubova.ru -->
-          <div class="mt-7 grid grid-cols-3 gap-4 sm:gap-8">
+          <!-- Показатели практики -->
+          <div class="mt-8 grid grid-cols-3 gap-4 sm:gap-10">
             <div>
-              <span class="font-editorial text-3xl sm:text-4xl font-semibold text-ink block">&gt; 5 лет</span>
-              <span class="text-xs text-inkMuted mt-1 block">консультирования</span>
+              <span class="text-3xl sm:text-[40px] font-semibold tracking-[-0.03em] text-ink tabular block">&gt; 5 лет</span>
+              <span class="text-xs sm:text-[13px] text-muted mt-1 block leading-snug">практического консультирования</span>
             </div>
             <div>
-              <span class="font-editorial text-3xl sm:text-4xl font-semibold text-ink block">&gt; 4 500</span>
-              <span class="text-xs text-inkMuted mt-1 block">часов клинической практики</span>
+              <span class="text-3xl sm:text-[40px] font-semibold tracking-[-0.03em] text-ink tabular block">&gt; 4 500</span>
+              <span class="text-xs sm:text-[13px] text-muted mt-1 block leading-snug">часов клинической практики</span>
             </div>
             <div>
-              <span class="font-editorial text-3xl sm:text-4xl font-semibold text-ink block">&gt; 4 000</span>
-              <span class="text-xs text-inkMuted mt-1 block">клиентов</span>
+              <span class="text-3xl sm:text-[40px] font-semibold tracking-[-0.03em] text-ink tabular block">&gt; 4 000</span>
+              <span class="text-xs sm:text-[13px] text-muted mt-1 block leading-snug">клиентов в работе</span>
             </div>
           </div>
         </div>
 
       </div>
-    </div>
-  </section>
 
-  <!-- 6. СЕРТИФИКАТ ОППЛ -->
-  <section id="certificate" class="py-16 sm:py-24 border-b border-hairline">
-    <div class="max-w-6xl mx-auto px-4 sm:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+      <!-- Часть Б: Супервизионный сертификат ОППЛ -->
+      <div class="pt-14 sm:pt-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center reveal">
         
-        <div class="lg:col-span-5 reveal">
-          <span class="text-xs uppercase tracking-[0.2em] text-bordeaux font-semibold">Подтверждение квалификации</span>
-          <h2 class="font-editorial text-3xl sm:text-4xl font-medium text-ink leading-[1.12] mt-2">
-            Официальный супервизионный сертификат
-          </h2>
-          <p class="text-sm sm:text-base text-inkMuted leading-[1.75] mt-4">
-            По окончании полного цикла из 8 встреч каждый участник получает именной супервизионный сертификат, подтверждающий прохождение курса «Групповая супервизия» под руководством Екатерины Акубовой.
+        <div class="lg:col-span-5">
+          <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-muted block mb-3">
+            Официальный документ
+          </span>
+          <h3 class="section-title text-2xl sm:text-3xl lg:text-[34px] font-semibold text-ink">
+            Супервизионный сертификат <span class="font-serif italic font-normal text-oxblood">по стандартам ОППЛ</span>
+          </h3>
+          <p class="mt-4 text-sm sm:text-[15px] text-muted leading-[1.72]">
+            По окончании всех 8 встреч участник получает именной сертификат курса «Групповая супервизия» с указанием объёма пройденных супервизионных часов и подписью супервизора Екатерины Акубовой.
           </p>
-          <ul class="mt-6 space-y-2.5 text-sm text-ink">
-            <li class="flex items-start gap-2.5">
-              <span class="text-bordeaux">—</span>
-              <span>Соответствует образовательным стандартам ОППЛ, Европейской ассоциации психотерапии (EAP) и СРО «Союз психотерапевтов и психологов».</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <span class="text-bordeaux">—</span>
-              <span>Часы групповой супервизии фиксируются в официальном бланке и учитываются при профессиональной сертификации.</span>
-            </li>
-          </ul>
-          <button onclick="openCertModal()" class="mt-7 inline-flex items-center gap-2 text-xs uppercase tracking-[0.16em] font-semibold text-bordeaux hover:text-bordeauxDark border-b border-bordeaux pb-1 transition-colors">
-            <span>Увеличить образец сертификата</span>
+          <p class="mt-3 text-sm sm:text-[15px] text-muted leading-[1.72]">
+            Документ соответствует образовательным стандартам Общероссийской профессиональной психотерапевтической лиги (ОППЛ), Европейской ассоциации психотерапии (EAP) и СРО «Союз психотерапевтов и психологов».
+          </p>
+          <button onclick="openCertModal()" class="mt-6 link-underline text-xs font-mono uppercase tracking-[0.16em] text-oxblood font-medium">
+            <span>Открыть образец в полном размере</span>
             <span>↗</span>
           </button>
         </div>
 
-        <div class="lg:col-span-7 reveal">
-          <div onclick="openCertModal()" class="group cursor-pointer bg-paperAlt p-3 sm:p-4 border border-hairline hover:border-bordeaux/50 transition-colors">
-            <div class="relative overflow-hidden bg-paper">
+        <div class="lg:col-span-7">
+          <button onclick="openCertModal()" class="group block w-full text-left bg-paper p-3 sm:p-4 border border-rule hover:border-oxblood/50 transition-colors">
+            <div class="relative overflow-hidden bg-stone/50">
               <img
                 src="./images/cert.jpg"
                 alt="Образец супервизионного сертификата ОППЛ — Екатерина Акубова"
-                class="w-full h-auto object-contain transition-transform duration-500 group-hover:scale-[1.01]"
+                class="w-full h-auto object-contain transition-transform duration-500 group-hover:scale-[1.015]"
                 onerror="this.style.display='none'; document.getElementById('certFallback').classList.remove('hidden');"
               />
-              <div id="certFallback" class="hidden aspect-[1.41/1] bg-paperAlt flex flex-col items-center justify-center p-8 text-center">
-                <span class="font-editorial text-2xl text-bordeaux">Образец сертификата ОППЛ</span>
-                <span class="text-xs text-inkMuted mt-2">Загрузите обезличенный скан как <code>images/cert.jpg</code></span>
+              <div id="certFallback" class="hidden aspect-[1.42/1] flex flex-col items-center justify-center p-8 text-center">
+                <span class="font-serif italic text-2xl text-oxblood">Образец сертификата ОППЛ</span>
+                <span class="font-mono text-[11px] uppercase tracking-wider text-muted mt-2">Файл images/cert.jpg</span>
               </div>
-              <span class="absolute bottom-3 right-3 px-3 py-1.5 bg-ink/80 text-paper text-[10px] uppercase tracking-widest">
-                Образец • Нажмите, чтобы увеличить
+              <span class="absolute bottom-3 right-3 px-3 py-1.5 bg-espresso/85 text-paper font-mono text-[10px] uppercase tracking-[0.14em]">
+                Увеличить образец ↗
               </span>
             </div>
-          </div>
+          </button>
         </div>
 
       </div>
     </div>
   </section>
 
-  <!-- 7. РЕАЛЬНЫЕ ОТЗЫВЫ УЧАСТНИКОВ ПРОШЛЫХ ГРУПП -->
-  <section id="reviews" class="py-16 sm:py-24 bg-paperAlt/45 border-b border-hairline">
-    <div class="max-w-6xl mx-auto px-4 sm:px-8">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 reveal">
+  <!-- 6. ОТЗЫВЫ КОЛЛЕГ (РЕДАКЦИОННАЯ ПОДБОРКА БЕЗ ШАБЛОННЫХ ЗВЁЗД) -->
+  <section id="reviews" class="py-16 sm:py-24 lg:py-28 border-b border-rule">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12">
+      
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-10 border-b border-rule reveal">
         <div>
-          <span class="text-xs uppercase tracking-[0.2em] text-bordeaux font-semibold">Обратная связь коллег</span>
-          <h2 class="font-editorial text-3xl sm:text-4xl lg:text-[44px] font-medium text-ink leading-[1.1] mt-2">
-            Отзывы участников предыдущих групп
+          <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-muted block mb-3">
+            [ 05 / Опыт участников ]
+          </span>
+          <h2 class="section-title text-3xl sm:text-4xl lg:text-[44px] font-semibold text-ink">
+            Отзывы коллег <span class="font-serif italic font-normal text-oxblood">с прошлых потоков</span>
           </h2>
         </div>
-        <p class="text-xs uppercase tracking-[0.16em] text-inkMuted">
-          Из закрытого чата супервизионных потоков
-        </p>
+        <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
+          Из закрытого чата супервизионных групп
+        </span>
       </div>
 
-      <!-- Редакционная мозаика отзывов без шаблонных звёздочек -->
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 reveal">
+      <div class="grid grid-cols-1 lg:grid-cols-12 border-b border-rule reveal">
         
-        <!-- Крупный отзыв 1: Людмила -->
-        <article class="md:col-span-7 p-7 sm:p-9 bg-paper border border-hairline flex flex-col justify-between">
+        <!-- Главный развёрнутый отзыв -->
+        <article class="lg:col-span-7 py-8 sm:py-10 lg:pr-12 border-b lg:border-b-0 lg:border-r border-rule flex flex-col justify-between">
           <div>
-            <span class="font-editorial text-4xl text-bordeaux leading-none">«</span>
-            <p class="text-[15px] sm:text-base text-ink leading-[1.75] mt-2">
-              Большое спасибо всем за сегодняшнюю супервизию. Благодаря группе я увидела, что пока я нахожусь в тревоге «а какой я терапевт? а не втягиваюсь ли я в какую-то игру? а профессионально ли то, что я делаю?» — я вообще не вижу самого клиента.
+            <p class="font-serif text-lg sm:text-[21px] text-ink leading-[1.6]">
+              «Благодаря группе я увидела, что пока я нахожусь в тревоге „а какой я терапевт? а не втягиваюсь ли я в какую-то игру? а профессионально ли то, что я делаю?“ — я вообще не вижу самого клиента.
             </p>
-            <p class="text-[15px] sm:text-base text-ink leading-[1.75] mt-3">
-              К концу сегодняшней встречи, когда этот тревожный вопрос у меня снялся и когда речь зашла о клиенте-мужчине, о его потребностях, я почувствовала, что теперь могу переключиться с себя и своей тревоги на, собственно, клиента. Увидеть в нём личность!
+            <p class="font-serif text-lg sm:text-[21px] text-ink leading-[1.6] mt-4">
+              К концу сегодняшней встречи, когда этот тревожный вопрос у меня снялся и речь зашла о клиенте, о его потребностях, я почувствовала, что теперь могу переключиться с себя и своей тревоги на, собственно, клиента. Увидеть в нём личность!»
             </p>
           </div>
-          <div class="mt-7 pt-4 border-t border-hairline flex items-center justify-between text-xs">
-            <span class="font-semibold text-ink">Людмила</span>
-            <span class="text-inkMuted">Участница супервизионной группы</span>
+          <div class="mt-8 pt-4 border-t border-rule flex items-center justify-between">
+            <span class="text-sm font-semibold text-ink">Людмила</span>
+            <span class="font-mono text-[11px] uppercase tracking-wider text-muted">Участница супервизии</span>
           </div>
         </article>
 
-        <!-- Правая колонка из двух лаконичных отзывов -->
-        <div class="md:col-span-5 flex flex-col gap-6">
-          <article class="p-7 bg-paper border border-hairline flex-1 flex flex-col justify-between">
-            <div>
-              <span class="font-editorial text-3xl text-bordeaux leading-none">«</span>
-              <p class="text-sm sm:text-[15px] text-ink leading-[1.7] mt-1">
-                Спасибо, коллеги. Через полчаса после того, как мы завершили, написал с подтверждением работы мужчина с моего кейса.
-              </p>
-            </div>
-            <div class="mt-5 pt-4 border-t border-hairline flex items-center justify-between text-xs">
+        <!-- Правая стопка из двух отзывов -->
+        <div class="lg:col-span-5 divide-y divide-rule flex flex-col justify-between">
+          <article class="py-8 sm:py-10 lg:pl-10">
+            <p class="text-[15px] sm:text-base text-ink/90 leading-[1.7]">
+              «Спасибо, коллеги. Через полчаса после того, как мы завершили встречу, написал с подтверждением работы мужчина с моего кейса».
+            </p>
+            <div class="mt-5 flex items-center justify-between text-xs">
               <span class="font-semibold text-ink">Анна Козлова</span>
-              <span class="text-inkMuted">Психолог</span>
+              <span class="font-mono text-[11px] text-muted">Психолог</span>
             </div>
           </article>
 
-          <article class="p-7 bg-paper border border-hairline flex-1 flex flex-col justify-between">
-            <div>
-              <span class="font-editorial text-3xl text-bordeaux leading-none">«</span>
-              <p class="text-sm sm:text-[15px] text-ink leading-[1.7] mt-1">
-                Коллеги, спасибо большое за ваш опыт, ваше видение, ваши знания! Очень интересная у нас случилась встреча. Во время супервизии прозвучало несколько любопытных для меня моментов — забираю в дальнейшее изучение.
-              </p>
-            </div>
-            <div class="mt-5 pt-4 border-t border-hairline flex items-center justify-between text-xs">
+          <article class="py-8 sm:py-10 lg:pl-10">
+            <p class="text-[15px] sm:text-base text-ink/90 leading-[1.7]">
+              «Коллеги, спасибо большое за ваш опыт, ваше видение, ваши знания! Очень интересная у нас случилась встреча. Во время супервизии прозвучало несколько любопытных для меня моментов — забираю в дальнейшее изучение».
+            </p>
+            <div class="mt-5 flex items-center justify-between text-xs">
               <span class="font-semibold text-ink">Татьяна Перцева</span>
-              <span class="text-inkMuted">Участница группы</span>
+              <span class="font-mono text-[11px] text-muted">Участница группы</span>
             </div>
           </article>
         </div>
 
-        <!-- Нижний ряд: Ирина Дубкова + Ирина -->
-        <article class="md:col-span-8 p-7 sm:p-8 bg-paper border border-hairline flex flex-col justify-between">
-          <div>
-            <span class="font-editorial text-3xl text-bordeaux leading-none">«</span>
-            <p class="text-sm sm:text-[15px] text-ink leading-[1.75] mt-1">
-              Коллеги, спасибо всем! Если все темы из моего случая собрать комплексно — картина становится ещё ярче, интересней и понятней. Для меня в первую очередь, но не без вашей помощи и Екатерины, так как я ни за что не додумалась бы соединить это воедино.
-            </p>
-          </div>
-          <div class="mt-6 pt-4 border-t border-hairline flex items-center justify-between text-xs">
-            <span class="font-semibold text-ink">Ирина Дубкова</span>
-            <span class="text-inkMuted">Участница супервизионной группы</span>
-          </div>
-        </article>
-
-        <article class="md:col-span-4 p-7 sm:p-8 bg-bordeaux text-paper flex flex-col justify-between">
-          <div>
-            <span class="font-editorial text-4xl text-sand leading-none">«</span>
-            <p class="font-editorial italic text-2xl sm:text-[26px] leading-snug mt-2">
-              Хочу сказать, какая чудесная собралась группа.
-            </p>
-          </div>
-          <div class="mt-6 pt-4 border-t border-paper/20 text-xs text-paper/75">
-            Ирина • Отзыв после встречи
-          </div>
-        </article>
-
       </div>
+
+      <!-- Нижний ряд отзывов -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 border-b border-rule reveal">
+        <article class="lg:col-span-8 py-8 sm:py-10 lg:pr-12 border-b lg:border-b-0 lg:border-r border-rule flex flex-col justify-between">
+          <p class="text-[15px] sm:text-[17px] text-ink/90 leading-[1.72]">
+            «Коллеги, спасибо всем! Если все темы из моего случая собрать комплексно — картина становится ещё ярче, интересней и понятней. Для меня в первую очередь, но не без вашей помощи и Екатерины, так как я ни за что не додумалась бы соединить это воедино».
+          </p>
+          <div class="mt-6 flex items-center justify-between text-xs">
+            <span class="font-semibold text-ink">Ирина Дубкова</span>
+            <span class="font-mono text-[11px] text-muted">Участница супервизии</span>
+          </div>
+        </article>
+
+        <article class="lg:col-span-4 py-8 sm:py-10 lg:pl-10 flex flex-col justify-between bg-stone/35 lg:bg-transparent px-5 lg:px-0">
+          <p class="font-serif italic text-2xl sm:text-[26px] text-oxblood leading-[1.35]">
+            «Хочу сказать, какая чудесная собралась группа».
+          </p>
+          <div class="mt-6 flex items-center justify-between text-xs">
+            <span class="font-semibold text-ink">Ирина</span>
+            <span class="font-mono text-[11px] text-muted">После встречи</span>
+          </div>
+        </article>
+      </div>
+
     </div>
   </section>
 
-  <!-- 8. СТОИМОСТЬ И ВАРИАНТЫ ОПЛАТЫ (ТОЧНО КАК НА GETCOURSE) -->
-  <section id="pricing" class="py-16 sm:py-24 border-b border-hairline">
-    <div class="max-w-6xl mx-auto px-4 sm:px-8">
-      <div class="max-w-2xl mb-12 reveal">
-        <span class="text-xs uppercase tracking-[0.2em] text-bordeaux font-semibold">Участие в потоке 5.0</span>
-        <h2 class="font-editorial text-3xl sm:text-4xl lg:text-[46px] font-medium text-ink leading-[1.1] mt-2">
-          Стоимость и варианты оплаты
-        </h2>
-        <p class="text-sm sm:text-base text-inkMuted leading-relaxed mt-3">
-          Вы можете оплатить весь цикл из 8 встреч сразу или выбрать комфортный график частичной оплаты. Стоимость одной встречи фиксирована — 3 000 ₽.
-        </p>
+  <!-- 7. СТОИМОСТЬ И УСЛОВИЯ ОПЛАТЫ (GETCOURSE) -->
+  <section id="pricing" class="py-16 sm:py-24 lg:py-28 bg-stone/40 border-b border-rule">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pb-12 items-end reveal">
+        <div class="lg:col-span-7">
+          <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-muted block mb-3">
+            [ 06 / Участие в потоке 5.0 ]
+          </span>
+          <h2 class="section-title text-3xl sm:text-4xl lg:text-[46px] font-semibold text-ink">
+            Стоимость и порядок оплаты
+          </h2>
+        </div>
+        <div class="lg:col-span-5">
+          <p class="text-sm sm:text-[15px] text-muted leading-[1.68]">
+            Стоимость одной встречи фиксирована — 3 000 ₽. Вы можете оплатить полный цикл из 8 встреч сразу или разбить оплату на части без переплаты.
+          </p>
+        </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch reveal">
+      <!-- Три чётких тарифа без маркетингового шума -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 border border-rule bg-paper reveal">
         
-        <!-- Вариант 1: Полная оплата (8 встреч) -->
-        <div class="p-7 sm:p-8 bg-paperAlt/80 border-2 border-bordeaux flex flex-col justify-between">
+        <!-- Полный цикл (выделен аккуратной верхней линией) -->
+        <div class="p-7 sm:p-9 lg:p-10 border-b lg:border-b-0 lg:border-r border-rule border-t-4 border-t-oxblood flex flex-col justify-between bg-paper">
           <div>
-            <span class="text-[11px] uppercase tracking-[0.18em] text-bordeaux font-semibold">Полный цикл</span>
-            <h3 class="font-editorial text-3xl font-medium text-ink mt-2">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[11px] uppercase tracking-[0.16em] text-oxblood font-medium">Полный цикл</span>
+              <span class="font-mono text-[11px] text-muted">100% программы</span>
+            </div>
+            <h3 class="text-2xl sm:text-[26px] font-semibold text-ink tracking-[-0.02em] mt-3">
               8 встреч
             </h3>
-            <p class="text-xs text-inkMuted mt-1">Единовременная оплата всей программы (9 января — 27 февраля)</p>
+            <p class="text-xs sm:text-[13px] text-muted mt-1.5">
+              Единовременная оплата всей программы с 9 января по 27 февраля
+            </p>
 
-            <div class="my-7 py-5 border-y border-hairline">
-              <span class="text-4xl font-semibold text-bordeaux">24 000 ₽</span>
-              <span class="block text-xs text-inkMuted mt-1">3 000 ₽ за одну встречу (2,5 часа)</span>
+            <div class="my-7 py-5 border-y border-rule">
+              <span class="text-4xl font-semibold text-oxblood tabular tracking-[-0.03em]">24 000 ₽</span>
+              <span class="block font-mono text-[11px] text-muted mt-1">3 000 ₽ / встреча (2,5 часа)</span>
             </div>
 
-            <ul class="space-y-2.5 text-sm text-ink">
-              <li class="flex items-start gap-2.5"><span class="text-bordeaux">—</span><span>Участие во всех 8 онлайн-встречах</span></li>
-              <li class="flex items-start gap-2.5"><span class="text-bordeaux">—</span><span>Доступ к записи каждой встречи на 24 часа</span></li>
-              <li class="flex items-start gap-2.5"><span class="text-bordeaux">—</span><span>Супервизионный сертификат ОППЛ по итогам курса</span></li>
+            <ul class="space-y-2.5 text-sm text-ink/90">
+              <li class="flex items-start gap-2.5"><span class="text-oxblood font-mono">—</span><span>Участие во всех 8 онлайн-встречах</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-oxblood font-mono">—</span><span>Доступ к записи каждой встречи на 24 часа</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-oxblood font-mono">—</span><span>Официальный супервизионный сертификат ОППЛ</span></li>
             </ul>
           </div>
 
-          <a href="https://school.akubova.ru/supervision_group5_Jan27?utm_source=site" target="_blank" rel="noopener" class="mt-8 w-full py-4 px-6 bg-bordeaux hover:bg-bordeauxDark text-paper text-xs uppercase tracking-[0.14em] font-semibold text-center transition-colors">
-            Принять участие
+          <a href="https://school.akubova.ru/supervision_group5_Jan27?utm_source=site" target="_blank" rel="noopener" class="mt-9 w-full py-4 px-6 bg-oxblood hover:bg-oxbloodHover text-paper text-sm font-medium text-center transition-colors">
+            Принять участие · 24 000 ₽
           </a>
         </div>
 
-        <!-- Вариант 2: 4 встречи -->
-        <div class="p-7 sm:p-8 bg-paper border border-hairline flex flex-col justify-between">
+        <!-- 4 встречи -->
+        <div class="p-7 sm:p-9 lg:p-10 border-b lg:border-b-0 lg:border-r border-rule flex flex-col justify-between">
           <div>
-            <span class="text-[11px] uppercase tracking-[0.18em] text-inkMuted font-semibold">Частичная оплата</span>
-            <h3 class="font-editorial text-3xl font-medium text-ink mt-2">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">Частичная оплата</span>
+              <span class="font-mono text-[11px] text-muted">50% программы</span>
+            </div>
+            <h3 class="text-2xl sm:text-[26px] font-semibold text-ink tracking-[-0.02em] mt-3">
               4 встречи из 8
             </h3>
-            <p class="text-xs text-inkMuted mt-1">Оплата половины цикла (50% программы)</p>
+            <p class="text-xs sm:text-[13px] text-muted mt-1.5">
+              Распределение стоимости полного цикла на два равных платежа
+            </p>
 
-            <div class="my-7 py-5 border-y border-hairline">
-              <span class="text-4xl font-semibold text-ink">12 000 ₽</span>
-              <span class="block text-xs text-inkMuted mt-1">Частичная оплата курса из 8 встреч</span>
+            <div class="my-7 py-5 border-y border-rule">
+              <span class="text-4xl font-semibold text-ink tabular tracking-[-0.03em]">12 000 ₽</span>
+              <span class="block font-mono text-[11px] text-muted mt-1">Частичная оплата из 8 встреч</span>
             </div>
 
-            <ul class="space-y-2.5 text-sm text-inkMuted">
-              <li class="flex items-start gap-2.5"><span class="text-bordeaux">—</span><span>Бронирование места в постоянном составе потока 5.0</span></li>
-              <li class="flex items-start gap-2.5"><span class="text-bordeaux">—</span><span>Удобное распределение оплаты на 2 платежа</span></li>
-              <li class="flex items-start gap-2.5"><span class="text-bordeaux">—</span><span>Сертификат выдаётся по завершении всех 8 встреч</span></li>
+            <ul class="space-y-2.5 text-sm text-muted">
+              <li class="flex items-start gap-2.5"><span class="text-ink font-mono">—</span><span>Закрепление места в постоянном составе группы</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-ink font-mono">—</span><span>Оставшиеся 4 встречи оплачиваются в середине цикла</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-ink font-mono">—</span><span>Сертификат выдаётся по окончании всех 8 встреч</span></li>
             </ul>
           </div>
 
-          <a href="https://school.akubova.ru/supervision_group5_Jan27?utm_source=site" target="_blank" rel="noopener" class="mt-8 w-full py-4 px-6 bg-transparent hover:bg-ink text-ink hover:text-paper border border-ink text-xs uppercase tracking-[0.14em] font-semibold text-center transition-colors">
-            Оплатить 4 встречи
+          <a href="https://school.akubova.ru/supervision_group5_Jan27?utm_source=site" target="_blank" rel="noopener" class="mt-9 w-full py-4 px-6 bg-transparent hover:bg-espresso text-ink hover:text-paper border border-ink text-sm font-medium text-center transition-colors">
+            Оплатить 4 встречи · 12 000 ₽
           </a>
         </div>
 
-        <!-- Вариант 3: 2 встречи -->
-        <div class="p-7 sm:p-8 bg-paper border border-hairline flex flex-col justify-between">
+        <!-- 2 встречи -->
+        <div class="p-7 sm:p-9 lg:p-10 flex flex-col justify-between">
           <div>
-            <span class="text-[11px] uppercase tracking-[0.18em] text-inkMuted font-semibold">Частичная оплата</span>
-            <h3 class="font-editorial text-3xl font-medium text-ink mt-2">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">Частичная оплата</span>
+              <span class="font-mono text-[11px] text-muted">Старт цикла</span>
+            </div>
+            <h3 class="text-2xl sm:text-[26px] font-semibold text-ink tracking-[-0.02em] mt-3">
               2 встречи из 8
             </h3>
-            <p class="text-xs text-inkMuted mt-1">Минимальный первый взнос для закрепления места</p>
+            <p class="text-xs sm:text-[13px] text-muted mt-1.5">
+              Минимальный первый взнос для бронирования места в потоке 5.0
+            </p>
 
-            <div class="my-7 py-5 border-y border-hairline">
-              <span class="text-4xl font-semibold text-ink">6 000 ₽</span>
-              <span class="block text-xs text-inkMuted mt-1">Частичная оплата курса из 8 встреч</span>
+            <div class="my-7 py-5 border-y border-rule">
+              <span class="text-4xl font-semibold text-ink tabular tracking-[-0.03em]">6 000 ₽</span>
+              <span class="block font-mono text-[11px] text-muted mt-1">Частичная оплата из 8 встреч</span>
             </div>
 
-            <ul class="space-y-2.5 text-sm text-inkMuted">
-              <li class="flex items-start gap-2.5"><span class="text-bordeaux">—</span><span>Бронирование места в группе потока 5.0</span></li>
-              <li class="flex items-start gap-2.5"><span class="text-bordeaux">—</span><span>Поэтапная оплата по 2 встречи</span></li>
-              <li class="flex items-start gap-2.5"><span class="text-bordeaux">—</span><span>Посещение всех 8 встреч программы обязательно</span></li>
+            <ul class="space-y-2.5 text-sm text-muted">
+              <li class="flex items-start gap-2.5"><span class="text-ink font-mono">—</span><span>Бронирование места в потоке 5.0 с 9 января</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-ink font-mono">—</span><span>Поэтапная оплата по 2 встречи по ходу программы</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-ink font-mono">—</span><span>Посещение всех 8 встреч программы обязательно</span></li>
             </ul>
           </div>
 
-          <a href="https://school.akubova.ru/supervision_group5_Jan27?utm_source=site" target="_blank" rel="noopener" class="mt-8 w-full py-4 px-6 bg-transparent hover:bg-ink text-ink hover:text-paper border border-ink text-xs uppercase tracking-[0.14em] font-semibold text-center transition-colors">
-            Оплатить 2 встречи
+          <a href="https://school.akubova.ru/supervision_group5_Jan27?utm_source=site" target="_blank" rel="noopener" class="mt-9 w-full py-4 px-6 bg-transparent hover:bg-espresso text-ink hover:text-paper border border-ink text-sm font-medium text-center transition-colors">
+            Оплатить 2 встречи · 6 000 ₽
           </a>
         </div>
 
       </div>
 
-      <!-- Важное примечание по оплате (из GetCourse) + кнопка вопроса -->
-      <div class="reveal mt-8 p-6 bg-paperAlt/55 border border-hairline flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <p class="text-xs sm:text-sm text-inkMuted leading-relaxed">
-          <strong class="text-ink">Обратите внимание:</strong> после нажатия на кнопку вы перейдёте на страницу оформления заказа GetCourse. Обязательно проверяйте корректность введённой электронной почты перед оплатой — на неё придут организационные данные и ссылки на встречи.
+      <!-- Примечание GetCourse + кнопка вопроса -->
+      <div class="reveal mt-6 p-6 sm:p-7 bg-paper border border-rule flex flex-col md:flex-row md:items-center justify-between gap-5">
+        <p class="text-xs sm:text-[13px] text-muted leading-[1.65] max-w-2xl">
+          <strong class="text-ink font-semibold">Важно перед оплатой:</strong> после нажатия на кнопку вы перейдёте на страницу оформления заказа GetCourse. Пожалуйста, внимательно проверяйте корректность введённой электронной почты — на неё придут доступы к личному кабинету и ссылки на встречи.
         </p>
-        <button onclick="openModal()" class="shrink-0 px-5 py-3 border border-bordeaux text-bordeaux hover:bg-bordeaux hover:text-paper text-xs uppercase tracking-wider font-semibold transition-colors">
-          Задать вопрос перед оплатой
+        <button onclick="openModal()" class="shrink-0 px-5 py-3 border border-oxblood text-oxblood hover:bg-oxblood hover:text-paper text-xs font-medium transition-colors">
+          Задать вопрос в службу заботы
         </button>
       </div>
+
     </div>
   </section>
 
-  <!-- 9. ЧАСТЫЕ ВОПРОСЫ (FAQ) -->
-  <section id="faq" class="py-16 sm:py-24 border-b border-hairline">
-    <div class="max-w-4xl mx-auto px-4 sm:px-8">
-      <div class="mb-10 reveal">
-        <span class="text-xs uppercase tracking-[0.2em] text-bordeaux font-semibold">Ответы на частые вопросы</span>
-        <h2 class="font-editorial text-3xl sm:text-4xl font-medium text-ink leading-[1.1] mt-2">
-          Важные организационные детали
-        </h2>
-      </div>
-
-      <div class="divide-y divide-hairline border-y border-hairline reveal">
-        <div class="faq-item active">
-          <button onclick="toggleFaq(this)" class="w-full py-5 text-left flex items-center justify-between gap-4">
-            <span class="font-medium text-base sm:text-[17px] text-ink">Почему обязательно посещение всех 8 встреч?</span>
-            <span class="faq-plus text-2xl font-light text-inkMuted leading-none">+</span>
-          </button>
-          <div class="faq-content">
-            <div class="faq-inner">
-              <p class="pb-5 text-sm text-inkMuted leading-relaxed">
-                Супервизионная группа строится на доверии, безопасности и стабильности состава. Постоянное участие каждого коллеги позволяет глубоко работать с кейсами и соблюдать требования к получению официального супервизионного сертификата.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button onclick="toggleFaq(this)" class="w-full py-5 text-left flex items-center justify-between gap-4">
-            <span class="font-medium text-base sm:text-[17px] text-ink">Как работает доступ к записи на 24 часа?</span>
-            <span class="faq-plus text-2xl font-light text-inkMuted leading-none">+</span>
-          </button>
-          <div class="faq-content">
-            <div class="faq-inner">
-              <p class="pb-5 text-sm text-inkMuted leading-relaxed">
-                После завершения встречи запись выкладывается в личном кабинете ровно на сутки и затем автоматически удаляется. Это позволяет пересмотреть важные моменты разбора, но полностью защищает конфиденциальность клиентских историй.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button onclick="toggleFaq(this)" class="w-full py-5 text-left flex items-center justify-between gap-4">
-            <span class="font-medium text-base sm:text-[17px] text-ink">Можно ли оплатить участие частями (по 2 или 4 встречи)?</span>
-            <span class="faq-plus text-2xl font-light text-inkMuted leading-none">+</span>
-          </button>
-          <div class="faq-content">
-            <div class="faq-inner">
-              <p class="pb-5 text-sm text-inkMuted leading-relaxed">
-                Да. На странице оплаты доступны три варианта: полная оплата всех 8 встреч (24 000 ₽), частичная оплата за 4 встречи (12 000 ₽) или за 2 встречи (6 000 ₽). При частичной оплате вы бронируете место на весь цикл из 8 встреч и вносите оставшиеся части по ходу группы.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button onclick="toggleFaq(this)" class="w-full py-5 text-left flex items-center justify-between gap-4">
-            <span class="font-medium text-base sm:text-[17px] text-ink">Подойдёт ли группа, если я работаю в конкретной модальности (КПТ, гештальт, аналитика)?</span>
-            <span class="faq-plus text-2xl font-light text-inkMuted leading-none">+</span>
-          </button>
-          <div class="faq-content">
-            <div class="faq-inner">
-              <p class="pb-5 text-sm text-inkMuted leading-relaxed">
-                Да. Группа работает в полимодальном поле — это позволяет увидеть случай объёмно, с опорой на клиническую психологию, психодинамические процессы, телесный и когнитивный взгляд, не ограничиваясь рамками одного метода.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 10. ПОДВАЛ -->
-  <footer class="bg-ink text-paper/80 pt-14 pb-12">
-    <div class="max-w-6xl mx-auto px-4 sm:px-8">
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-paper/15">
+  <!-- 8. ЧАСТЫЕ ВОПРОСЫ (FAQ) -->
+  <section id="faq" class="py-16 sm:py-24 lg:py-28 border-b border-rule">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
         
-        <div class="md:col-span-5 space-y-2 text-xs text-paper/70">
-          <p class="font-editorial text-2xl text-paper font-medium mb-3">Екатерина Акубова</p>
-          <p class="text-paper/90">ИП Акубова Екатерина Эдуардовна</p>
-          <p>ИНН 592010039234</p>
-          <p>Электронная почта: <a href="mailto:info@akubova.ru" class="underline hover:text-paper">info@akubova.ru</a></p>
+        <div class="lg:col-span-4 reveal">
+          <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-muted block mb-3">
+            [ 07 / Детали ]
+          </span>
+          <h2 class="section-title text-3xl sm:text-4xl font-semibold text-ink">
+            Частые вопросы
+          </h2>
+          <p class="mt-4 text-sm text-muted leading-[1.7]">
+            Всё, что важно знать перед принятием решения об участии. Если остался личный вопрос — напишите в службу заботы.
+          </p>
+          <button onclick="openModal()" class="mt-6 link-underline font-mono text-xs uppercase tracking-[0.14em] text-oxblood font-medium">
+            <span>Связаться со службой заботы</span>
+            <span>→</span>
+          </button>
+        </div>
+
+        <div class="lg:col-span-8 reveal">
+          <div class="divide-y divide-rule border-y border-rule">
+
+            <div class="faq-item open">
+              <button onclick="toggleFaq(this)" class="w-full py-5 sm:py-6 text-left flex items-center justify-between gap-4">
+                <span class="text-base sm:text-[17px] font-medium text-ink">Почему обязательно посещение всех 8 встреч?</span>
+                <span class="faq-icon font-mono text-xl text-muted leading-none">+</span>
+              </button>
+              <div class="faq-body">
+                <div class="faq-inner">
+                  <p class="pb-6 text-sm sm:text-[15px] text-muted leading-[1.72] max-w-2xl">
+                    Групповая супервизия — это единый процесс с закрытым постоянным составом. Стабильное присутствие всех участников формирует безопасное доверительное поле для разбора сложных клиентских кейсов и является обязательным условием для получения официального сертификата ОППЛ.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button onclick="toggleFaq(this)" class="w-full py-5 sm:py-6 text-left flex items-center justify-between gap-4">
+                <span class="text-base sm:text-[17px] font-medium text-ink">Как устроен доступ к записи на 24 часа?</span>
+                <span class="faq-icon font-mono text-xl text-muted leading-none">+</span>
+              </button>
+              <div class="faq-body">
+                <div class="faq-inner">
+                  <p class="pb-6 text-sm sm:text-[15px] text-muted leading-[1.72] max-w-2xl">
+                    Запись каждой встречи размещается в закрытом доступе для участников группы ровно на 24 часа после эфира, после чего удаляется. Это этический стандарт супервизии, защищающий конфиденциальность клиентов и участников.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button onclick="toggleFaq(this)" class="w-full py-5 sm:py-6 text-left flex items-center justify-between gap-4">
+                <span class="text-base sm:text-[17px] font-medium text-ink">Подойдёт ли группа, если я работаю в конкретной модальности?</span>
+                <span class="faq-icon font-mono text-xl text-muted leading-none">+</span>
+              </button>
+              <div class="faq-body">
+                <div class="faq-inner">
+                  <p class="pb-6 text-sm sm:text-[15px] text-muted leading-[1.72] max-w-2xl">
+                    Да. Супервизия проходит в полимодальном подходе с клинической опорой. Это помогает увидеть клиентский случай объёмнее, соединив психодинамику, когнитивный, телесный и системный взгляд, независимо от вашего базового метода.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button onclick="toggleFaq(this)" class="w-full py-5 sm:py-6 text-left flex items-center justify-between gap-4">
+                <span class="text-base sm:text-[17px] font-medium text-ink">Как проходит частичная оплата по 2 или 4 встречи?</span>
+                <span class="faq-icon font-mono text-xl text-muted leading-none">+</span>
+              </button>
+              <div class="faq-body">
+                <div class="faq-inner">
+                  <p class="pb-6 text-sm sm:text-[15px] text-muted leading-[1.72] max-w-2xl">
+                    На странице GetCourse вы выбираете удобный первый платёж (6 000 ₽ за 2 встречи или 12 000 ₽ за 4 встречи). Это закрепляет за вами место на весь цикл из 8 встреч, а оставшуюся сумму вы вносите поэтапно по ходу группы.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. ПОДВАЛ + ФИРМЕННАЯ ПОДПИСЬ SKOV TECHNOLOGIES -->
+  <footer class="bg-espresso text-paper/80 pt-16 pb-10">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12">
+      
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-14 border-b border-ruleDark">
+        
+        <div class="md:col-span-5 space-y-2 text-xs text-paper/65">
+          <p class="text-lg font-semibold text-paper tracking-[-0.02em] mb-3">Екатерина Акубова</p>
+          <p class="text-paper/85">ИП Акубова Екатерина Эдуардовна</p>
+          <p class="font-mono text-[11px]">ИНН 592010039234</p>
+          <p>Почта: <a href="mailto:info@akubova.ru" class="underline decoration-paper/30 hover:text-paper">info@akubova.ru</a></p>
           <ul class="space-y-1.5 pt-4">
-            <!-- Подставь при желании точные прямые URL документов из подвала akubova.ru -->
-            <li><a href="https://akubova.ru/" target="_blank" rel="noopener" class="hover:text-paper underline decoration-paper/30">Договор-оферта</a></li>
-            <li><a href="https://akubova.ru/" target="_blank" rel="noopener" class="hover:text-paper underline decoration-paper/30">Согласие на обработку персональных данных</a></li>
-            <li><a href="https://akubova.ru/" target="_blank" rel="noopener" class="hover:text-paper underline decoration-paper/30">Политика конфиденциальности</a></li>
+            <!-- При необходимости замени на прямые ссылки документов из подвала akubova.ru -->
+            <li><a href="https://akubova.ru/" target="_blank" rel="noopener" class="hover:text-paper underline decoration-paper/25">Договор-оферта</a></li>
+            <li><a href="https://akubova.ru/" target="_blank" rel="noopener" class="hover:text-paper underline decoration-paper/25">Согласие на обработку персональных данных</a></li>
+            <li><a href="https://akubova.ru/" target="_blank" rel="noopener" class="hover:text-paper underline decoration-paper/25">Политика конфиденциальности</a></li>
           </ul>
         </div>
 
         <div class="md:col-span-4 space-y-3 text-xs">
-          <h4 class="uppercase tracking-[0.2em] text-sand">Служба заботы</h4>
-          <p class="text-paper/75 leading-relaxed">
-            Если у вас остались организационные вопросы по участию в супервизионной группе 5.0 или оплате — напишите нам.
+          <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-sand block">Служба заботы</span>
+          <p class="text-paper/70 leading-relaxed max-w-xs">
+            Нужна помощь с выбором варианта оплаты или есть вопрос по супервизионной группе 5.0? Напишите нам.
           </p>
           <div class="pt-2">
-            <button onclick="openModal()" class="px-5 py-3 border border-paper/30 hover:border-paper text-paper text-xs uppercase tracking-wider transition-colors">
+            <button onclick="openModal()" class="px-5 py-3 border border-paper/30 hover:border-paper text-paper text-xs font-medium transition-colors">
               Написать в службу заботы
             </button>
           </div>
         </div>
 
-        <div class="md:col-span-3 space-y-2 text-xs">
-          <h4 class="uppercase tracking-[0.2em] text-sand">Навигация</h4>
-          <ul class="space-y-2 text-paper/75">
-            <li><a href="#about-group" class="hover:text-paper transition-colors">О группе</a></li>
-            <li><a href="#schedule" class="hover:text-paper transition-colors">Расписание встреч</a></li>
-            <li><a href="#leader" class="hover:text-paper transition-colors">О ведущей</a></li>
-            <li><a href="#pricing" class="hover:text-paper transition-colors">Варианты оплаты</a></li>
+        <div class="md:col-span-3 space-y-2.5 text-xs">
+          <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-sand block">Разделы</span>
+          <ul class="space-y-2 text-paper/70">
+            <li><a href="#focus" class="hover:text-paper transition-colors">О группе</a></li>
+            <li><a href="#setting" class="hover:text-paper transition-colors">Регламент</a></li>
+            <li><a href="#schedule" class="hover:text-paper transition-colors">Расписание</a></li>
+            <li><a href="#leader" class="hover:text-paper transition-colors">Ведущая и сертификат</a></li>
             <li><a href="https://akubova.ru/" target="_blank" rel="noopener" class="hover:text-paper transition-colors">Основной сайт akubova.ru ↗</a></li>
           </ul>
         </div>
 
       </div>
 
-      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-paper/50">
-        <p>© ИП Акубова Екатерина Эдуардовна</p>
-        <p>Супервизионная группа 5.0 • 9 января — 27 февраля</p>
+      <!-- Нижняя строка: копирайт + фирменный кредит SKOV TECHNOLOGIES -->
+      <div class="pt-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <p class="text-[11px] text-paper/45">
+          © ИП Акубова Екатерина Эдуардовна · Супервизионная группа 5.0
+        </p>
+
+        <a href="https://skovtech.ru" target="_blank" rel="noopener" class="group inline-flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.2em] text-paper/60 hover:text-paper transition-colors">
+          <span class="w-1.5 h-1.5 bg-oxblood group-hover:bg-sand transition-colors"></span>
+          <span>ENGINEERED BY SKOV TECHNOLOGIES</span>
+          <span class="inline-block transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
+        </a>
       </div>
+
     </div>
   </footer>
 
-  <!-- МОДАЛЬНОЕ ОКНО: ВОПРОС В СЛУЖБУ ЗАБОТЫ (GOOGLE APPS SCRIPT → TELEGRAM) -->
-  <div id="contactModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink/70 backdrop-blur-xs overflow-y-auto">
-    <div class="relative w-full max-w-md bg-paper border border-hairline p-7 sm:p-9 my-8">
-      <button onclick="closeModal()" aria-label="Закрыть" class="absolute top-5 right-5 w-8 h-8 text-inkMuted hover:text-ink flex items-center justify-center">
+  <!-- МОДАЛЬНОЕ ОКНО: СЛУЖБА ЗАБОТЫ (APPS SCRIPT → TELEGRAM) -->
+  <div id="contactModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-espresso/75 backdrop-blur-xs overflow-y-auto">
+    <div class="relative w-full max-w-md bg-paper border border-rule p-7 sm:p-9 my-8">
+      <button onclick="closeModal()" aria-label="Закрыть" class="absolute top-5 right-5 w-8 h-8 text-muted hover:text-ink flex items-center justify-center">
         ✕
       </button>
 
       <div id="modalFormState">
-        <span class="block text-[11px] uppercase tracking-[0.2em] text-bordeaux font-semibold mb-2">
+        <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-oxblood block mb-2">
           Служба заботы
         </span>
-        <h3 class="font-editorial text-3xl font-medium text-ink">
-          Задать вопрос по группе 5.0
+        <h3 class="text-2xl font-semibold text-ink tracking-[-0.02em]">
+          Вопрос по группе 5.0
         </h3>
-        <p class="text-xs sm:text-sm text-inkMuted mt-1.5 leading-relaxed">
-          Оставьте ваши контакты и вопрос — сообщение сразу поступит менеджеру в Telegram.
+        <p class="text-xs sm:text-[13px] text-muted mt-1.5 leading-relaxed">
+          Оставьте контакт — сообщение сразу передаётся менеджеру в Telegram.
         </p>
 
         <form id="leadForm" onsubmit="handleLeadSubmit(event)" class="mt-6 space-y-4">
           <div>
-            <label class="block text-[11px] uppercase tracking-wider text-inkMuted mb-1.5">Интересующий формат оплаты</label>
-            <select id="tariffSelect" class="w-full px-3.5 py-3 bg-paperAlt/60 border border-hairline text-sm text-ink focus:outline-none focus:border-bordeaux">
+            <label class="block font-mono text-[10px] uppercase tracking-[0.14em] text-muted mb-1.5">Интересующий формат</label>
+            <select id="tariffSelect" class="w-full px-3.5 py-3 bg-stone/60 border border-rule text-sm text-ink focus:outline-none focus:border-oxblood">
               <option value="Супервизия 5.0: 8 встреч (24 000 ₽)">Полный цикл — 8 встреч (24 000 ₽)</option>
               <option value="Супервизия 5.0: 4 встречи (12 000 ₽)">Частичная оплата — 4 встречи (12 000 ₽)</option>
               <option value="Супервизия 5.0: 2 встречи (6 000 ₽)">Частичная оплата — 2 встречи (6 000 ₽)</option>
-              <option value="Супервизия 5.0: Общий вопрос">Просто хочу уточнить детали</option>
+              <option value="Супервизия 5.0: Вопрос">Есть вопрос перед записью</option>
             </select>
           </div>
 
           <div>
-            <label class="block text-[11px] uppercase tracking-wider text-inkMuted mb-1.5">Ваше имя *</label>
-            <input type="text" id="leadName" required placeholder="Например, Мария" class="w-full px-3.5 py-3 bg-paper border border-hairline text-sm text-ink focus:outline-none focus:border-bordeaux" />
+            <label class="block font-mono text-[10px] uppercase tracking-[0.14em] text-muted mb-1.5">Ваше имя *</label>
+            <input type="text" id="leadName" required placeholder="Например, Анна" class="w-full px-3.5 py-3 bg-paper border border-rule text-sm text-ink focus:outline-none focus:border-oxblood" />
           </div>
 
           <div>
-            <label class="block text-[11px] uppercase tracking-wider text-inkMuted mb-1.5">Telegram или телефон *</label>
-            <input type="text" id="leadContact" required placeholder="@username или +7 (999) 000-00-00" class="w-full px-3.5 py-3 bg-paper border border-hairline text-sm text-ink focus:outline-none focus:border-bordeaux" />
+            <label class="block font-mono text-[10px] uppercase tracking-[0.14em] text-muted mb-1.5">Telegram или телефон *</label>
+            <input type="text" id="leadContact" required placeholder="@username или +7 (999) 000-00-00" class="w-full px-3.5 py-3 bg-paper border border-rule text-sm text-ink focus:outline-none focus:border-oxblood" />
           </div>
 
           <div>
-            <label class="block text-[11px] uppercase tracking-wider text-inkMuted mb-1.5">Ваш вопрос</label>
-            <textarea id="leadComment" rows="2" placeholder="Напишите, что хотели бы уточнить" class="w-full px-3.5 py-3 bg-paper border border-hairline text-sm text-ink focus:outline-none focus:border-bordeaux"></textarea>
+            <label class="block font-mono text-[10px] uppercase tracking-[0.14em] text-muted mb-1.5">Вопрос</label>
+            <textarea id="leadComment" rows="2" placeholder="Что хотели бы уточнить?" class="w-full px-3.5 py-3 bg-paper border border-rule text-sm text-ink focus:outline-none focus:border-oxblood"></textarea>
           </div>
 
-          <button type="submit" id="submitBtn" class="w-full py-4 px-6 bg-bordeaux hover:bg-bordeauxDark text-paper text-xs uppercase tracking-[0.14em] font-semibold transition-colors">
-            Отправить вопрос
+          <button type="submit" id="submitBtn" class="w-full py-4 px-6 bg-oxblood hover:bg-oxbloodHover text-paper text-sm font-medium transition-colors">
+            Отправить в службу заботы
           </button>
         </form>
       </div>
 
       <div id="modalSuccessState" class="hidden space-y-4 py-4">
-        <span class="block text-xs uppercase tracking-[0.2em] text-bordeaux font-semibold">Сообщение отправлено</span>
-        <h3 class="font-editorial text-3xl font-medium text-ink">Спасибо за обращение</h3>
-        <p class="text-sm text-inkMuted leading-relaxed">
+        <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-oxblood block">Отправлено</span>
+        <h3 class="text-2xl font-semibold text-ink tracking-[-0.02em]">Спасибо за обращение</h3>
+        <p class="text-sm text-muted leading-relaxed">
           Ваш вопрос передан в службу заботы в Telegram. Мы свяжемся с вами в ближайшее время.
         </p>
         <div class="pt-3 flex flex-col gap-2.5">
-          <a href="https://school.akubova.ru/supervision_group5_Jan27?utm_source=site" target="_blank" rel="noopener" class="w-full py-3.5 px-5 bg-bordeaux text-paper text-xs uppercase tracking-wider font-semibold text-center">
+          <a href="https://school.akubova.ru/supervision_group5_Jan27?utm_source=site" target="_blank" rel="noopener" class="w-full py-3.5 px-5 bg-oxblood text-paper text-xs font-medium text-center">
             Перейти к оплате на GetCourse ↗
           </a>
-          <button onclick="closeModal()" class="w-full py-3 px-5 border border-hairline text-ink text-xs uppercase tracking-wider">
+          <button onclick="closeModal()" class="w-full py-3 px-5 border border-rule text-ink text-xs font-medium">
             Закрыть
           </button>
         </div>
@@ -1001,10 +1093,10 @@
     </div>
   </div>
 
-  <!-- ЛАЙТБОКС ПРОСМОТРА СЕРТИФИКАТА -->
-  <div id="certModal" onclick="closeCertModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink/85 backdrop-blur-xs">
+  <!-- ЛАЙТБОКС СЕРТИФИКАТА -->
+  <div id="certModal" onclick="closeCertModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-espresso/90 backdrop-blur-xs">
     <div class="relative max-w-4xl w-full" onclick="event.stopPropagation()">
-      <button onclick="closeCertModal()" aria-label="Закрыть" class="absolute -top-10 right-0 text-paper text-sm uppercase tracking-widest">
+      <button onclick="closeCertModal()" aria-label="Закрыть" class="absolute -top-10 right-0 font-mono text-xs uppercase tracking-[0.16em] text-paper/80 hover:text-paper">
         Закрыть ✕
       </button>
       <img src="./images/cert.jpg" alt="Образец супервизионного сертификата ОППЛ" class="w-full max-h-[85vh] object-contain bg-paper p-2" />
@@ -1012,46 +1104,44 @@
   </div>
 
   <!-- Системное уведомление -->
-  <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden max-w-sm px-5 py-3.5 bg-ink text-paper text-xs tracking-wide border border-paper/15">
+  <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden max-w-sm px-5 py-3.5 bg-espresso text-paper text-xs border border-ruleDark">
     <span id="toastText">Уведомление</span>
   </div>
 
   <script>
-    // =========================================================================
     // ВСТАВЬ СЮДА СВОЮ ССЫЛКУ ИЗ GOOGLE APPS SCRIPT (заканчивается на /exec)
-    // =========================================================================
     const APPS_SCRIPT_URL = 'ВСТАВЬ_СЮДА_URL_ВЕБ_ПРИЛОЖЕНИЯ_ИЗ_APPS_SCRIPT';
 
     // Мобильное меню
-    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-    const mobileMenu = document.getElementById('mobileMenu');
-    mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
-    document.querySelectorAll('.mobile-nav-link').forEach(link => {
-      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    menuToggle.addEventListener('click', () => mobileDrawer.classList.toggle('hidden'));
+    document.querySelectorAll('.drawer-link').forEach(link => {
+      link.addEventListener('click', () => mobileDrawer.classList.add('hidden'));
     });
 
-    // FAQ Аккордеон
+    // FAQ
     function toggleFaq(btn) {
-      const item = btn.closest('.faq-item');
-      item.classList.toggle('active');
+      btn.closest('.faq-item').classList.toggle('open');
     }
 
-    // Безопасное появление секций при прокрутке
+    // Безопасный reveal при скролле + страховка на случай проблемных мобильных браузеров
+    const revealNodes = document.querySelectorAll('.reveal');
     if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver((entries) => {
+      const io = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
           if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            observer.unobserve(entry.target);
+            entry.target.classList.add('is-in');
+            io.unobserve(entry.target);
           }
         });
       }, { threshold: 0.05 });
-      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+      revealNodes.forEach(el => io.observe(el));
     } else {
-      document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+      revealNodes.forEach(el => el.classList.add('is-in'));
     }
 
-    // Модальное окно вопросов
+    // Модалка вопросов
     const contactModal = document.getElementById('contactModal');
     function openModal() {
       document.getElementById('modalFormState').classList.remove('hidden');
@@ -1083,12 +1173,12 @@
       document.body.style.overflow = '';
     }
 
-    // Отправка вопроса в Google Apps Script -> Telegram
+    // Отправка в Google Apps Script
     async function handleLeadSubmit(event) {
       event.preventDefault();
 
       if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes('ВСТАВЬ_СЮДА')) {
-        showToast('Не вставлена ссылка APPS_SCRIPT_URL в коде сайта.');
+        showToast('Не указана ссылка APPS_SCRIPT_URL в коде страницы.');
         return;
       }
 
@@ -1116,7 +1206,7 @@
         showToast('Ошибка соединения. Попробуйте ещё раз.');
       } finally {
         submitBtn.disabled = false;
-        submitBtn.textContent = 'Отправить вопрос';
+        submitBtn.textContent = 'Отправить в службу заботы';
       }
     }
 
