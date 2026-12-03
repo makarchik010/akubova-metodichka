@@ -55,11 +55,6 @@
       text-rendering: optimizeLegibility;
     }
 
-    .display-title {
-      letter-spacing: -0.032em;
-      line-height: 1.03;
-    }
-
     .section-title {
       letter-spacing: -0.025em;
       line-height: 1.08;
@@ -69,44 +64,35 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* 1. Посадка фото на первом экране (как на akubova.ru):
-       подгоняем светлый фон студии под #F4F1EA и мягко растворяем только внутренний правый край */
-    .hero-cutout-blend {
-      filter: brightness(1.055) contrast(1.02);
-      -webkit-mask-image: linear-gradient(to left, transparent 0%, black 16%, black 100%);
-      mask-image: linear-gradient(to left, transparent 0%, black 16%, black 100%);
+    /* Полное удаление светлого студийного фона фото без серых прямоугольников и рамок */
+    .cutout-photo {
+      mix-blend-mode: multiply;
+      filter: url(#knockout-wall);
     }
 
-    @media (max-width: 767px) {
-      .hero-cutout-blend {
-        -webkit-mask-image:
-          linear-gradient(to left, transparent 0%, black 12%, black 88%, transparent 100%),
-          linear-gradient(to bottom, transparent 0%, black 10%, black 100%);
-        -webkit-mask-composite: destination-in;
-        mask-image:
-          linear-gradient(to left, transparent 0%, black 12%, black 88%, transparent 100%),
-          linear-gradient(to bottom, transparent 0%, black 10%, black 100%);
-        mask-composite: intersect;
-      }
-    }
-
-    /* 2. Посадка портрета прямо над широкой бордовой кнопкой (как на скрине 2 референса):
-       низ упирается в кнопку, верх и бока мягко уходят в фон #F4F1EA */
-    .button-top-portrait {
-      filter: brightness(1.055) contrast(1.02);
+    .hero-photo-mask {
       -webkit-mask-image:
-        linear-gradient(to bottom, transparent 0%, black 16%, black 100%),
-        linear-gradient(to right, transparent 0%, black 14%, black 86%, transparent 100%);
+        linear-gradient(to left, transparent 0%, #000 14%, #000 100%),
+        linear-gradient(to bottom, transparent 0%, #000 6%, #000 100%);
       -webkit-mask-composite: destination-in;
       mask-image:
-        linear-gradient(to bottom, transparent 0%, black 16%, black 100%),
-        linear-gradient(to right, transparent 0%, black 14%, black 86%, transparent 100%);
+        linear-gradient(to left, transparent 0%, #000 14%, #000 100%),
+        linear-gradient(to bottom, transparent 0%, #000 6%, #000 100%);
       mask-composite: intersect;
     }
 
-    /* =========================================================================
-       ПОСТРОЧНЫЙ ВЫЕЗД ТЕКСТА
-       ========================================================================= */
+    .btn-photo-mask {
+      -webkit-mask-image:
+        linear-gradient(to bottom, transparent 0%, #000 12%, #000 100%),
+        linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
+      -webkit-mask-composite: destination-in;
+      mask-image:
+        linear-gradient(to bottom, transparent 0%, #000 12%, #000 100%),
+        linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
+      mask-composite: intersect;
+    }
+
+    /* Построчный выезд текста */
     .line-mask {
       display: block;
       overflow: hidden;
@@ -139,20 +125,18 @@
       transform: translateY(0);
     }
 
-    /* =========================================================================
-       ВИДЖЕТ "ПРОВЕРЕНО GETCOURSE" С ГОЛОГРАММОЙ И QR-КОДОМ
-       ========================================================================= */
+    /* Виджет "ПРОВЕРЕНО GETCOURSE" в правом верхнем углу заголовка */
     .gc-badge {
       position: relative;
       display: inline-flex;
       align-items: center;
-      height: 68px;
-      width: 68px;
+      height: 70px;
+      width: 70px;
       border-radius: 999px;
       padding: 4px;
       overflow: hidden;
       background: rgba(244, 241, 234, 0.96);
-      border: 1px solid rgba(34, 32, 29, 0.22);
+      border: 1px solid rgba(34, 32, 29, 0.24);
       box-shadow: 0 8px 22px -10px rgba(34, 32, 29, 0.25);
       transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1),
                   border-radius 0.45s cubic-bezier(0.16, 1, 0.3, 1),
@@ -179,7 +163,7 @@
     .gc-badge:hover,
     .gc-badge:focus-visible,
     .gc-badge.is-expanded {
-      width: 228px;
+      width: 230px;
       border-radius: 14px;
       border-color: rgba(56, 189, 248, 0.75);
       box-shadow: 0 14px 30px -10px rgba(30, 29, 27, 0.28);
@@ -194,8 +178,8 @@
     .gc-seal {
       position: relative;
       z-index: 1;
-      width: 58px;
-      height: 58px;
+      width: 60px;
+      height: 60px;
       border-radius: 999px;
       background: #F7F5F0;
       display: flex;
@@ -299,11 +283,24 @@
 </head>
 <body class="selection:bg-oxblood selection:text-paper">
 
-  <!-- НАВИГАЦИЯ -->
+  <!-- SVG-фильтр: отсекает светло-бежевую стену в чистый белый (100% прозрачность в multiply) без искажения лица -->
+  <svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
+    <defs>
+      <filter id="knockout-wall" color-interpolation-filters="sRGB">
+        <feComponentTransfer>
+          <feFuncR type="linear" slope="1.28" intercept="-0.08"/>
+          <feFuncG type="linear" slope="1.28" intercept="-0.08"/>
+          <feFuncB type="linear" slope="1.28" intercept="-0.08"/>
+        </feComponentTransfer>
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- КОМПАКТНАЯ НАВИГАЦИЯ -->
   <header class="sticky top-0 z-40 bg-paper/92 backdrop-blur-md border-b border-rule">
-    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 h-16 sm:h-[72px] flex items-center justify-between gap-4">
+    <div class="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 h-14 sm:h-16 flex items-center justify-between gap-4">
       <a href="#" class="flex items-baseline gap-2.5 min-w-0">
-        <span class="text-[15px] sm:text-base font-semibold tracking-[-0.02em] text-ink whitespace-nowrap">
+        <span class="text-[15px] font-semibold tracking-[-0.02em] text-ink whitespace-nowrap">
           Екатерина Акубова
         </span>
         <span class="hidden sm:inline font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
@@ -321,7 +318,7 @@
       </nav>
 
       <div class="flex items-center gap-2.5 shrink-0">
-        <a href="#pricing" class="px-4 sm:px-5 py-2.5 bg-espresso hover:bg-oxblood text-paper text-xs sm:text-[13px] font-medium tracking-[-0.01em] transition-colors">
+        <a href="#pricing" class="px-4 py-2 bg-oxblood hover:bg-oxbloodHover text-paper text-xs font-medium uppercase tracking-wider transition-colors">
           Записаться
         </a>
         <button id="menuToggle" aria-label="Меню" class="lg:hidden w-9 h-9 border border-rule flex items-center justify-center text-ink">
@@ -348,132 +345,122 @@
     </div>
   </header>
 
-  <!-- 1. ПЕРВЫЙ ЭКРАН (ПОРТРЕТ СЛЕВА ВПЛОТНУЮ К НИЗУ БЕЗ РАМОК, КАК НА AKUBOVA.RU) -->
-  <section class="border-b border-rule overflow-hidden reveal-block hero-block">
-    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12">
-
-      <div class="text-rise py-3.5 border-b border-rule flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
-        <span>Закрытое профессиональное сообщество</span>
-        <span>Онлайн · Старт 09 января · Суббота 11:00 МСК</span>
-      </div>
-
-      <div class="pt-8 md:pt-10 grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-8 items-end">
+  <!-- 1. ПЕРВЫЙ ЭКРАН: 1-В-1 КОМПОЗИЦИЯ КАК НА ВТОРОМ ФОТО -->
+  <section class="relative border-b border-rule overflow-hidden reveal-block hero-block">
+    <div class="w-full max-w-[1440px] mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-12 items-end min-h-[calc(100vh-64px)]">
         
-        <!-- ЛЕВАЯ ЧАСТЬ (6 колонок): Крупный портрет в кресле во всю высоту блока, упирается в нижнюю линию -->
-        <div class="md:col-span-6 order-2 md:order-1 flex justify-center md:justify-start self-end">
-          <div class="text-rise relative w-full max-w-[540px] aspect-[4/4.7]">
+        <!-- ЛЕВАЯ КОЛОНКА (6 колонок): Крупный портрет в кресле, упирается в левый и нижний край без фона -->
+        <div class="md:col-span-6 order-2 md:order-1 flex justify-start self-end">
+          <div class="text-rise relative w-full max-w-[660px] aspect-[4/4.5]">
             <img
               src="./images/hero.jpg"
-              alt="Екатерина Акубова — PhD, магистр клинической психологии, супервизор ОППЛ"
-              class="w-full h-full object-cover object-top hero-cutout-blend block"
+              alt="Екатерина Акубова — супервизор ОППЛ"
+              class="w-full h-full object-cover object-left-bottom cutout-photo hero-photo-mask block"
               onerror="resolveSmartImage(this, 'hero', 'heroFallback')"
             />
-            <div id="heroFallback" class="hidden w-full h-full flex flex-col items-center justify-center p-8 text-center border border-rule">
+            <div id="heroFallback" class="hidden w-full h-full flex flex-col items-center justify-center p-8 text-center">
               <span class="font-serif italic text-4xl text-oxblood">ЕА</span>
               <p class="font-mono text-[11px] uppercase tracking-wider text-muted mt-3">Загрузите images/hero.jpg</p>
             </div>
           </div>
         </div>
 
-        <!-- ПРАВАЯ ЧАСТЬ (6 колонок): Заголовок + Виджет GetCourse + CTA + Мета -->
-        <div class="md:col-span-6 order-1 md:order-2 pb-6 md:pb-12 lg:pb-14 flex flex-col justify-between">
-          <div>
-            <div class="text-rise flex items-center justify-between gap-4 mb-5">
-              <div class="inline-flex items-center gap-2.5">
-                <span class="w-2 h-2 bg-oxblood"></span>
-                <span class="font-mono text-xs uppercase tracking-[0.16em] text-oxblood font-medium">
-                  Поток 5.0 · 8 встреч
-                </span>
-              </div>
-
-              <!-- ВИДЖЕТ "ПРОВЕРЕНО GETCOURSE" (ссылка с тильдой ~, открывает официальный реестр) -->
-              <div class="flex justify-end shrink-0">
-                <a
-                  id="gcVerifyBadge"
-                  href="https://getcourse.ru/qualityreestr~9a1158154dfa42caddbd0694a4e9bdc8"
-                  target="_blank"
-                  rel="noopener"
-                  title="Проверено GetCourse — открыть карточку школы в официальном реестре"
-                  aria-label="Проверено GetCourse — официальный реестр онлайн-проектов"
-                  class="gc-badge"
-                >
-                  <span class="gc-seal">
-                    <svg viewBox="0 0 120 120" class="w-12 h-12">
-                      <defs>
-                        <path id="gcTopArc" d="M 18,60 A 42,42 0 1,1 102,60" />
-                        <path id="gcBotArc" d="M 102,60 A 42,42 0 1,1 18,60" />
-                      </defs>
-                      <circle cx="60" cy="60" r="54" fill="none" stroke="#475569" stroke-width="1.3" />
-                      <circle cx="60" cy="60" r="31" fill="none" stroke="#475569" stroke-width="1.1" />
-                      <text fill="#334155" font-size="10.2" font-weight="700" letter-spacing="2.4">
-                        <textPath href="#gcTopArc" startOffset="50%" text-anchor="middle">ПРОВЕРЕНО</textPath>
-                      </text>
-                      <text fill="#334155" font-size="9.5" font-weight="700" letter-spacing="2.1">
-                        <textPath href="#gcBotArc" startOffset="50%" text-anchor="middle">GETCOURSE</textPath>
-                      </text>
-                      <text x="60" y="67" text-anchor="middle" fill="#1E293B" font-size="22" font-weight="800" letter-spacing="-0.5">
-                        GC
-                      </text>
-                    </svg>
-                  </span>
-
-                  <span class="gc-expanded-body">
-                    <span class="text-white font-bold text-[12px] tracking-[0.06em] uppercase drop-shadow-xs">
-                      GETCOURSE
-                    </span>
-                    <span class="w-[48px] h-[48px] bg-white p-1 rounded-md shrink-0 flex items-center justify-center shadow-xs">
-                      <svg viewBox="0 0 29 29" class="w-full h-full fill-ink" shape-rendering="crispEdges">
-                        <path d="M0,0h7v7h-7zM1,1v5h5v-5zM2,2h3v3h-3zM22,0h7v7h-7zM23,1v5h5v-5zM24,2h3v3h-3zM0,22h7v7h-7zM1,23v5h5v-5zM2,24h3v3h-3z"/>
-                        <path d="M9,0h2v2h-2zM13,0h3v1h-3zM18,0h2v3h-2zM10,3h4v2h-4zM16,4h2v2h-2zM8,6h3v2h-3zM13,6h2v3h-2zM17,7h3v2h-3z"/>
-                        <path d="M0,9h3v2h-3zM5,9h2v3h-2zM9,10h3v2h-3zM14,10h2v4h-2zM18,10h4v2h-4zM24,9h2v3h-2zM27,10h2v2h-2z"/>
-                        <path d="M1,13h3v2h-3zM6,13h2v4h-2zM10,14h2v2h-2zM16,15h3v2h-3zM21,14h2v3h-2zM25,13h4v2h-4z"/>
-                        <path d="M0,17h2v3h-2zM4,18h3v2h-3zM9,18h4v2h-4zM15,18h2v3h-2zM19,18h2v2h-2zM23,18h3v3h-3zM27,17h2v3h-2z"/>
-                        <path d="M9,21h2v3h-2zM13,22h3v2h-3zM18,21h3v2h-3zM22,22h2v2h-2zM26,22h3v2h-3zM10,25h4v2h-4zM16,25h2v4h-2zM20,25h3v2h-3zM25,26h4v3h-4zM9,28h3v1h-3zM21,28h3v1h-3z"/>
-                      </svg>
-                    </span>
-                  </span>
-                </a>
-              </div>
+        <!-- ПРАВАЯ КОЛОНКА (6 колонок): Центрированная композиция с календарём, крупным заголовком, печатью GC и кнопкой -->
+        <div class="md:col-span-6 order-1 md:order-2 self-center px-5 sm:px-8 lg:px-12 py-12 md:py-16 flex flex-col items-center text-center">
+          
+          <!-- Иконка календаря + ОНЛАЙН + ДАТЫ (как наверху второго фото) -->
+          <div class="text-rise flex flex-col items-center mb-7">
+            <div class="w-7 h-7 border border-sand flex items-center justify-center text-oxblood mb-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+              </svg>
             </div>
+            <span class="text-xs sm:text-[13px] font-bold uppercase tracking-[0.18em] text-oxblood">
+              Онлайн
+            </span>
+            <span class="text-sm sm:text-[15px] font-bold uppercase tracking-[0.1em] text-ink mt-0.5">
+              9 января — 27 февраля · 11:00 мск
+            </span>
+          </div>
 
-            <h1 class="display-title text-[36px] sm:text-[44px] lg:text-[58px] font-semibold text-ink">
+          <!-- Надзаголовок ПОТОК 5.0 -->
+          <p class="text-rise text-xs sm:text-[13px] uppercase tracking-[0.26em] text-muted font-medium mb-2.5">
+            Поток 5.0 · 8 встреч
+          </p>
+
+          <!-- Крупный заголовок + круглая печать "ПРОВЕРЕНО GETCOURSE" в правом верхнем углу -->
+          <div class="relative inline-block max-w-full">
+            <h1 class="text-[34px] sm:text-[46px] lg:text-[54px] font-bold uppercase text-oxblood leading-[1.05] tracking-[0.01em]">
               <span class="line-mask"><span class="line-slide">Супервизионная</span></span>
-              <span class="line-mask"><span class="line-slide">группа <span class="font-serif italic font-normal text-oxblood">для практикующих</span></span></span>
-              <span class="line-mask"><span class="line-slide"><span class="font-serif italic font-normal text-oxblood">психологов</span></span></span>
+              <span class="line-mask"><span class="line-slide">группа</span></span>
             </h1>
 
-            <p class="text-rise mt-5 text-[15px] sm:text-[16px] text-muted leading-[1.68]">
-              Безопасное профессиональное пространство под руководством супервизора ОППЛ Екатерины Акубовой: глубокий разбор реальных клиентских случаев, полимодальный клинический взгляд и регулярная поддержка коллег.
-            </p>
+            <!-- Печать GC в правом верхнем углу заголовка -->
+            <div class="text-rise hidden sm:block absolute -top-9 -right-14 lg:-right-16 z-20">
+              <a
+                id="gcVerifyBadge"
+                href="https://getcourse.ru/qualityreestr~9a1158154dfa42caddbd0694a4e9bdc8"
+                target="_blank"
+                rel="noopener"
+                title="Проверено GetCourse — открыть карточку школы в официальном реестре"
+                aria-label="Проверено GetCourse — официальный реестр онлайн-проектов"
+                class="gc-badge"
+              >
+                <span class="gc-seal">
+                  <svg viewBox="0 0 120 120" width="54" height="54">
+                    <defs>
+                      <path id="gcTopArc" d="M 18,60 A 42,42 0 1,1 102,60" />
+                      <path id="gcBotArc" d="M 102,60 A 42,42 0 1,1 18,60" />
+                    </defs>
+                    <circle cx="60" cy="60" r="54" fill="none" stroke="#475569" stroke-width="1.3" />
+                    <circle cx="60" cy="60" r="31" fill="none" stroke="#475569" stroke-width="1.1" />
+                    <text fill="#334155" font-size="10.2" font-weight="700" letter-spacing="2.4">
+                      <textPath href="#gcTopArc" startOffset="50%" text-anchor="middle">ПРОВЕРЕНО</textPath>
+                    </text>
+                    <text fill="#334155" font-size="9.5" font-weight="700" letter-spacing="2.1">
+                      <textPath href="#gcBotArc" startOffset="50%" text-anchor="middle">GETCOURSE</textPath>
+                    </text>
+                    <text x="60" y="68" text-anchor="middle" fill="#1E293B" font-size="24" font-weight="800" letter-spacing="-0.5">
+                      GC
+                    </text>
+                  </svg>
+                </span>
 
-            <div class="text-rise mt-7 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
-              <a href="https://school.akubova.ru/supervision_group5_Jan27?utm_source=site" target="_blank" rel="noopener" class="px-7 py-4 bg-oxblood hover:bg-oxbloodHover text-paper text-sm font-medium text-center transition-colors">
-                Принять участие в потоке 5.0
+                <span class="gc-expanded-body">
+                  <span class="text-white font-bold text-[12px] tracking-[0.06em] uppercase drop-shadow-xs">
+                    GETCOURSE
+                  </span>
+                  <span class="w-[48px] h-[48px] bg-white p-1 rounded-md shrink-0 flex items-center justify-center shadow-xs">
+                    <svg viewBox="0 0 29 29" class="w-full h-full fill-ink" shape-rendering="crispEdges">
+                      <path d="M0,0h7v7h-7zM1,1v5h5v-5zM2,2h3v3h-3zM22,0h7v7h-7zM23,1v5h5v-5zM24,2h3v3h-3zM0,22h7v7h-7zM1,23v5h5v-5zM2,24h3v3h-3z"/>
+                      <path d="M9,0h2v2h-2zM13,0h3v1h-3zM18,0h2v3h-2zM10,3h4v2h-4zM16,4h2v2h-2zM8,6h3v2h-3zM13,6h2v3h-2zM17,7h3v2h-3z"/>
+                      <path d="M0,9h3v2h-3zM5,9h2v3h-2zM9,10h3v2h-3zM14,10h2v4h-2zM18,10h4v2h-4zM24,9h2v3h-2zM27,10h2v2h-2z"/>
+                      <path d="M1,13h3v2h-3zM6,13h2v4h-2zM10,14h2v2h-2zM16,15h3v2h-3zM21,14h2v3h-2zM25,13h4v2h-4z"/>
+                      <path d="M0,17h2v3h-2zM4,18h3v2h-3zM9,18h4v2h-4zM15,18h2v3h-2zM19,18h2v2h-2zM23,18h3v3h-3zM27,17h2v3h-2z"/>
+                      <path d="M9,21h2v3h-2zM13,22h3v2h-3zM18,21h3v2h-3zM22,22h2v2h-2zM26,22h3v2h-3zM10,25h4v2h-4zM16,25h2v4h-2zM20,25h3v2h-3zM25,26h4v3h-4zM9,28h3v1h-3zM21,28h3v1h-3z"/>
+                    </svg>
+                  </span>
+                </span>
               </a>
-              <button onclick="openModal()" class="px-6 py-4 bg-transparent hover:bg-stone border border-ink/25 text-ink text-sm font-medium text-center transition-colors">
-                Задать вопрос перед записью
-              </button>
             </div>
           </div>
 
-          <div class="text-rise mt-9 pt-6 border-t border-rule grid grid-cols-2 sm:grid-cols-4 gap-4">
-            <div>
-              <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-muted block">Период</span>
-              <span class="text-sm font-semibold text-ink tabular mt-1 block">9 янв — 27 фев</span>
-            </div>
-            <div>
-              <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-muted block">Время</span>
-              <span class="text-sm font-semibold text-ink tabular mt-1 block">Сб, 11:00–13:30</span>
-            </div>
-            <div>
-              <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-muted block">Стоимость</span>
-              <span class="text-sm font-semibold text-ink tabular mt-1 block">от 6 000 ₽</span>
-            </div>
-            <div>
-              <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-muted block">Итог</span>
-              <span class="text-sm font-semibold text-oxblood mt-1 block">Сертификат ОППЛ</span>
-            </div>
+          <!-- Центрированный текст-оффер (как на втором фото) -->
+          <p class="text-rise mt-6 text-xs sm:text-[14px] lg:text-[15px] uppercase tracking-[0.04em] text-ink/90 leading-[1.7] max-w-[490px] font-medium">
+            Закрытое профессиональное пространство под руководством супервизора ОППЛ Екатерины Акубовой: разбор клиентских случаев, полимодальный клинический взгляд и регулярная поддержка коллег
+          </p>
+
+          <!-- Широкая бордовая кнопка по центру (как на втором фото) -->
+          <div class="text-rise mt-8 w-full max-w-[380px] flex flex-col items-center gap-3.5">
+            <a href="https://school.akubova.ru/supervision_group5_Jan27?utm_source=site" target="_blank" rel="noopener" class="w-full py-4 sm:py-5 px-8 bg-oxblood hover:bg-oxbloodHover text-paper text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] text-center transition-colors">
+              Зарегистрироваться
+            </a>
+            <button onclick="openModal()" class="text-xs text-muted hover:text-oxblood underline decoration-rule underline-offset-4 transition-colors">
+              Задать вопрос в службу заботы
+            </button>
           </div>
+
         </div>
 
       </div>
@@ -485,7 +472,7 @@
     <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
 
-        <div class="lg:col-span-5 lg:sticky lg:top-28">
+        <div class="lg:col-span-5 lg:sticky lg:top-24">
           <span class="text-rise font-mono text-[11px] uppercase tracking-[0.18em] text-muted block mb-4">
             [ 01 / Смысл супервизии ]
           </span>
@@ -576,8 +563,8 @@
     </div>
   </section>
 
-  <!-- 3. РЕГЛАМЕНТ (СЕТКА ИЗ 4 ЯЧЕЕК С БОРДОВЫМИ ЛИНИЯМИ + ПОРТРЕТ НАД КНОПКОЙ КАК НА СКРИНЕ 2) -->
-  <section id="setting" class="pt-16 sm:pt-24 pb-10 sm:pb-14 reveal-block">
+  <!-- 3. РЕГЛАМЕНТ (4 ЯЧЕЙКИ С БОРДОВЫМИ РАМКАМИ + ПОРТРЕТ ПРЯМО НАД КНОПКОЙ БЕЗ ФОНА) -->
+  <section id="setting" class="pt-16 sm:pt-24 pb-8 sm:pb-12 reveal-block">
     <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12">
       
       <div class="max-w-3xl mb-12">
@@ -590,9 +577,8 @@
         </h2>
       </div>
 
-      <!-- 4 ячейки с бордовыми границами (как 4 блока на скрине 2 оригинала) -->
-      <div class="grid grid-cols-1 md:grid-cols-2 border border-oxblood/65 bg-paper">
-        <div class="text-rise p-7 sm:p-9 border-b md:border-r border-oxblood/65">
+      <div class="grid grid-cols-1 md:grid-cols-2 border border-oxblood/75 bg-paper">
+        <div class="text-rise p-7 sm:p-9 border-b md:border-r border-oxblood/75">
           <span class="font-mono text-xs text-oxblood block">ПРАВИЛО 01</span>
           <h3 class="text-lg sm:text-xl font-semibold text-ink mt-2">
             Обязательное посещение всех встреч
@@ -602,7 +588,7 @@
           </p>
         </div>
 
-        <div class="text-rise p-7 sm:p-9 border-b border-oxblood/65">
+        <div class="text-rise p-7 sm:p-9 border-b border-oxblood/75">
           <span class="font-mono text-xs text-oxblood block">ПРАВИЛО 02</span>
           <h3 class="text-lg sm:text-xl font-semibold text-ink mt-2">
             2,5 часа живого онлайн-разбора
@@ -612,7 +598,7 @@
           </p>
         </div>
 
-        <div class="text-rise p-7 sm:p-9 border-b md:border-b-0 md:border-r border-oxblood/65">
+        <div class="text-rise p-7 sm:p-9 border-b md:border-b-0 md:border-r border-oxblood/75">
           <span class="font-mono text-xs text-oxblood block">ПРАВИЛО 03</span>
           <h3 class="text-lg sm:text-xl font-semibold text-ink mt-2">
             Доступ к записи — ровно 24 часа
@@ -633,17 +619,17 @@
         </div>
       </div>
 
-      <!-- ТОЧНО КАК НА СКРИНЕ 2: портрет стоит прямо над широкой бордовой кнопкой на светлом фоне -->
+      <!-- ПОРТРЕТ ПРЯМО НАД КНОПКОЙ (БЕЗ ФОНА И РАМОК) -->
       <div class="text-rise mt-10 sm:mt-14 flex flex-col items-center">
         <div class="w-[240px] sm:w-[290px] aspect-[4/4.3] overflow-hidden -mb-1 relative z-10">
           <img
             src="./images/about.jpg"
             alt="Екатерина Акубова — ведущая супервизионной группы"
-            class="w-full h-full object-cover object-top button-top-portrait block"
+            class="w-full h-full object-cover object-top cutout-photo btn-photo-mask block"
             onerror="resolveSmartImage(this, 'about', null)"
           />
         </div>
-        <a href="https://school.akubova.ru/supervision_group5_Jan27?utm_source=site" target="_blank" rel="noopener" class="relative z-20 w-full max-w-[440px] py-4 sm:py-5 px-8 bg-oxblood hover:bg-oxbloodHover text-paper text-xs sm:text-sm font-semibold uppercase tracking-[0.12em] text-center transition-colors shadow-sm">
+        <a href="https://school.akubova.ru/supervision_group5_Jan27?utm_source=site" target="_blank" rel="noopener" class="relative z-20 w-full max-w-[440px] py-4 sm:py-5 px-8 bg-oxblood hover:bg-oxbloodHover text-paper text-xs sm:text-sm font-semibold uppercase tracking-[0.12em] text-center transition-colors">
           Зарегистрироваться в группу 5.0
         </a>
       </div>
@@ -651,18 +637,17 @@
     </div>
   </section>
 
-  <!-- 4. ВЕДУЩАЯ (КРУГЛЫЙ ПОРТРЕТ НА СКВОЗНОЙ ЛИНИИ КАК НА СКРИНЕ 2) + СЕРТИФИКАТ -->
+  <!-- 4. ВЕДУЩАЯ (КРУГЛЫЙ ПОРТРЕТ НА СКВОЗНОЙ ЛИНИИ) + СЕРТИФИКАТ -->
   <section id="leader" class="pt-10 pb-16 sm:pt-14 sm:pb-24 lg:pb-28 border-b border-rule reveal-block">
     <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12">
       
-      <!-- ТОЧНО КАК НА СКРИНЕ 2: круглый портрет по центру сквозной горизонтальной линии -->
       <div class="text-rise relative flex items-center justify-center mb-8 sm:mb-10">
         <div class="absolute inset-x-0 top-1/2 h-px bg-ink/35"></div>
         <div class="relative z-10 w-36 h-36 sm:w-44 sm:h-44 rounded-full bg-paper border border-ink/35 overflow-hidden">
           <img
             src="./images/hero.jpg"
             alt="Екатерина Акубова — супервизор ОППЛ"
-            class="w-full h-full object-cover object-top scale-[1.22] origin-top"
+            class="w-full h-full object-cover object-top scale-[1.24] origin-top cutout-photo"
             onerror="resolveSmartImage(this, 'hero', 'circleFallback')"
           />
           <div id="circleFallback" class="hidden w-full h-full rounded-full bg-stone flex items-center justify-center">
@@ -671,7 +656,6 @@
         </div>
       </div>
 
-      <!-- Заголовок и биография прямо под кругом -->
       <div class="max-w-4xl mx-auto text-center pb-16 sm:pb-20 border-b border-rule">
         <span class="text-rise font-mono text-[11px] uppercase tracking-[0.18em] text-muted block mb-2">
           [ 03 / Ведущая группы ]
