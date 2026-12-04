@@ -353,7 +353,6 @@
     <div class="w-full max-w-[1440px] mx-auto">
       <div class="grid grid-cols-1 md:grid-cols-12 items-end min-h-[calc(100vh-64px)]">
         
-        <!-- ЛЕВАЯ КОЛОНКА: Полный портрет без обрезки макушки -->
         <div class="md:col-span-6 order-2 md:order-1 flex justify-start self-end pt-6 md:pt-10">
           <div class="text-rise relative w-full max-w-[620px]">
             <img
@@ -369,7 +368,6 @@
           </div>
         </div>
 
-        <!-- ПРАВАЯ КОЛОНКА: Центрированная композиция без вылета за правый край -->
         <div class="md:col-span-6 order-1 md:order-2 self-center px-5 sm:px-8 md:pl-2 md:pr-8 lg:pr-12 py-12 md:py-16 flex flex-col items-center text-center">
           
           <div class="text-rise flex flex-col items-center mb-6">
@@ -479,17 +477,8 @@
             <span class="line-mask"><span class="line-slide font-serif italic font-normal text-oxblood">много тревоги</span></span>
           </h2>
           <p class="text-rise mt-5 text-[15px] sm:text-base text-muted leading-[1.72]">
-            В частной практике психолог часто остаётся наедине со сложным кейсом и внутренним вопросом: «достаточно ли профессионально то, что я делаю?». Пока специалист занят самокритикой, фокус уходит от реального человека напротив.
-          </p>
-          <p class="text-rise mt-4 text-[15px] sm:text-base text-muted leading-[1.72]">
             Супервизионная группа возвращает опору: вы приносите живой случай, слышите клинический разбор супервизора и объёмную обратную связь коллег без оценки и давления.
           </p>
-
-          <blockquote class="text-rise mt-8 pt-6 border-t border-rule">
-            <p class="font-serif italic text-xl sm:text-[22px] text-ink leading-[1.45]">
-              «Это не проверка на идеальность, а рабочее пространство, где сложные реакции терапевта становятся точным инструментом помощи».
-            </p>
-          </blockquote>
         </div>
 
         <div class="lg:col-span-7">
@@ -560,7 +549,7 @@
     </div>
   </section>
 
-  <!-- 3. РЕГЛАМЕНТ (4 ЯЧЕЙКИ С БОРДОВЫМИ РАМКАМИ + ПОРТРЕТ ПРЯМО НАД КНОПКОЙ БЕЗ ФОНА) -->
+  <!-- 3. РЕГЛАМЕНТ -->
   <section id="setting" class="pt-16 sm:pt-24 pb-8 sm:pb-12 reveal-block">
     <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12">
       
@@ -616,7 +605,6 @@
         </div>
       </div>
 
-      <!-- ПОРТРЕТ ПРЯМО НАД КНОПКОЙ (БЕЗ ФОНА И РАМОК) -->
       <div class="text-rise mt-10 sm:mt-14 flex flex-col items-center">
         <div class="w-[240px] sm:w-[290px] aspect-[4/4.3] overflow-hidden -mb-1 relative z-10">
           <img
@@ -634,7 +622,7 @@
     </div>
   </section>
 
-  <!-- 4. ВЕДУЩАЯ (КРУГЛЫЙ ПОРТРЕТ НА СКВОЗНОЙ ЛИНИИ) + СЕРТИФИКАТ -->
+  <!-- 4. ВЕДУЩАЯ + СЕРТИФИКАТ (БЕЗ ЗАЧЁРКНУТОГО АБЗАЦА) -->
   <section id="leader" class="pt-10 pb-16 sm:pt-14 sm:pb-24 lg:pb-28 border-b border-rule reveal-block">
     <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12">
       
@@ -689,7 +677,7 @@
         </div>
       </div>
 
-      <!-- Супервизионный сертификат ОППЛ -->
+      <!-- Супервизионный сертификат ОППЛ (чисто, без зачёркнутого абзаца) -->
       <div class="pt-14 sm:pt-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
         <div class="lg:col-span-5">
           <span class="text-rise font-mono text-[11px] uppercase tracking-[0.18em] text-muted block mb-3">
@@ -701,9 +689,6 @@
           </h3>
           <p class="text-rise mt-4 text-sm sm:text-[15px] text-muted leading-[1.72]">
             По окончании всех 8 встреч участник получает именной сертификат курса «Групповая супервизия» с указанием объёма пройденных супервизионных часов и подписью супервизора Екатерины Акубовой.
-          </p>
-          <p class="text-rise mt-3 text-sm sm:text-[15px] text-muted leading-[1.72]">
-            Документ соответствует образовательным стандартам Общероссийской профессиональной психотерапевтической лиги (ОППЛ), Европейской ассоциации психотерапии (EAP) и СРО «Союз психотерапевтов и психологов».
           </p>
           <button onclick="openCertModal()" class="text-rise mt-6 link-underline text-xs font-mono uppercase tracking-[0.16em] text-oxblood font-medium">
             <span>Открыть образец в полном размере</span>
@@ -1174,7 +1159,7 @@
           Вопрос по группе 5.0
         </h3>
         <p class="text-xs sm:text-[13px] text-muted mt-1.5 leading-relaxed">
-          Оставьте контакт — сообщение сразу передаётся менеджеру в Telegram.
+          Оставьте контакт и вопрос — заявка уйдёт в рабочий канал команды по группе 5.0.
         </p>
 
         <form id="leadForm" onsubmit="handleLeadSubmit(event)" class="mt-6 space-y-4">
@@ -1213,7 +1198,7 @@
         <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-oxblood block">Отправлено</span>
         <h3 class="text-2xl font-semibold text-ink tracking-[-0.02em]">Спасибо за обращение</h3>
         <p class="text-sm text-muted leading-relaxed">
-          Ваш вопрос передан в службу заботы. Мы свяжемся с вами в ближайшее время.
+          Заявка зафиксирована. Мы свяжемся с вами в ближайшее время.
         </p>
         <div class="pt-3 flex flex-col gap-2.5">
           <a href="https://school.akubova.ru/supervision_group5_Jan27?utm_source=site" target="_blank" rel="noopener" class="w-full py-3.5 px-5 bg-oxblood text-paper text-xs font-medium text-center">
